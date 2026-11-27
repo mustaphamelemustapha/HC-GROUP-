@@ -73,25 +73,18 @@ export default function Header({ activeTab, setActiveTab, totalCartItems, adminU
 
         {/* Brand Logo */}
         <a href="#" className="logo" onClick={(e) => { e.preventDefault(); handleNavClick('home'); }}>
-          <img 
-            src="/assets/logo.jpg" 
-            alt="HC Group" 
-            style={{ 
-              height: '48px', 
-              marginRight: '12px', 
-              borderRadius: '4px', 
-              border: '1px solid var(--color-gold-muted)',
-              boxShadow: '0 2px 6px rgba(0,0,0,0.3)'
-            }} 
-          />
-          HC <span>GROUP</span>
+          <span className="logo-crest-frame">
+            <img src="/assets/logo.jpg" alt="HC Group" />
+          </span>
+          <span className="logo-wordmark">HC <span>GROUP</span></span>
         </a>
         
         {/* Desktop Navigation */}
-        <nav className="main-nav">
+        <nav className="main-nav" aria-label="Primary">
           <div className="nav-item">
             <span 
               className={`nav-link ${activeTab === 'home' ? 'active' : ''}`}
+              aria-current={activeTab === 'home' ? 'page' : undefined}
               onClick={() => handleNavClick('home')}
             >
               HOME
@@ -101,6 +94,7 @@ export default function Header({ activeTab, setActiveTab, totalCartItems, adminU
           <div className="nav-item">
             <span 
               className={`nav-link ${activeTab === 'about' ? 'active' : ''}`}
+              aria-current={activeTab === 'about' ? 'page' : undefined}
               onClick={() => handleNavClick('about')}
             >
               ABOUT
@@ -111,10 +105,10 @@ export default function Header({ activeTab, setActiveTab, totalCartItems, adminU
           <div className="nav-item has-dropdown">
             <span 
               className={`nav-link ${activeTab === 'services' ? 'active' : ''}`}
+              aria-current={activeTab === 'services' ? 'page' : undefined}
               onClick={() => handleNavClick('services')}
-              style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
             >
-              ONE-STOP SOLUTIONS <ChevronDown size={14} />
+              SOLUTIONS <span className="nav-caret" aria-hidden="true">▾</span>
             </span>
             
             <div className="solutions-mega-dropdown">
@@ -239,10 +233,10 @@ export default function Header({ activeTab, setActiveTab, totalCartItems, adminU
           <div className="nav-item has-mega-menu">
             <span 
               className={`nav-link ${activeTab === 'catalog' ? 'active' : ''}`}
+              aria-current={activeTab === 'catalog' ? 'page' : undefined}
               onClick={() => handleNavClick('catalog')}
-              style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
             >
-              PRODUCT PORTFOLIO <ChevronDown size={14} />
+              PORTFOLIO <span className="nav-caret" aria-hidden="true">▾</span>
             </span>
 
             {/* FULL ARCHITECTURAL MEGA-MENU PANEL */}
@@ -572,6 +566,7 @@ export default function Header({ activeTab, setActiveTab, totalCartItems, adminU
           <div className="nav-item">
             <span 
               className={`nav-link ${activeTab === 'projects' ? 'active' : ''}`}
+              aria-current={activeTab === 'projects' ? 'page' : undefined}
               onClick={() => handleNavClick('projects')}
             >
               PROJECTS
@@ -581,39 +576,31 @@ export default function Header({ activeTab, setActiveTab, totalCartItems, adminU
           <div className="nav-item">
             <span 
               className={`nav-link ${activeTab === '3d-show' ? 'active' : ''}`}
+              aria-current={activeTab === '3d-show' ? 'page' : undefined}
               onClick={() => handleNavClick('3d-show')}
-              style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}
             >
               <span>3D ATELIER</span>
-              <span style={{ 
-                fontSize: '0.62rem', 
-                backgroundColor: 'rgba(212, 175, 55, 0.2)', 
-                color: 'var(--color-gold)', 
-                padding: '0.1rem 0.35rem', 
-                borderRadius: '4px', 
-                border: '1px solid var(--color-gold)', 
-                fontWeight: '700' 
-              }}>
-                LIVE
-              </span>
+              <span className="nav-atelier-dot" title="Interactive 3D Showroom Live" aria-hidden="true" />
             </span>
           </div>
 
           <div className="nav-item">
             <span 
               className={`nav-link ${activeTab === 'tracking' ? 'active' : ''}`}
+              aria-current={activeTab === 'tracking' ? 'page' : undefined}
               onClick={() => handleNavClick('tracking')}
             >
-              TRACK ORDER
+              TRACKING
             </span>
           </div>
 
           <div className="nav-item">
             <span 
               className={`nav-link ${activeTab === 'contact' ? 'active' : ''}`}
+              aria-current={activeTab === 'contact' ? 'page' : undefined}
               onClick={() => handleNavClick('contact')}
             >
-              CONTACT US
+              CONTACT
             </span>
           </div>
         </nav>
@@ -626,7 +613,7 @@ export default function Header({ activeTab, setActiveTab, totalCartItems, adminU
             className="desktop-header-phone"
             title="Direct Consultation Hotline"
           >
-            <Phone size={15} />
+            <Phone size={13} />
             <span>+234 9068875555</span>
           </a>
 

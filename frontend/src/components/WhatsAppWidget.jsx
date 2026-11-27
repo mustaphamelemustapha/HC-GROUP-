@@ -125,10 +125,11 @@ export default function WhatsAppWidget() {
       <button 
         className="whatsapp-trigger-btn"
         onClick={() => setIsOpen(!isOpen)}
-        aria-label="Contact via WhatsApp"
-        title="Direct Line: +234 9068875555"
+        aria-label="Open HC Group VIP Concierge"
+        title="VIP Concierge • +234 9068875555"
       >
-        <MessageCircle size={26} />
+        <span className="concierge-status-dot" aria-hidden="true" />
+        <MessageCircle size={19} aria-hidden="true" />
         <span className="whatsapp-label">Concierge</span>
       </button>
     </div>

@@ -361,7 +361,7 @@ export default function Home({ setActiveTab }) {
             {activeMedia.subtitle}
           </p>
 
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', marginTop: '2.25rem' }}>
+          <div className="hero-cta-group">
             <a href="#" className="hero-cta" onClick={(e) => { e.preventDefault(); setActiveTab('catalog'); }}>
               Explore Materials Catalog
             </a>
@@ -371,8 +371,8 @@ export default function Home({ setActiveTab }) {
               rel="noopener noreferrer" 
               className="hero-cta whatsapp-cta"
             >
-              <MessageCircle size={17} style={{ marginRight: '8px', verticalAlign: 'middle' }} />
-              WhatsApp Concierge
+              <MessageCircle size={16} aria-hidden="true" />
+              <span>WhatsApp Concierge</span>
             </a>
           </div>
         </div>
