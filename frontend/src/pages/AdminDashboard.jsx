@@ -47,6 +47,9 @@ export default function AdminDashboard({ adminUser, onLogout }) {
   const [editingVariantId, setEditingVariantId] = useState(null);
   const [editPriceValue, setEditPriceValue] = useState('');
   const [updatingVariantId, setUpdatingVariantId] = useState(null);
+  const [editingProductId, setEditingProductId] = useState(null);
+  const [editNameValue, setEditNameValue] = useState('');
+  const [updatingProductId, setUpdatingProductId] = useState(null);
   const [syncingCatalog, setSyncingCatalog] = useState(false);
   const [syncMsg, setSyncMsg] = useState(null);
 
@@ -169,6 +172,34 @@ export default function AdminDashboard({ adminUser, onLogout }) {
       alert('Error updating price: ' + err.message);
     } finally {
       setUpdatingVariantId(null);
+    }
+  };
+
+  // Inline Product Name Edit Save
+  const handleSaveName = async (productId) => {
+    const trimmed = editNameValue.trim();
+    if (!trimmed) {
+      alert('Product name cannot be empty.');
+      return;
+    }
+    setUpdatingProductId(productId);
+    try {
+      const res = await fetch(`/api/admin/products/${productId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: trimmed })
+      });
+      if (res.ok) {
+        setProducts(prev => prev.map(p => p.id === productId ? { ...p, name: trimmed } : p));
+        setEditingProductId(null);
+      } else {
+        alert('Could not update product name.');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Error updating product name: ' + err.message);
+    } finally {
+      setUpdatingProductId(null);
     }
   };
 
@@ -545,6 +576,7 @@ export default function AdminDashboard({ adminUser, onLogout }) {
                 style={{ minWidth: '210px', fontSize: '0.875rem' }}
               >
                 <option value="all">All Architectural Classes</option>
+                <option value="cat_furniture">Luxury Seating & Bespoke Furniture</option>
                 <option value="cat_doors">Luxury Doors & Entries</option>
                 <option value="cat_carpets">Luxury Architectural Carpets & Rugs</option>
                 <option value="cat_whole_house">Whole-House Customization</option>
@@ -675,7 +707,75 @@ export default function AdminDashboard({ adminUser, onLogout }) {
                                   />
                                 </div>
                                 <div>
-                                  <div style={{ fontWeight: '600', color: 'var(--color-bg-navy)', fontSize: '0.925rem' }}>{p.name}</div>
+                                  {editingProductId === p.id ? (
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
+                                      <input
+                                        type="text"
+                                        value={editNameValue}
+                                        onChange={(e) => setEditNameValue(e.target.value)}
+                                        style={{
+                                          minWidth: '200px',
+                                          padding: '0.3rem 0.5rem',
+                                          borderRadius: '4px',
+                                          border: '1px solid var(--color-gold)',
+                                          fontSize: '0.85rem'
+                                        }}
+                                        autoFocus
+                                      />
+                                      <button
+                                        onClick={() => handleSaveName(p.id)}
+                                        disabled={updatingProductId === p.id}
+                                        style={{
+                                          background: 'var(--color-bg-navy)',
+                                          color: 'var(--color-gold)',
+                                          border: 'none',
+                                          padding: '0.3rem 0.55rem',
+                                          borderRadius: '4px',
+                                          cursor: 'pointer',
+                                          fontWeight: '600',
+                                          fontSize: '0.74rem'
+                                        }}
+                                      >
+                                        Save
+                                      </button>
+                                      <button
+                                        onClick={() => setEditingProductId(null)}
+                                        style={{
+                                          background: '#f1f5f9',
+                                          color: '#64748b',
+                                          border: 'none',
+                                          padding: '0.3rem 0.45rem',
+                                          borderRadius: '4px',
+                                          cursor: 'pointer',
+                                          fontSize: '0.74rem'
+                                        }}
+                                      >
+                                        ✕
+                                      </button>
+                                    </div>
+                                  ) : (
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                                      <div style={{ fontWeight: '600', color: 'var(--color-bg-navy)', fontSize: '0.925rem' }}>{p.name}</div>
+                                      <button
+                                        onClick={() => {
+                                          setEditingProductId(p.id);
+                                          setEditNameValue(p.name);
+                                        }}
+                                        title="Edit Product Name"
+                                        style={{
+                                          background: 'transparent',
+                                          border: 'none',
+                                          color: '#94a3b8',
+                                          cursor: 'pointer',
+                                          padding: '2px',
+                                          display: 'flex',
+                                          alignItems: 'center'
+                                        }}
+                                      >
+                                        <Edit2 size={13} />
+                                      </button>
+                                    </div>
+                                  )}
                                   <div style={{ fontSize: '0.75rem', fontFamily: 'monospace', color: '#64748b', marginTop: '0.15rem' }}>
                                     SKU: <span style={{ color: 'var(--color-gold)', fontWeight: '700' }}>{v.sku}</span>
                                   </div>
@@ -695,6 +795,7 @@ export default function AdminDashboard({ adminUser, onLogout }) {
                                 border: '1px solid #e2e8f0'
                               }}>
                                 {p.category_name || (
+                                  p.category_id === 'cat_furniture' ? 'Luxury Seating & Furniture' :
                                   p.category_id === 'cat_carpets' ? 'Luxury Carpets & Rugs' :
                                   p.category_id === 'cat_doors' ? 'Luxury Doors & Entries' :
                                   p.category_id === 'cat_flooring' ? 'Flooring & Marble' :

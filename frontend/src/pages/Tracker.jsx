@@ -1,22 +1,24 @@
 import React, { useState } from 'react';
 import { 
-  Search, ShieldCheck, Truck, Factory, PenTool, CheckCircle2, 
-  Clock, MapPin, Phone, MessageCircle, FileText, ArrowRight, 
-  ExternalLink, Sparkles, Building, Printer
+  Search, ShieldCheck, CheckCircle2, 
+  MapPin, MessageCircle, FileText, 
+  Building, Printer, Loader, Mail
 } from 'lucide-react';
 
 const SAMPLE_PROJECTS = {
   'HC-2026-GRA-001': {
     orderId: 'HC-2026-GRA-001',
+    isLiveRecord: false,
     projectName: 'The Al-Barka Executive Estate',
     client: 'Al-Barka Royal Holdings Ltd',
     location: 'Plot 18, GRA, Maiduguri, Borno State',
     engineer: 'Engr. Mustapha M. (Lead Architectural Director)',
     engineerPhone: '+234 9068875555',
     totalValue: 9350000.00,
+    valueSubLabel: 'Procurement Value (₦)',
     carrier: 'HC Dedicated Hydraulic Flatbed (Fleet #BOR-08-TRK)',
     driverContact: 'M. Babagana (+234 9068875555)',
-    currentPhase: 3, // 1 to 4
+    currentPhase: 3,
     statusLabel: 'Staged at Maiduguri Logistics Depot',
     estDelivery: 'November 22, 2026',
     milestones: [
@@ -50,25 +52,27 @@ const SAMPLE_PROJECTS = {
       }
     ],
     items: [
-      { name: '3.2m Monolithic Copper Pivot Entrance Door', sku: 'DR-PVT-STD', qty: 1, status: 'Staged & Inspected', specs: '2600x1500x100mm • Smart Lock' },
+      { name: '3.2m Monolithic Copper Pivot Entrance Door', sku: 'DR-PVT-COPPER-28', qty: 1, status: 'Staged & Inspected', specs: '2800x1500x100mm • Smart Lock' },
       { name: 'Royal Isfahan Hand-Knotted Silk & Wool Rug', sku: 'HC-CRPT-ISF-3020', qty: 1, status: 'QA Certified', specs: '3000x2000mm • 1.2M Knots/m²' },
       { name: 'Book-Matched Italian Carrara Marble Slabs', sku: 'FS-MARB-SLB60', qty: 25, status: 'Crated & Numbered', specs: '600x600x20mm Mirror Gloss' },
-      { name: 'Modular Custom American Walnut Wardrobe', sku: 'WH-WARD-WLN', qty: 1, status: 'Staged in Clean Bay', specs: '3200x2400x650mm • Sensor LED' }
+      { name: 'Minimalist American Walnut Wardrobe System', sku: 'WH-WARD-WAL-32', qty: 1, status: 'Staged in Clean Bay', specs: '3200x2600x650mm • Sensor LED' }
     ]
   },
   'HC-BORNO-8821': {
     orderId: 'HC-BORNO-8821',
+    isLiveRecord: false,
     projectName: 'Kyarimi Presidential Residence & VIP Salon',
     client: 'Kyarimi Executive Trust',
     location: 'Old GRA, Maiduguri, Borno State',
     engineer: 'Engr. A. Shehu (Director of Turnkey Fit-Out)',
     engineerPhone: '+234 9068875555',
-    totalValue: 7150000.00,
+    totalValue: 16950000.00,
+    valueSubLabel: 'Procurement Value (₦)',
     carrier: 'HC Logistics Express Flatbed #BOR-04-TRK',
     driverContact: 'Logistics Control Center (+234 9068875555)',
     currentPhase: 4,
     statusLabel: 'En Route to Site for Crane Hoisting',
-    estDelivery: 'November 18, 2026',
+    estDelivery: 'November 29, 2026',
     milestones: [
       {
         phase: 1,
@@ -79,40 +83,43 @@ const SAMPLE_PROJECTS = {
       },
       {
         phase: 2,
-        title: 'Precision Manufacturing & Stone Sculpting',
-        date: 'Nov 11, 2026',
+        title: 'Precision Manufacturing, Royal Beechwood Carving & Stone Sculpting',
+        date: 'Nov 14, 2026',
         completed: true,
-        details: 'Freestanding solid resin stone bath cured; Imperial Kashan wool carpet hand-finished.'
+        details: 'Bosphorus champagne-gilt salon suite upholstered; freestanding solid resin stone bath cured; Kashan wool carpet hand-finished.'
       },
       {
         phase: 3,
         title: 'Maiduguri Depot Inspection & Staging',
-        date: 'Nov 15, 2026',
+        date: 'Nov 24, 2026',
         completed: true,
         details: 'Inspected at Sir Kashim Ibrahim Way Depot; white-glove shock crating certified.'
       },
       {
         phase: 4,
         title: 'Direct Flatbed Dispatch & Certified Installation',
-        date: 'Nov 18, 2026 (In Transit)',
+        date: 'Nov 29, 2026 (In Transit)',
         completed: true,
         details: 'Flatbed in transit with escort. Site installation team deployed to Old GRA.'
       }
     ],
     items: [
-      { name: 'Imperial Kashan Medallion Wool Carpet', sku: 'HC-CRPT-KSH-3020', qty: 1, status: 'In Transit', specs: '3000x2000mm • Ghazni Wool' },
-      { name: 'Freestanding Solid Resin Stone Bathtub', sku: 'SW-BATHT-STD', qty: 1, status: 'In Transit', specs: '1700x800x600mm • Matte White' },
-      { name: 'Concealed Aluminum Wall-Flush Interior Door', sku: 'DR-FLS-STD', qty: 2, status: 'In Transit', specs: '2100x800x40mm • Primed' }
+      { name: 'Bosphorus Taupe Damask & Champagne Gilt Salon Suite', sku: 'HC-FURN-BSP-17', qty: 1, status: 'In Transit', specs: '9-Seater Royal Salon Suite + Marble Table' },
+      { name: 'Imperial Kashan Medallion Classical Carpet', sku: 'HC-CRPT-KSH-3020', qty: 1, status: 'In Transit', specs: '3000x2000mm • Ghazni Wool' },
+      { name: 'Monolithic Freestanding Solid Stone Bathtub', sku: 'SW-BTHT-RES-18', qty: 1, status: 'In Transit', specs: '1800x850x580mm • Matte White' },
+      { name: 'Concealed Frame Invisible Interior Door', sku: 'DR-FLS-INVIS-24', qty: 2, status: 'In Transit', specs: '2400x900x45mm • Primed' }
     ]
   },
   'HC-MAID-409': {
     orderId: 'HC-MAID-409',
+    isLiveRecord: false,
     projectName: 'Borno State Commercial Complex',
     client: 'Kanem-Borno Commercial Dev. Authority',
     location: 'Sir Kashim Ibrahim Way, Maiduguri, Borno State',
     engineer: 'Engr. Bello K. (Commercial Systems Specialist)',
     engineerPhone: '+234 9068875555',
     totalValue: 14850000.00,
+    valueSubLabel: 'Procurement Value (₦)',
     carrier: 'HC Multi-Axle Fleet #BOR-12-TRK',
     driverContact: 'Fleet Dispatch (+234 9068875555)',
     currentPhase: 2,
@@ -150,39 +157,217 @@ const SAMPLE_PROJECTS = {
     ],
     items: [
       { name: 'Tabriz Mahi Heritage Silk & Gold Weft Rug', sku: 'HC-CRPT-TAB-3222', qty: 2, status: 'Weaving In Progress', specs: '3200x2200mm • 1.4M Knots' },
-      { name: 'Aurelia Carbon Steel French Double Doors', sku: 'DR-FRN-STD', qty: 3, status: 'Frame Fabrication', specs: '2400x1800mm Tempered' },
-      { name: 'Acoustic Natural Walnut Wall Panels', sku: 'WH-WOOD-WAL', qty: 80, status: 'CNC Precision Slotted', specs: '2400x600x21mm Class B1' }
+      { name: 'Aurelia Slim Steel French Double Doors', sku: 'DR-FRN-STEEL-26', qty: 3, status: 'Frame Fabrication', specs: '2600x1800mm Tempered' },
+      { name: 'Acoustic Wood Wall Panels', sku: 'WH-WOOD-WAL', qty: 80, status: 'CNC Precision Slotted', specs: '2400x600x21mm Class B1' }
     ]
   }
 };
 
-export default function Tracker({ setActiveTab }) {
+function parseEstimatedNairaValue(budgetStr = '', messageStr = '') {
+  // First check if message has an exact total from Cart BoQ submission (e.g. ₦4,850,000)
+  const msgMatch = String(messageStr).match(/₦\s*([0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]{1,2})?)/);
+  if (msgMatch) {
+    const parsed = Number(msgMatch[1].replace(/,/g, ''));
+    if (!Number.isNaN(parsed) && parsed > 0) return parsed;
+  }
+
+  // Otherwise parse first Naira figure in budget tier (e.g. "₦75,000,000 - ₦200,000,000")
+  const budgetMatch = String(budgetStr).match(/([0-9]{1,3}(?:,[0-9]{3})+)/);
+  if (budgetMatch) {
+    const parsed = Number(budgetMatch[1].replace(/,/g, ''));
+    if (!Number.isNaN(parsed) && parsed > 0) return parsed;
+  }
+  return 0;
+}
+
+function mapInquiryToTrackerProject(inq) {
+  const status = String(inq.status || 'pending').toLowerCase();
+  const createdDate = inq.created_at
+    ? new Date(inq.created_at).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })
+    : 'Registered';
+
+  let currentPhase = 1;
+  let statusLabel = 'Pending Engineering & CAD Audit';
+  let itemStatus = 'Awaiting BoQ Sign-Off';
+  let estDelivery = '25 – 45 Business Days (Upon Approval)';
+
+  if (status === 'contacted') {
+    currentPhase = 2;
+    statusLabel = 'Director Assigned • Technical Review Active';
+    itemStatus = 'CAD Take-Off In Progress';
+    estDelivery = '25 – 40 Business Days';
+  } else if (status === 'quoted') {
+    currentPhase = 3;
+    statusLabel = 'Official BoQ Issued • Production Scheduling';
+    itemStatus = 'Scheduled for Factory Allocation';
+    estDelivery = '20 – 35 Business Days';
+  } else if (status === 'closed' || status === 'completed') {
+    currentPhase = 4;
+    statusLabel = 'Fabrication Dispatched & Handover Complete';
+    itemStatus = 'Dispatched / Delivered';
+    estDelivery = 'Completed';
+  }
+
+  const scopeParts = String(inq.scope || '')
+    .split(',')
+    .map(s => s.trim())
+    .filter(Boolean);
+
+  // Extract explicit SKU lines if submitted from Cart BoQ generator
+  const messageLines = String(inq.message || '')
+    .split('\n')
+    .map(l => l.trim())
+    .filter(Boolean);
+  const cartItemLines = messageLines.filter(l => l.includes('SKU:') || /^\d+\.\s+/.test(l) || /^•\s+.*×/.test(l));
+
+  let items = [];
+  if (cartItemLines.length > 0) {
+    items = cartItemLines.slice(0, 12).map((line, i) => {
+      const skuMatch = line.match(/SKU:\s*([A-Z0-9-]+)/i);
+      const qtyMatch = line.match(/(?:Qty:|×|x)\s*(\d+)/i);
+      const cleanName = line.replace(/^[•\d.)\s-]+/, '').split('(SKU:')[0].trim();
+      return {
+        name: cleanName || `Architectural Line Item #${i + 1}`,
+        sku: skuMatch ? skuMatch[1].toUpperCase() : `HC-SPEC-0${i + 1}`,
+        qty: qtyMatch ? Number(qtyMatch[1]) : 1,
+        status: itemStatus,
+        specs: inq.project_type || 'Custom Architectural Specification'
+      };
+    });
+  } else if (scopeParts.length > 0) {
+    items = scopeParts.map((scopeName, idx) => ({
+      name: scopeName,
+      sku: `HC-RFQ-0${idx + 1}`,
+      qty: 1,
+      status: itemStatus,
+      specs: `${inq.project_type || 'Bespoke Project'} • ${inq.budget || 'Direct Factory Supply'}`
+    }));
+  } else {
+    items = [
+      {
+        name: inq.project_type || 'Whole-House Architectural Customization Package',
+        sku: 'HC-RFQ-MAIN',
+        qty: 1,
+        status: itemStatus,
+        specs: inq.budget || 'Custom CAD & Turnkey Specification'
+      }
+    ];
+  }
+
+  const totalValue = parseEstimatedNairaValue(inq.budget, inq.message);
+
+  return {
+    orderId: String(inq.id || '').toUpperCase(),
+    isLiveRecord: true,
+    rawNotes: inq.message || '',
+    budgetTier: inq.budget || '',
+    clientEmail: inq.email || '',
+    projectName: `${inq.project_type || 'Architectural Commission'}${inq.company ? ` — ${inq.company}` : ''}`,
+    client: `${inq.name}${inq.company ? ` (${inq.company})` : ''}`,
+    location: inq.location || 'Maiduguri / Nigeria Site Delivery',
+    engineer: 'Engr. Mustapha M. (Senior Architectural Director)',
+    engineerPhone: '+234 9068875555',
+    totalValue,
+    valueSubLabel: totalValue > 0 ? 'Estimated Target Value (₦)' : 'Budget Allocation',
+    carrier: 'HC Dedicated Flatbed & Bonded Logistics Fleet',
+    driverContact: 'Maiduguri HQ Dispatch (+234 9068875555)',
+    currentPhase,
+    statusLabel,
+    estDelivery,
+    milestones: [
+      {
+        phase: 1,
+        title: 'Inquiry & Architectural Brief Logged in Registry',
+        date: createdDate,
+        completed: currentPhase >= 1,
+        details: `Ticket ${String(inq.id).toUpperCase()} registered for ${inq.name} (${inq.location || 'Nigeria'}). Assigned to Maiduguri HQ engineering desk.`
+      },
+      {
+        phase: 2,
+        title: 'Senior Director Consultation & CAD Aperture Audit',
+        date: currentPhase >= 2 ? 'In Progress / Verified' : 'Scheduled (24–48 hrs)',
+        completed: currentPhase >= 2,
+        details: 'Engineering take-off of floor plans, ceiling clearances, 3D finish pairing, and on-site LiDAR laser survey coordination.'
+      },
+      {
+        phase: 3,
+        title: 'Formal Bill of Quantities (BoQ) & CNC Production Allocation',
+        date: currentPhase >= 3 ? 'Issued & Scheduled' : 'Pending Stage 2 Sign-Off',
+        completed: currentPhase >= 3,
+        details: 'Itemized factory-direct Naira quotation, physical material swatch dispatch, and 5-axis CNC / hand-carving line booking.'
+      },
+      {
+        phase: 4,
+        title: 'Maiduguri Depot QA, Flatbed Dispatch & Certified Handover',
+        date: currentPhase >= 4 ? 'Completed' : 'Upcoming Milestone',
+        completed: currentPhase >= 4,
+        details: 'ISPM-15 timber shock-crating, direct flatbed/crane delivery to site, and 10-Year Structural Warranty issuance.'
+      }
+    ],
+    items
+  };
+}
+
+export default function Tracker() {
   const [searchQuery, setSearchQuery] = useState('HC-2026-GRA-001');
   const [activeProject, setActiveProject] = useState(SAMPLE_PROJECTS['HC-2026-GRA-001']);
-  const [searched, setSearched] = useState(true);
+  const [matchedTickets, setMatchedTickets] = useState([]);
+  const [searching, setSearching] = useState(false);
   const [errorMsg, setErrorMsg] = useState(null);
 
-  const handleSearch = (e) => {
+  const handleSearch = async (e) => {
     if (e) e.preventDefault();
-    const q = searchQuery.trim().toUpperCase();
-    if (!q) return;
+    const raw = searchQuery.trim();
+    if (!raw) return;
 
-    if (SAMPLE_PROJECTS[q]) {
-      setActiveProject(SAMPLE_PROJECTS[q]);
-      setErrorMsg(null);
-      setSearched(true);
-    } else {
-      setErrorMsg(`No active fabrication ticket found matching reference "${q}". Please verify the code or check with your project director.`);
+    const upper = raw.toUpperCase();
+    setErrorMsg(null);
+
+    // 1. Check instant sample/demo commissions first
+    if (SAMPLE_PROJECTS[upper]) {
+      setMatchedTickets([]);
+      setActiveProject(SAMPLE_PROJECTS[upper]);
+      return;
+    }
+
+    // 2. Query live SQLite backend for real submitted inquiries / BoQ references / client email
+    setSearching(true);
+    try {
+      const res = await fetch(`/api/v1/inquiries/${encodeURIComponent(raw)}`);
+      if (!res.ok) {
+        if (res.status === 404) {
+          setMatchedTickets([]);
+          setActiveProject(null);
+          setErrorMsg(`No active inquiry or fabrication ticket found matching "${raw}". Enter your INQ_... ticket reference, registered email address, or select a sample commission above.`);
+          return;
+        }
+        throw new Error('Backend lookup unavailable');
+      }
+
+      const data = await res.json();
+      if (data && data.inquiry) {
+        const mapped = mapInquiryToTrackerProject(data.inquiry);
+        setActiveProject(mapped);
+        setMatchedTickets(Array.isArray(data.matches) && data.matches.length > 1 ? data.matches : []);
+      } else {
+        setMatchedTickets([]);
+        setActiveProject(null);
+        setErrorMsg(`No active inquiry or fabrication ticket found matching "${raw}".`);
+      }
+    } catch {
+      setMatchedTickets([]);
       setActiveProject(null);
-      setSearched(true);
+      setErrorMsg(`Unable to verify live ticket "${raw}" right now. You can still inspect the sample commissions above or message our engineering desk directly on WhatsApp (+234 9068875555).`);
+    } finally {
+      setSearching(false);
     }
   };
 
   const handleSelectDemo = (code) => {
     setSearchQuery(code);
+    setMatchedTickets([]);
     setActiveProject(SAMPLE_PROJECTS[code]);
     setErrorMsg(null);
-    setSearched(true);
   };
 
   const getWhatsAppEngineerLink = () => {
@@ -201,11 +386,10 @@ export default function Tracker({ setActiveTab }) {
           EXECUTIVE FABRICATION & LOGISTICS CONCIERGE
         </span>
         <h1 className="section-title" style={{ display: 'block', margin: '0.75rem 0' }}>
-          Client Project Fabrication Tracker
+          Client Project & Inquiry Tracker
         </h1>
         <p className="section-subtitle" style={{ margin: '0 auto' }}>
-          Monitor your architectural order in real-time. Track timber acclimation, CNC cutting, hand-knotted silk carpet weaving, 
-          Maiduguri central depot staging, and certified on-site crane offloading.
+          Look up your live RFQ ticket (`INQ_...`), BoQ reference, or registered client email—or explore active fabrication milestones from CNC cutting and silk weaving to Maiduguri depot staging.
         </p>
       </div>
 
@@ -224,7 +408,7 @@ export default function Tracker({ setActiveTab }) {
             <Search size={18} color="#94a3b8" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)' }} />
             <input
               type="text"
-              placeholder="Enter BoQ / Fabrication Ticket # (e.g. HC-2026-GRA-001)"
+              placeholder="Enter Ticket ID (e.g. inq_...), BoQ Ref, or Client Email"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{
@@ -234,8 +418,7 @@ export default function Tracker({ setActiveTab }) {
                 border: '1.5px solid #cbd5e1',
                 fontSize: '0.95rem',
                 fontFamily: 'monospace',
-                fontWeight: '700',
-                textTransform: 'uppercase'
+                fontWeight: '700'
               }}
             />
           </div>
@@ -243,9 +426,16 @@ export default function Tracker({ setActiveTab }) {
           <button
             type="submit"
             className="btn-gold"
+            disabled={searching}
             style={{ padding: '0.85rem 1.75rem', fontSize: '0.9rem', fontWeight: '700' }}
           >
-            Track Project
+            {searching ? (
+              <>
+                <Loader size={16} style={{ animation: 'spin 1s linear infinite' }} /> Searching...
+              </>
+            ) : (
+              'Track Ticket'
+            )}
           </button>
         </form>
 
@@ -279,6 +469,38 @@ export default function Tracker({ setActiveTab }) {
             );
           })}
         </div>
+
+        {/* Multiple Tickets Switcher when searching by client email */}
+        {matchedTickets.length > 1 && (
+          <div style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px dashed #e2e8f0', display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <span style={{ fontSize: '0.78rem', color: '#475569', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+              <Mail size={13} color="var(--color-gold-muted)" /> {matchedTickets.length} Tickets Found:
+            </span>
+            {matchedTickets.map((row) => {
+              const isSelected = activeProject && activeProject.orderId === String(row.id).toUpperCase();
+              return (
+                <button
+                  key={row.id}
+                  type="button"
+                  onClick={() => setActiveProject(mapInquiryToTrackerProject(row))}
+                  style={{
+                    fontSize: '0.74rem',
+                    fontFamily: 'monospace',
+                    fontWeight: '700',
+                    padding: '0.3rem 0.7rem',
+                    borderRadius: '16px',
+                    border: isSelected ? '1px solid var(--color-gold)' : '1px solid #cbd5e1',
+                    backgroundColor: isSelected ? 'var(--color-bg-navy)' : '#ffffff',
+                    color: isSelected ? 'var(--color-gold)' : '#1e293b',
+                    cursor: 'pointer'
+                  }}
+                >
+                  {String(row.id).toUpperCase()} ({row.status || 'pending'})
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Error state */}
@@ -286,7 +508,7 @@ export default function Tracker({ setActiveTab }) {
         <div style={{
           backgroundColor: '#fff1f2',
           border: '1px solid #fecdd3',
-          color: '#e11d48',
+          color: '#be123c',
           padding: '1.5rem',
           borderRadius: '10px',
           maxWidth: '850px',
@@ -327,7 +549,8 @@ export default function Tracker({ setActiveTab }) {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '2rem' }}>
               <div>
                 <span className="badge-luxury" style={{ margin: 0, padding: '0.25rem 0.75rem', fontSize: '0.75rem' }}>
-                  <Building size={12} style={{ marginRight: '5px' }} /> OFFICIAL WORK TICKET
+                  <Building size={12} style={{ marginRight: '5px' }} />
+                  {activeProject.isLiveRecord ? `LIVE CLIENT TICKET • ${activeProject.orderId}` : `OFFICIAL WORK TICKET • ${activeProject.orderId}`}
                 </span>
                 <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', color: '#ffffff', margin: '0.6rem 0 0.35rem 0' }}>
                   {activeProject.projectName}
@@ -340,10 +563,12 @@ export default function Tracker({ setActiveTab }) {
 
               <div style={{ textAlign: 'right' }}>
                 <span style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                  Procurement Value (₦)
+                  {activeProject.valueSubLabel || 'Procurement Value (₦)'}
                 </span>
                 <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.9rem', color: 'var(--color-gold)', fontWeight: '700' }}>
-                  ₦{activeProject.totalValue.toLocaleString('en-NG', { minimumFractionDigits: 2 })}
+                  {activeProject.totalValue > 0
+                    ? `₦${activeProject.totalValue.toLocaleString('en-NG', { minimumFractionDigits: 2 })}`
+                    : (activeProject.budgetTier || 'Custom BoQ Review')}
                 </div>
                 <div style={{
                   display: 'inline-flex',
@@ -433,9 +658,8 @@ export default function Tracker({ setActiveTab }) {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem', position: 'relative' }}>
-              {activeProject.milestones.map((m, idx) => {
+              {activeProject.milestones.map((m) => {
                 const isCurrent = activeProject.currentPhase === m.phase;
-                const isPassed = activeProject.currentPhase > m.phase;
 
                 return (
                   <div 
@@ -560,6 +784,17 @@ export default function Tracker({ setActiveTab }) {
                 </tbody>
               </table>
             </div>
+
+            {activeProject.isLiveRecord && activeProject.rawNotes && (
+              <div style={{ marginTop: '1.5rem', padding: '1.25rem', backgroundColor: '#f8fafc', borderRadius: '8px', borderLeft: '3px solid var(--color-gold)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.78rem', fontWeight: '700', color: 'var(--color-bg-navy)', textTransform: 'uppercase', marginBottom: '0.45rem' }}>
+                  <FileText size={14} color="var(--color-gold)" /> Submitted Client Blueprint & Specification Notes
+                </div>
+                <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontFamily: 'var(--font-body)', fontSize: '0.86rem', color: '#334155', lineHeight: '1.55' }}>
+                  {activeProject.rawNotes}
+                </pre>
+              </div>
+            )}
           </div>
 
         </div>

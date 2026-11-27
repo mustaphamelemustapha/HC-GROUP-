@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 
 const CATEGORIES = [
+  { id: 'cat_furniture', name: 'Luxury Seating & Bespoke Furniture', prefix: 'HC-FURN' },
   { id: 'cat_doors', name: 'Luxury Doors & Entries', prefix: 'HC-DOOR' },
   { id: 'cat_carpets', name: 'Luxury Architectural Carpets & Rugs', prefix: 'HC-CRPT' },
   { id: 'cat_whole_house', name: 'Whole-House Customization', prefix: 'HC-WHC' },
@@ -25,6 +26,17 @@ const CATEGORIES = [
 ];
 
 const CATEGORY_DEFAULTS = {
+  cat_furniture: {
+    prefix: 'HC-FURN',
+    material: 'Hand-Carved European Beechwood, 24K Gold Leaf & Silk Velvet',
+    dimensions: '2500mm (L) x 980mm (D) x 1240mm (H) (Suite / Throne)',
+    finish: '24K Gold-Leaf / Champagne Silver Patina & Tufted Velvet',
+    flammability: 'BS 5852 Crib 5 Flame-Retardant Upholstery',
+    load_capacity: 'Presidential Salon & Heavy Hospitality Grade',
+    weight_kg: '140',
+    volume_m3: '2.8',
+    defaultImage: '/assets/products/chairs/chair_01.jpeg'
+  },
   cat_doors: {
     prefix: 'HC-DOOR',
     material: 'Engineered Solid Oak & Thermal Insulation Core',

@@ -81,7 +81,7 @@ app.get('/api/v1/auth/verify', (req, res) => {
 
 // Admin endpoint: Create product + default variant + dynamic EAV attributes under database transaction
 app.post('/api/admin/products', async (req, res) => {
-  const { name, description, sku_prefix, category_id, price, stock, weight_kg, volume_m3, attributes, image_url } = req.body;
+  const { name, description, sku_prefix, category_id, price, stock, weight_kg, volume_m3, attributes, image_url, video_url } = req.body;
 
   if (!name || !sku_prefix || !category_id || price === undefined) {
     return res.status(400).json({ error: 'Missing required fields (name, sku_prefix, category_id, price)' });
@@ -95,9 +95,10 @@ app.post('/api/admin/products', async (req, res) => {
   const categoryNames = {
     cat_doors: 'Luxury Doors & Entries',
     cat_carpets: 'Luxury Architectural Carpets & Rugs',
+    cat_furniture: 'Luxury Seating & Bespoke Furniture',
     cat_whole_house: 'Whole-House Customization',
-    cat_flooring: 'Flooring & Staircase / Marble',
-    cat_kitchen: 'Kitchen & Wardrobe',
+    cat_flooring: 'Flooring & Marble Slabs',
+    cat_kitchen: 'Kitchen & Wardrobe Systems',
     cat_sanitary: 'Sanitary Ware & Baths'
   };
   const catName = categoryNames[category_id] || category_id;
@@ -111,9 +112,9 @@ app.post('/api/admin/products', async (req, res) => {
     db.run("BEGIN TRANSACTION");
 
     db.run(
-      `INSERT INTO products (id, name, description, sku_prefix, category_id, image_url, is_active) 
-       VALUES (?, ?, ?, ?, ?, ?, 1)`,
-      [productId, name, description, sku_prefix, category_id, image_url || null],
+      `INSERT INTO products (id, name, description, sku_prefix, category_id, image_url, video_url, is_active) 
+       VALUES (?, ?, ?, ?, ?, ?, ?, 1)`,
+      [productId, name, description, sku_prefix, category_id, image_url || null, video_url || null],
       function (err) {
         if (err) {
           db.run("ROLLBACK");
@@ -251,6 +252,37 @@ app.patch('/api/admin/variants/:id', async (req, res) => {
   }
 });
 
+// Admin endpoint: Update product name or description inline
+app.patch('/api/admin/products/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { name, description } = req.body;
+    const updates = [];
+    const values = [];
+
+    if (typeof name === 'string' && name.trim()) {
+      updates.push('name = ?');
+      values.push(name.trim());
+    }
+    if (typeof description === 'string') {
+      updates.push('description = ?');
+      values.push(description.trim());
+    }
+    if (updates.length === 0) {
+      return res.status(400).json({ error: 'No product fields provided to update' });
+    }
+
+    values.push(id);
+    db.run(`UPDATE products SET ${updates.join(', ')} WHERE id = ?`, values, function(err) {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json({ success: true, updated: this.changes });
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to update product details' });
+  }
+});
+
 // Admin endpoint: Deactivate a product
 app.delete('/api/admin/products/:id', async (req, res) => {
   try {
@@ -289,6 +321,9 @@ app.all('/api/admin/sync-catalog', async (req, res) => {
     }
 
     db.serialize(() => {
+      // Ensure video_url column exists on existing SQLite DBs
+      db.run("ALTER TABLE products ADD COLUMN video_url TEXT", () => {});
+
       // Purge test / junk records
       db.run("DELETE FROM products WHERE name LIKE 'Test%' OR name LIKE 'Size %'");
       db.run("DELETE FROM product_variants WHERE product_id NOT IN (SELECT id FROM products)");
@@ -649,6 +684,42 @@ app.get('/api/v1/inquiries', async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Failed to load inquiries' });
+  }
+});
+
+// GET look up a specific client inquiry / order ticket by reference ID, BoQ ref, email, or phone
+app.get('/api/v1/inquiries/:reference', async (req, res) => {
+  try {
+    const rawRef = decodeURIComponent(req.params.reference || '').trim();
+    if (!rawRef) {
+      return res.status(400).json({ error: 'Reference ID or email is required' });
+    }
+
+    const lowerRef = rawRef.toLowerCase();
+    const upperRef = rawRef.toUpperCase();
+    const digitsOnly = rawRef.replace(/[^0-9+]/g, '');
+    const phonePattern = digitsOnly.length >= 7 ? `%${digitsOnly}%` : '__NO_PHONE_MATCH__';
+
+    const rows = await query(
+      `SELECT * FROM inquiries
+       WHERE LOWER(id) = ?
+          OR LOWER(email) = ?
+          OR LOWER(id) LIKE ?
+          OR UPPER(message) LIKE ?
+          OR REPLACE(phone, ' ', '') LIKE ?
+       ORDER BY created_at DESC
+       LIMIT 10`,
+      [lowerRef, lowerRef, `%${lowerRef}%`, `%${upperRef}%`, phonePattern]
+    );
+
+    if (!rows || rows.length === 0) {
+      return res.status(404).json({ error: `No active inquiry or order found matching "${rawRef}"` });
+    }
+
+    res.json({ inquiry: rows[0], matches: rows });
+  } catch (err) {
+    console.error('Inquiry lookup error:', err);
+    res.status(500).json({ error: 'Failed to look up inquiry reference' });
   }
 });
 

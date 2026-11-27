@@ -363,7 +363,50 @@ export default function Header({ activeTab, setActiveTab, totalCartItems, adminU
                   </span>
                 </div>
 
-                {/* Column 3: Whole-House Custom & Joinery */}
+                {/* Column 3: Luxury Seating & Bespoke Furniture */}
+                <div className="mega-menu-col">
+                  <div className="mega-menu-col-thumb">
+                    <img src="/assets/products/chairs/chair_12.jpeg" alt="Luxury Seating & Bespoke Furniture" />
+                    <div className="mega-menu-col-thumb-overlay">
+                      <span className="mega-menu-col-badge">Royal Salon • 21 Specs</span>
+                    </div>
+                  </div>
+                  <div className="mega-menu-col-title">LUXURY SEATING & FURNITURE</div>
+                  <div className="mega-menu-col-subtitle">Hand-Carved 24K Gilt Beechwood Majlis Suites & Thrones</div>
+
+                  <ul className="mega-menu-links">
+                    <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_furniture')}>
+                      <span>24K Gold-Leaf Royal Thrones</span>
+                      <ChevronRight size={13} />
+                    </li>
+                    <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_furniture')}>
+                      <span>7 & 9-Piece Majlis Salon Suites</span>
+                      <ChevronRight size={13} />
+                    </li>
+                    <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_furniture')}>
+                      <span>Platinum Rose-Filigree Ensembles</span>
+                      <ChevronRight size={13} />
+                    </li>
+                    <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_furniture')}>
+                      <span>Ottoman Mink & Bronze Divans</span>
+                      <ChevronRight size={13} />
+                    </li>
+                    <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_furniture')}>
+                      <span>Emperador Marble Salon Tables</span>
+                      <ChevronRight size={13} />
+                    </li>
+                    <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_furniture')}>
+                      <span>Sultana Bridal & VIP Suites</span>
+                      <ChevronRight size={13} />
+                    </li>
+                  </ul>
+
+                  <span className="mega-menu-col-cta" onClick={() => handleNavClick('catalog', 'cat_furniture')}>
+                    Explore All Seating & Suites <ArrowRight size={13} />
+                  </span>
+                </div>
+
+                {/* Column 4: Whole-House Custom & Joinery */}
                 <div className="mega-menu-col">
                   <div className="mega-menu-col-thumb">
                     <img src="/assets/products/interior_1.jpeg" alt="Whole-House Custom" />
@@ -730,6 +773,9 @@ export default function Header({ activeTab, setActiveTab, totalCartItems, adminU
                     </span>
                     <span onClick={() => handleNavClick('catalog', 'cat_carpets')} style={{ color: 'var(--color-gold-muted)', fontWeight: '600' }}>
                       🧶 Luxury Architectural Carpets (34 Specs)
+                    </span>
+                    <span onClick={() => handleNavClick('catalog', 'cat_furniture')} style={{ color: 'var(--color-gold)', fontWeight: '700' }}>
+                      🪑 Luxury Seating & Bespoke Furniture (21 Specs)
                     </span>
                     <span onClick={() => handleNavClick('catalog', 'cat_whole_house')}>
                       🪵 Whole-House Custom Joinery

@@ -11,24 +11,24 @@ export default function ShopTheLook({ onAddToCart }) {
       id: 'foyer',
       name: 'Presidential Entrance Foyer',
       badge: 'MONUMENTAL ARCHITECTURAL ARRIVAL',
-      image: '/assets/products/interior_1.jpeg',
-      description: 'An awe-inspiring arrival pavilion combining a 3.2-meter copper-clad pivot entrance system, Royal Isfahan hand-knotted silk carpet, Italian book-matched Carrara marble, and acoustic natural walnut slats.',
+      image: '/assets/products/door_12.jpeg',
+      description: 'An awe-inspiring arrival pavilion combining a sculpted dark-hardwood architectural entrance portal, Royal Isfahan hand-knotted silk carpet, Italian book-matched Carrara marble, and acoustic natural walnut slats.',
       hotspots: [
         {
           id: 'spot_pivot_door',
-          top: '38%',
-          left: '22%',
-          title: '3.2m Monolithic Copper Pivot Door',
+          top: '48%',
+          left: '48%',
+          title: 'Monolithic Oxidized Copper & Oak Entrance Portal',
           variantId: 'var_door_pivot_std',
-          sku: 'DR-PVT-STD',
-          price: 3200000.00,
-          specs: 'Solid Walnut Core & Textured Copper Cladding • Class B1 Fire Safe • Smart Biometric Lock',
+          sku: 'DR-PVT-COPPER-28',
+          price: 3850000.00,
+          specs: 'Solid Hardwood Core & Textured Relief Cladding • Class B1 Fire Safe • Smart Biometric Lock',
           category: 'Luxury Doors & Entries'
         },
         {
           id: 'spot_carpet_foyer',
-          top: '78%',
-          left: '52%',
+          top: '85%',
+          left: '55%',
           title: 'Royal Isfahan Hand-Knotted Silk & Wool Rug',
           variantId: 'var_carpet_isfahan_3x2',
           sku: 'HC-CRPT-ISF-3020',
@@ -38,8 +38,8 @@ export default function ShopTheLook({ onAddToCart }) {
         },
         {
           id: 'spot_marble_floor',
-          top: '84%',
-          left: '26%',
+          top: '82%',
+          left: '20%',
           title: 'Book-Matched Carrara Marble Slabs',
           variantId: 'var_marble_slab_60',
           sku: 'FS-MARB-SLB60',
@@ -49,14 +49,67 @@ export default function ShopTheLook({ onAddToCart }) {
         },
         {
           id: 'spot_walnut_panel',
-          top: '32%',
-          left: '74%',
+          top: '40%',
+          left: '88%',
           title: 'Acoustic Natural Walnut Wall Slats',
           variantId: 'var_panel_walnut',
           sku: 'WH-WOOD-WAL',
           price: 65000.00,
           specs: 'Natural American Walnut Slats & Sound-Damping Acoustic Felt (per panel)',
           category: 'Wall Systems'
+        }
+      ]
+    },
+    {
+      id: 'lounge',
+      name: 'Executive Living & Lounge Suite',
+      badge: 'ROYAL SALON & BESPOKE SEATING',
+      image: '/assets/products/chairs/chair_17.jpeg',
+      description: 'A palatial formal reception lounge pairing our Bosphorus hand-carved champagne-gilt salon suite and medallion damask armchairs with a 4m × 3m Royal Isfahan silk-and-wool rug and bookmatched Calacatta marble surfaces.',
+      hotspots: [
+        {
+          id: 'spot_lounge_suite',
+          top: '27%',
+          left: '51%',
+          title: 'Bosphorus Taupe Damask & Champagne Gilt Salon Suite',
+          variantId: 'var_chair_17_suite',
+          sku: 'HC-FURN-BSP-17',
+          price: 9850000.00,
+          specs: '9-Seater Complete Palace Suite • Carved Beechwood & Silk Damask • Includes Oval Marble Table',
+          category: 'Luxury Seating & Bespoke Furniture'
+        },
+        {
+          id: 'spot_lounge_armchairs',
+          top: '60%',
+          left: '30%',
+          title: 'Medallion-Back Taupe Damask Armchairs & Marble Table',
+          variantId: 'var_chair_18_set',
+          sku: 'HC-FURN-BSP-18',
+          price: 3600000.00,
+          specs: 'Pair of Oval Medallion Lounge Thrones + Cabriole Natural Stone Cocktail Table',
+          category: 'Luxury Seating & Bespoke Furniture'
+        },
+        {
+          id: 'spot_lounge_carpet',
+          top: '75%',
+          left: '52%',
+          title: 'Royal Isfahan Hand-Knotted Silk & Wool Rug (4m × 3m)',
+          variantId: 'var_carpet_isfahan_4x3',
+          sku: 'HC-CRPT-ISF-4030',
+          price: 3400000.00,
+          specs: '4000mm x 3000mm • 80% Highland Wool & 20% Pure Mulberry Silk • 1,200,000 Knots/m²',
+          category: 'Luxury Architectural Carpets'
+        },
+        {
+          id: 'spot_lounge_marble',
+          top: '43%',
+          left: '52%',
+          title: 'Bookmatched Italian Calacatta Oro Marble Slabs',
+          variantId: 'var_marble_calacatta_m2',
+          sku: 'FS-MARB-CAL-M2',
+          price: 145000.00,
+          specs: 'Quarried in Carrara, Italy • 95-Gloss Diamond Liquid Mirror Polish (per m²)',
+          category: 'Flooring & Marble Slabs'
         }
       ]
     },
@@ -303,7 +356,7 @@ export default function ShopTheLook({ onAddToCart }) {
               }}
             >
               <Layers size={14} color={isActive ? 'var(--color-gold)' : '#64748b'} />
-              <span>{['01.', '02.', '03.', '04.'][idx]} {room.name}</span>
+              <span>{`${String(idx + 1).padStart(2, '0')}.`} {room.name}</span>
             </button>
           );
         })}

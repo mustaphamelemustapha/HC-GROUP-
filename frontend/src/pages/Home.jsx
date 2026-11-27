@@ -77,6 +77,15 @@ const HERO_SLIDES = [
     eyebrow: 'ARCHITECTURAL EXTERIOR ENTRANCES',
     title: 'Engineered Pivot Entries & Hardware',
     subtitle: 'Thermally broken German steel frames with biometric multi-point locking and hand-hammered patinated architectural copper.'
+  },
+  {
+    id: 7,
+    type: 'image',
+    src: '/assets/products/chairs/chair_12.jpeg',
+    badge: 'HAND-CARVED ROYAL SALON & MAJLIS FURNITURE',
+    eyebrow: 'BESPOKE PALACE SEATING & SUITES',
+    title: '24K Gold-Leaf & Platinum Salon Suites',
+    subtitle: 'Hand-carved European beechwood thrones, diamond-tufted silk velvet majlis sofas, and bookmatched Emperador marble center tables.'
   }
 ];
 
@@ -234,10 +243,35 @@ export default function Home({ setActiveTab }) {
   const categories = [
     { id: 1, name: 'Luxury Doors & Entries', image: '/assets/products/door_1.jpeg', catId: 'cat_doors' },
     { id: 2, name: 'Luxury Carpets & Rugs (HC Carpets)', image: '/assets/products/carpets/carpet_1.jpeg', catId: 'cat_carpets' },
-    { id: 3, name: 'Carrara Marble & Flooring', image: '/assets/products/interior_3.jpeg', catId: 'cat_flooring' },
-    { id: 4, name: 'Kitchen & Custom Wardrobe', image: '/assets/products/interior_1.jpeg', catId: 'cat_kitchen' },
-    { id: 5, name: 'Sanitary Ware & Baths', image: '/assets/products/interior_2.jpeg', catId: 'cat_sanitary' },
-    { id: 6, name: 'Whole-House Acoustic Cladding', image: '/assets/products/interior_4.jpeg', catId: 'cat_whole_house' },
+    { id: 3, name: 'Luxury Seating & Bespoke Furniture', image: '/assets/products/chairs/chair_01.jpeg', catId: 'cat_furniture' },
+    { id: 4, name: 'Carrara Marble & Flooring', image: '/assets/products/interior_3.jpeg', catId: 'cat_flooring' },
+    { id: 5, name: 'Kitchen & Custom Wardrobe', image: '/assets/products/interior_1.jpeg', catId: 'cat_kitchen' },
+    { id: 6, name: 'Sanitary Ware & Baths', image: '/assets/products/interior_2.jpeg', catId: 'cat_sanitary' },
+    { id: 7, name: 'Whole-House Acoustic Cladding', image: '/assets/products/interior_4.jpeg', catId: 'cat_whole_house' },
+  ];
+
+  const featuredFurniture = [
+    {
+      id: 'furn_1',
+      name: 'Imperial Celadon & 24K Gold-Leaf Throne Pair',
+      tag: '24K Gold Leaf • Motion Showcase',
+      price: '₦2,850,000',
+      image: '/assets/products/chairs/chair_01.jpeg'
+    },
+    {
+      id: 'furn_2',
+      name: 'Grand Versailles Ivory & Emperador Marble 9-Piece Suite',
+      tag: '12-Seater Majlis • Marble Tables',
+      price: '₦10,800,000',
+      image: '/assets/products/chairs/chair_09.jpeg'
+    },
+    {
+      id: 'furn_3',
+      name: 'Anatolian Platinum Rose-Filigree 8-Seater Suite',
+      tag: 'Hand-Pierced Filigree • Flagship',
+      price: '₦11,200,000',
+      image: '/assets/products/chairs/chair_12.jpeg'
+    }
   ];
 
   const projects = [
@@ -547,6 +581,63 @@ export default function Home({ setActiveTab }) {
               </div>
             </a>
           ))}
+        </div>
+      </section>
+
+      {/* 3B. FEATURED SHOWROOM SHOWCASE: LUXURY SEATING & BESPOKE FURNITURE */}
+      <section className="section-container">
+        <div className="section-header">
+          <span className="section-eyebrow">NEW SHOWROOM ARRIVAL &bull; MAIDUGURI HQ GALLERY</span>
+          <h2 className="section-title">Luxury Seating & Bespoke Royal Suites</h2>
+          <p className="section-subtitle">
+            Hand-carved kiln-dried beechwood frames, 24K gold and platinum silver-leaf patinas, diamond-tufted silk velvet upholstery, and natural Emperador marble salon tables.
+          </p>
+        </div>
+
+        <div className="projects-grid">
+          {featuredFurniture.map(item => (
+            <div
+              key={item.id}
+              className="project-card"
+              style={{ cursor: 'pointer' }}
+              onClick={() => setActiveTab('catalog', 'cat_furniture')}
+            >
+              <img src={item.image} alt={item.name} className="project-image" loading="lazy" />
+              <div className="project-info">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
+                  <span style={{ fontSize: '0.73rem', color: 'var(--color-gold)', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                    {item.tag}
+                  </span>
+                  <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', color: 'var(--color-gold)' }}>
+                    {item.price}
+                  </strong>
+                </div>
+                <h3 className="project-title" style={{ marginTop: '0.15rem' }}>{item.name}</h3>
+                <p className="project-location" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: '#cbd5e1' }}>
+                  <span>Inspect Specifications & Motion Video</span> <ArrowRight size={14} color="var(--color-gold)" />
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap', marginTop: '2.75rem' }}>
+          <button
+            type="button"
+            className="btn-gold"
+            style={{ padding: '0.9rem 2rem', fontSize: '0.86rem' }}
+            onClick={() => setActiveTab('catalog', 'cat_furniture')}
+          >
+            Explore All 21 Royal Furniture Sets <ArrowRight size={16} />
+          </button>
+          <button
+            type="button"
+            className="btn-outline"
+            style={{ padding: '0.9rem 1.8rem', fontSize: '0.86rem' }}
+            onClick={() => setActiveTab('shop-look')}
+          >
+            View Executive Lounge Scene (5% Bundle)
+          </button>
         </div>
       </section>
 

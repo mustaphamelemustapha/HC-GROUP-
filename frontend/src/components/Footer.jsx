@@ -7,10 +7,10 @@ export default function Footer({ setActiveTab }) {
     'Hello HC Group, I am interested in your luxury architectural materials and turnkey interior solutions.'
   )}`;
 
-  const handleNav = (tab, e) => {
+  const handleNav = (tab, e, category = '') => {
     if (e) e.preventDefault();
     if (setActiveTab) {
-      setActiveTab(tab);
+      setActiveTab(tab, category);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
@@ -53,12 +53,13 @@ export default function Footer({ setActiveTab }) {
         <div>
           <h4 className="footer-title">Architectural Lines</h4>
           <ul className="footer-links">
-            <li><a href="#" onClick={(e) => handleNav('catalog', e)}>Luxury Pivot & French Doors</a></li>
-            <li><a href="#" onClick={(e) => handleNav('catalog', e)}>Luxury Architectural Carpets & Rugs</a></li>
-            <li><a href="#" onClick={(e) => handleNav('catalog', e)}>Italian Carrara Marble & Slabs</a></li>
-            <li><a href="#" onClick={(e) => handleNav('catalog', e)}>Freestanding Solid Stone Baths</a></li>
-            <li><a href="#" onClick={(e) => handleNav('catalog', e)}>Modular Custom Wardrobes</a></li>
-            <li><a href="#" onClick={(e) => handleNav('catalog', e)}>Acoustic Timber Wall Cladding</a></li>
+            <li><a href="#catalog" onClick={(e) => handleNav('catalog', e, 'cat_doors')}>Luxury Pivot & French Doors</a></li>
+            <li><a href="#catalog" onClick={(e) => handleNav('catalog', e, 'cat_carpets')}>Luxury Architectural Carpets & Rugs</a></li>
+            <li><a href="#catalog" onClick={(e) => handleNav('catalog', e, 'cat_furniture')}>Luxury Seating & Bespoke Furniture</a></li>
+            <li><a href="#catalog" onClick={(e) => handleNav('catalog', e, 'cat_marble')}>Italian Carrara Marble & Slabs</a></li>
+            <li><a href="#catalog" onClick={(e) => handleNav('catalog', e, 'cat_kitchen')}>Modular Kitchen & Wardrobe Systems</a></li>
+            <li><a href="#catalog" onClick={(e) => handleNav('catalog', e, 'cat_sanitary')}>Freestanding Solid Stone Baths</a></li>
+            <li><a href="#catalog" onClick={(e) => handleNav('catalog', e, 'cat_acoustic')}>Acoustic Timber Wall Cladding</a></li>
           </ul>
         </div>
 
@@ -91,11 +92,14 @@ export default function Footer({ setActiveTab }) {
             <li>
               <Mail size={18} color="var(--color-gold)" style={{ flexShrink: 0, marginTop: '2px' }} />
               <div>
-                <a href="mailto:info@hcgroup-trade.com" style={{ color: '#ffffff' }}>
+                <a href="mailto:hccompanyltd1@gmail.com" style={{ color: '#ffffff', display: 'block', fontWeight: '600' }}>
+                  hccompanyltd1@gmail.com
+                </a>
+                <a href="mailto:info@hcgroup-trade.com" style={{ color: '#e2e8f0', display: 'block', fontSize: '0.88rem', marginTop: '2px' }}>
                   info@hcgroup-trade.com
                 </a>
-                <span style={{ display: 'block', fontSize: '0.8rem', color: '#cbd5e1' }}>
-                  Architectural CAD & Inquiries
+                <span style={{ display: 'block', fontSize: '0.8rem', color: '#cbd5e1', marginTop: '2px' }}>
+                  Architectural CAD & Executive Inquiries
                 </span>
               </div>
             </li>

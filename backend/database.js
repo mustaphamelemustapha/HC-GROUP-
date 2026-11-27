@@ -87,6 +87,9 @@ function initializeDatabase() {
           created_at DATETIME DEFAULT CURRENT_TIMESTAMP
         )`);
 
+        // Ensure video_url column exists on products before running master seed
+        db.run("ALTER TABLE products ADD COLUMN video_url TEXT", () => {});
+
         // Clean up test and empty items
         db.run("DELETE FROM products WHERE name LIKE 'Test%' OR name LIKE 'Size %'");
         db.run("DELETE FROM product_variants WHERE product_id NOT IN (SELECT id FROM products)");

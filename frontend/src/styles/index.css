@@ -422,16 +422,23 @@ nav.main-nav {
 /* Main Mega-Menu Columns Grid */
 .mega-menu-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr) 300px;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) 255px;
   background: #ffffff;
 }
 
 .mega-menu-col {
-  padding: 1.5rem 1.25rem;
+  padding: 1.35rem 1rem;
   border-right: 1px solid #f1f5f9;
   display: flex;
   flex-direction: column;
   transition: background-color 0.2s ease;
+  min-width: 0;
+}
+
+@media (max-width: 1320px) {
+  .mega-menu-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .mega-menu-col:hover {
@@ -5665,4 +5672,143 @@ html {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   SPRINT 1: SHOWROOM VIDEO PLAYBACK & FURNITURE SHOWCASE
+   ========================================================================== */
+.product-inline-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  background-color: var(--color-bg-dark);
+  animation: hcVideoFadeIn 0.25s ease-out;
+}
+
+@keyframes hcVideoFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.product-video-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: 20px;
+  background: rgba(11, 19, 41, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(197, 160, 89, 0.78);
+  color: #f8fafc;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.product-video-badge svg {
+  color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+.product-video-badge:hover {
+  background: var(--color-gold);
+  color: var(--color-bg-navy);
+  border-color: var(--color-gold);
+  transform: translateY(-1px);
+}
+
+.product-video-badge:hover svg {
+  color: var(--color-bg-navy);
+}
+
+.video-showcase-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(7, 13, 30, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.video-showcase-modal-card {
+  width: 100%;
+  max-width: 780px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #0b1329;
+  color: #f8fafc;
+  border: 1.5px solid var(--color-gold);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+}
+
+.video-showcase-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.22);
+}
+
+.video-showcase-stage {
+  background: #050914;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 58vh;
+  overflow: hidden;
+}
+
+.video-showcase-player {
+  width: 100%;
+  max-height: 58vh;
+  object-fit: contain;
+  display: block;
+  outline: none;
+}
+
+.video-showcase-footer {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: rgba(15, 23, 42, 0.85);
+  border-top: 1px solid rgba(197, 160, 89, 0.22);
+}
+
+@media (max-width: 600px) {
+  .video-showcase-header,
+  .video-showcase-footer {
+    padding: 1rem;
+  }
+  .video-showcase-footer-actions {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: 1fr;
+  }
+}
+
 
