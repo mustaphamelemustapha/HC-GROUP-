@@ -47,13 +47,10 @@ export default function Contact({ setActiveTab }) {
   const [openFaq, setOpenFaq] = useState(null);
 
   const scopeOptions = [
-    'Doors & Windows',
-    'Luxury Architectural Carpets & Rugs',
-    'Kitchen & Wardrobe',
-    'Sanitary Ware & Baths',
-    'Marble & Stone Slabs',
-    'Acoustic Wall Panels',
-    'Whole-House Customization'
+    'Luxury Doors & Entries',
+    'Carpets & Silk Rugs',
+    'Chairs & Royal Salon Suites',
+    'Turnkey Villa / Salon Package'
   ];
 
   const stageOptions = [

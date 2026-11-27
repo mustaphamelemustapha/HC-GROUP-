@@ -78,7 +78,8 @@ export default function AdminDashboard({ adminUser, onLogout }) {
       const res = await fetch('/api/v1/products');
       if (!res.ok) throw new Error('Failed to load products');
       const data = await res.json();
-      setProducts(data);
+      const allowed = new Set(['cat_doors', 'cat_carpets', 'cat_furniture']);
+      setProducts(Array.isArray(data) ? data.filter(p => allowed.has(p.category_id)) : []);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -575,14 +576,10 @@ export default function AdminDashboard({ adminUser, onLogout }) {
                 onChange={(e) => setCategoryFilter(e.target.value)}
                 style={{ minWidth: '210px', fontSize: '0.875rem' }}
               >
-                <option value="all">All Architectural Classes</option>
-                <option value="cat_furniture">Luxury Seating & Bespoke Furniture</option>
+                <option value="all">All Collections (Doors, Carpets & Chairs)</option>
                 <option value="cat_doors">Luxury Doors & Entries</option>
-                <option value="cat_carpets">Luxury Architectural Carpets & Rugs</option>
-                <option value="cat_whole_house">Whole-House Customization</option>
-                <option value="cat_flooring">Flooring & Staircase / Marble</option>
-                <option value="cat_kitchen">Kitchen & Wardrobe</option>
-                <option value="cat_sanitary">Sanitary Ware & Baths</option>
+                <option value="cat_carpets">Carpets & Silk Rugs</option>
+                <option value="cat_furniture">Chairs & Bespoke Furniture</option>
               </select>
             </div>
 

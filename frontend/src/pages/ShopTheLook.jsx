@@ -12,263 +12,157 @@ export default function ShopTheLook({ onAddToCart }) {
       name: 'Presidential Entrance Foyer',
       badge: 'MONUMENTAL ARCHITECTURAL ARRIVAL',
       image: '/assets/products/door_12.jpeg',
-      description: 'An awe-inspiring arrival pavilion combining a sculpted dark-hardwood architectural entrance portal, Royal Isfahan hand-knotted silk carpet, Italian book-matched Carrara marble, and acoustic natural walnut slats.',
+      description: 'An awe-inspiring arrival gallery combining a sculpted dark-hardwood architectural pivot portal, slim carbon-steel French interior doors, a Royal Isfahan hand-knotted silk rug, and a 6-meter palace corridor runner.',
       hotspots: [
         {
           id: 'spot_pivot_door',
-          top: '48%',
+          top: '46%',
           left: '48%',
           title: 'Monolithic Oxidized Copper & Oak Entrance Portal',
           variantId: 'var_door_pivot_std',
           sku: 'DR-PVT-COPPER-28',
           price: 3850000.00,
-          specs: 'Solid Hardwood Core & Textured Relief Cladding • Class B1 Fire Safe • Smart Biometric Lock',
+          specs: '2800mm × 1500mm • Solid Walnut Core & Copper Cladding • Biometric Multi-Point Lock',
+          category: 'Luxury Doors & Entries'
+        },
+        {
+          id: 'spot_foyer_french',
+          top: '42%',
+          left: '82%',
+          title: 'Aurelia Slim Steel French Double Doors',
+          variantId: 'var_door_french_std',
+          sku: 'DR-FRN-STEEL-26',
+          price: 2650000.00,
+          specs: '2600mm × 1800mm • Precision Carbon Steel Frame • Double Tempered Low-E Glass',
           category: 'Luxury Doors & Entries'
         },
         {
           id: 'spot_carpet_foyer',
-          top: '85%',
-          left: '55%',
+          top: '83%',
+          left: '54%',
           title: 'Royal Isfahan Hand-Knotted Silk & Wool Rug',
           variantId: 'var_carpet_isfahan_3x2',
           sku: 'HC-CRPT-ISF-3020',
           price: 1850000.00,
-          specs: '3000mm x 2000mm • 80% NZ Highland Wool, 20% Mulberry Silk • 1.2M Knots/m²',
-          category: 'Luxury Architectural Carpets'
+          specs: '3000mm × 2000mm • 80% NZ Highland Wool, 20% Mulberry Silk • 1.2M Knots/m²',
+          category: 'Carpets & Silk Rugs'
         },
         {
-          id: 'spot_marble_floor',
-          top: '82%',
-          left: '20%',
-          title: 'Book-Matched Carrara Marble Slabs',
-          variantId: 'var_marble_slab_60',
-          sku: 'FS-MARB-SLB60',
-          price: 110000.00,
-          specs: '100% Authentic Italian Carrara Marble • Mirror Gloss Polish (per m²)',
-          category: 'Flooring & Stone'
-        },
-        {
-          id: 'spot_walnut_panel',
-          top: '40%',
-          left: '88%',
-          title: 'Acoustic Natural Walnut Wall Slats',
-          variantId: 'var_panel_walnut',
-          sku: 'WH-WOOD-WAL',
-          price: 65000.00,
-          specs: 'Natural American Walnut Slats & Sound-Damping Acoustic Felt (per panel)',
-          category: 'Wall Systems'
+          id: 'spot_foyer_runner',
+          top: '78%',
+          left: '22%',
+          title: 'Executive Palace Grand Gallery Silk Runner',
+          variantId: 'var_carpet_runner_6x1',
+          sku: 'HC-CRPT-RUN-6010',
+          price: 1750000.00,
+          specs: '6000mm × 1000mm • High-Traffic Diplomatic Corridor Silk & Wool Weave',
+          category: 'Carpets & Silk Rugs'
         }
       ]
     },
     {
       id: 'lounge',
-      name: 'Executive Living & Lounge Suite',
-      badge: 'ROYAL SALON & BESPOKE SEATING',
+      name: 'Imperial Royal Salon & Majlis',
+      badge: '24K GILT ROYAL SALON SUITE',
       image: '/assets/products/chairs/chair_17.jpeg',
-      description: 'A palatial formal reception lounge pairing our Bosphorus hand-carved champagne-gilt salon suite and medallion damask armchairs with a 4m × 3m Royal Isfahan silk-and-wool rug and bookmatched Calacatta marble surfaces.',
+      description: 'A palatial formal reception lounge pairing our Bosphorus hand-carved champagne-gilt salon suite and medallion damask armchairs with a 4m × 3m Royal Isfahan silk-and-wool rug and carved European oak portal.',
       hotspots: [
         {
           id: 'spot_lounge_suite',
-          top: '27%',
-          left: '51%',
+          top: '32%',
+          left: '52%',
           title: 'Bosphorus Taupe Damask & Champagne Gilt Salon Suite',
           variantId: 'var_chair_17_suite',
           sku: 'HC-FURN-BSP-17',
           price: 9850000.00,
-          specs: '9-Seater Complete Palace Suite • Carved Beechwood & Silk Damask • Includes Oval Marble Table',
-          category: 'Luxury Seating & Bespoke Furniture'
+          specs: '9-Seater Complete Palace Suite • Carved Beechwood & Silk Damask • Includes Oval Salon Table',
+          category: 'Chairs & Royal Furniture'
         },
         {
           id: 'spot_lounge_armchairs',
           top: '60%',
-          left: '30%',
-          title: 'Medallion-Back Taupe Damask Armchairs & Marble Table',
+          left: '29%',
+          title: 'Medallion-Back Taupe Damask Armchairs & Salon Table',
           variantId: 'var_chair_18_set',
           sku: 'HC-FURN-BSP-18',
           price: 3600000.00,
-          specs: 'Pair of Oval Medallion Lounge Thrones + Cabriole Natural Stone Cocktail Table',
-          category: 'Luxury Seating & Bespoke Furniture'
+          specs: 'Pair of Oval Medallion Lounge Thrones + Carved Cabriole Center Table',
+          category: 'Chairs & Royal Furniture'
         },
         {
           id: 'spot_lounge_carpet',
-          top: '75%',
-          left: '52%',
+          top: '78%',
+          left: '54%',
           title: 'Royal Isfahan Hand-Knotted Silk & Wool Rug (4m × 3m)',
           variantId: 'var_carpet_isfahan_4x3',
           sku: 'HC-CRPT-ISF-4030',
           price: 3400000.00,
-          specs: '4000mm x 3000mm • 80% Highland Wool & 20% Pure Mulberry Silk • 1,200,000 Knots/m²',
-          category: 'Luxury Architectural Carpets'
+          specs: '4000mm × 3000mm • 80% Highland Wool & 20% Pure Mulberry Silk • 1,200,000 Knots/m²',
+          category: 'Carpets & Silk Rugs'
         },
         {
-          id: 'spot_lounge_marble',
-          top: '43%',
-          left: '52%',
-          title: 'Bookmatched Italian Calacatta Oro Marble Slabs',
-          variantId: 'var_marble_calacatta_m2',
-          sku: 'FS-MARB-CAL-M2',
-          price: 145000.00,
-          specs: 'Quarried in Carrara, Italy • 95-Gloss Diamond Liquid Mirror Polish (per m²)',
-          category: 'Flooring & Marble Slabs'
+          id: 'spot_lounge_oak_door',
+          top: '36%',
+          left: '16%',
+          title: 'Imperial Hand-Carved European Oak Portal',
+          variantId: 'var_door_classic_std',
+          sku: 'DR-OAK-IMPERIAL-24',
+          price: 3400000.00,
+          specs: '2400mm × 1200mm • Solid Slavonian White Oak • 24K Gold-Leaf Relief Accents',
+          category: 'Luxury Doors & Entries'
         }
       ]
     },
     {
-      id: 'wardrobe',
-      name: 'Executive Master Dressing Suite',
-      badge: 'WHOLE-HOUSE BESPOKE JOINERY',
-      image: '/assets/products/interior_3.jpeg',
-      description: 'A bespoke dressing suite outfitted with floor-to-ceiling modular American walnut wardrobes, Imperial Kashan medallion wool carpet, and architectural slim-profile carbon steel French doors.',
+      id: 'platinum',
+      name: 'Platinum VIP Reception Lounge',
+      badge: 'ROSE-FILIGREE & MULBERRY SILK',
+      image: '/assets/products/chairs/chair_12.jpeg',
+      description: 'Our flagship metallic champagne-silver reception salon featuring open-pierced rose-filigree beechwood seating, matching sculpted wingback bergères, and a Presidential Sapphire hand-carved silk rug.',
       hotspots: [
         {
-          id: 'spot_wardrobe_suite',
-          top: '45%',
-          left: '32%',
-          title: 'Modular Custom American Walnut Wardrobe',
-          variantId: 'var_wardrobe_walnut',
-          sku: 'WH-WARD-WLN',
-          price: 4200000.00,
-          specs: '3200mm (H) • Solid Walnut Veneer • Sensor Integrated LED Channels',
-          category: 'Whole-House Customization'
-        },
-        {
-          id: 'spot_carpet_wardrobe',
-          top: '82%',
-          left: '52%',
-          title: 'Imperial Kashan Medallion Wool Carpet',
-          variantId: 'var_carpet_kashan_3x2',
-          sku: 'HC-CRPT-KSH-3020',
-          price: 1450000.00,
-          specs: '3000mm x 2000mm • 100% Hand-Spun Ghazni Wool • Heavy Contract Footfall Grade',
-          category: 'Luxury Architectural Carpets'
-        },
-        {
-          id: 'spot_french_door',
-          top: '42%',
-          left: '78%',
-          title: 'Aurelia Carbon Steel French Double Doors',
-          variantId: 'var_door_french_std',
-          sku: 'DR-FRN-STD',
-          price: 2450000.00,
-          specs: 'Slim Carbon Steel Stile • Double Tempered Acoustic Glass • Matte Black Finish',
-          category: 'Luxury Doors & Entries'
-        },
-        {
-          id: 'spot_island_top',
-          top: '64%',
-          left: '60%',
-          title: 'Carrara Marble Dressing Island Counter',
-          variantId: 'var_marble_slab_60',
-          sku: 'FS-MARB-SLB60',
-          price: 110000.00,
-          specs: 'Precision CNC Mitred Edges • Scratch & Stain Resistant Protective Sealant',
-          category: 'Flooring & Stone'
-        }
-      ]
-    },
-    {
-      id: 'bath',
-      name: 'Luxury Spa Bath & Wellness',
-      badge: 'SPA-GRADE MONOLITHIC WELLNESS',
-      image: '/assets/products/interior_2.jpeg',
-      description: 'A serene master wellness sanctuary with monolithic freestanding resin composite baths, concealed aluminum-frame wall-flush doors, and non-porous marble surfaces.',
-      hotspots: [
-        {
-          id: 'spot_stone_bathtub',
-          top: '64%',
-          left: '50%',
-          title: 'Freestanding Solid Resin Stone Bathtub',
-          variantId: 'var_bathtub_std',
-          sku: 'SW-BATHT-STD',
-          price: 1850000.00,
-          specs: '1700mm x 800mm • Solid Resin Composite Stone • Matte White Velvet Finish',
-          category: 'Sanitary Ware & Baths'
-        },
-        {
-          id: 'spot_flush_door',
-          top: '40%',
-          left: '82%',
-          title: 'Concealed Aluminum Wall-Flush Door',
-          variantId: 'var_door_flush_std',
-          sku: 'DR-FLS-STD',
-          price: 950000.00,
-          specs: 'Concealed Magnetic Latch • Invisible Frame • Paint-to-Wall Ready',
-          category: 'Luxury Doors & Entries'
-        },
-        {
-          id: 'spot_glass_door',
-          top: '42%',
-          left: '18%',
-          title: 'Frosted Glass Privacy Door (Brushed Gold)',
-          variantId: 'var_door_glass_std',
-          sku: 'DR-GLS-STD',
-          price: 1150000.00,
-          specs: 'Acid-Etched Tempered Glass • Brushed Gold Architectural Pivot Hardware',
-          category: 'Luxury Doors & Entries'
-        },
-        {
-          id: 'spot_marble_vanity',
-          top: '55%',
-          left: '32%',
-          title: 'Italian Carrara Stone Vanity Slab',
-          variantId: 'var_marble_slab_60',
-          sku: 'FS-MARB-SLB60',
-          price: 110000.00,
-          specs: 'Precision CNC Basin Apertures • Water-Repellent Seal (per m²)',
-          category: 'Flooring & Stone'
-        }
-      ]
-    },
-    {
-      id: 'culinary',
-      name: 'Minimalist Culinary Studio',
-      badge: 'CONTEMPORARY GASTRONOMIC LIVING',
-      image: '/assets/products/interior_4.jpeg',
-      description: 'An open-concept minimalist culinary studio featuring soft-closing architectural sliding glass pocket doors, Aura abstract low-pile silk carpet runner, and acoustic walnut slatted ceilings.',
-      hotspots: [
-        {
-          id: 'spot_sliding_door',
+          id: 'spot_plat_suite',
           top: '38%',
-          left: '22%',
-          title: 'Minimalist Pocket Sliding Glass Door',
-          variantId: 'var_door_sliding_std',
-          sku: 'DR-SLD-STD',
-          price: 1800000.00,
-          specs: 'Extruded Aluminum Low-E Glass • Soft-Close Hidden Tracks • Charcoal Finish',
-          category: 'Luxury Doors & Entries'
+          left: '50%',
+          title: 'Anatolian Platinum Rose-Filigree 8-Seater Salon Suite',
+          variantId: 'var_chair_12_suite',
+          sku: 'HC-FURN-PLT-12',
+          price: 11200000.00,
+          specs: '8-Seater Flagship Suite • Champagne-Silver Rose-Relief Beechwood & Dove-Grey Velvet',
+          category: 'Chairs & Royal Furniture'
         },
         {
-          id: 'spot_carpet_culinary',
-          top: '78%',
+          id: 'spot_plat_wingback',
+          top: '55%',
+          left: '78%',
+          title: 'Sculpted Rose-Relief Wingback Armchairs (Pair)',
+          variantId: 'var_chair_15_pair',
+          sku: 'HC-FURN-PLT-15',
+          price: 2750000.00,
+          specs: 'Pair of Curved-Wing Salon Bergères • Pierced Silver-Leaf Filigree Flanks',
+          category: 'Chairs & Royal Furniture'
+        },
+        {
+          id: 'spot_plat_rug',
+          top: '82%',
           left: '48%',
-          title: 'Aura Minimalist Abstract Silk & Wool Rug',
-          variantId: 'var_carpet_abstract_3x2',
-          sku: 'HC-CRPT-ABS-3020',
-          price: 980000.00,
-          specs: '3000mm x 2000mm • Botanical Bamboo Silk & Matte Wool • Carved High-Low Pile',
-          category: 'Luxury Architectural Carpets'
+          title: 'Presidential Sapphire Hand-Carved Silk Rug',
+          variantId: 'var_carpet_sapphire_35x25',
+          sku: 'HC-CRPT-SAP-3525',
+          price: 2900000.00,
+          specs: '3500mm × 2500mm • Deep Sapphire Pile with Raised Champagne Gold Silk Highlights',
+          category: 'Carpets & Silk Rugs'
         },
         {
-          id: 'spot_ceiling_slats',
-          top: '25%',
-          left: '75%',
-          title: 'Acoustic Natural Walnut Ceiling Panels',
-          variantId: 'var_panel_walnut',
-          sku: 'WH-WOOD-WAL',
-          price: 65000.00,
-          specs: 'Class B1 Fire-Safe Natural American Walnut Slats & Acoustic Absorptive Backing',
-          category: 'Wall Systems'
-        },
-        {
-          id: 'spot_waterfall_marble',
-          top: '62%',
-          left: '70%',
-          title: 'Carrara Marble Waterfall Island Counter',
-          variantId: 'var_marble_slab_60',
-          sku: 'FS-MARB-SLB60',
-          price: 110000.00,
-          specs: 'Continuous Vein-Matched Waterfall Edges • Polished Mirror Gloss Finish',
-          category: 'Flooring & Stone'
+          id: 'spot_plat_door',
+          top: '34%',
+          left: '18%',
+          title: 'Acid-Etched Reeded Glass Privacy Door',
+          variantId: 'var_door_glass_std',
+          sku: 'DR-GLS-REED-22',
+          price: 1450000.00,
+          specs: '2200mm × 900mm • 12mm Reeded Tempered Glass & Brushed Champagne Brass Frame',
+          category: 'Luxury Doors & Entries'
         }
       ]
     }
@@ -321,7 +215,7 @@ export default function ShopTheLook({ onAddToCart }) {
           Shop The Look: Architectural Environments
         </h1>
         <p className="section-subtitle" style={{ margin: '0 auto' }}>
-          Examine fully integrated interior commissions. Select the architectural hotspots on doors, rugs, and stonework to view material specifications or commission the complete turnkey package.
+          Examine fully integrated interior commissions. Select the architectural hotspots on bespoke doors, royal salon chairs, and hand-knotted silk rugs to view specifications or commission the complete room package with a 5% turnkey discount.
         </p>
       </div>
 

@@ -169,66 +169,25 @@ const SHOWROOM_ITEMS = [
     ]
   },
   {
-    id: 'marble-calacatta-3d',
-    name: 'Italian Bookmatched Calacatta Oro Slabs',
-    category: 'Italian Marble & Stonework',
-    sku: 'HC-MARBLE-CALACATTA-3D',
-    price: 2950000,
-    dimensions: '2,800mm (W) × 1,900mm (H) × 20mm (T)',
-    leadTime: 'Direct Sourcing & Polishing',
-    desc: 'Quarried in Carrara, Italy. Precision mirror-matched continuous marble slab paneling finished with a 95-gloss diamond polish for dramatic feature walls.',
+    id: 'chair-royal-3d',
+    name: 'Imperial 24K Gold-Leaf Carved Salon Throne',
+    category: 'Chairs & Royal Furniture',
+    sku: 'HC-FURN-CEL-02-3D',
+    price: 1550000,
+    dimensions: '980mm (W) × 940mm (D) × 1,280mm (H)',
+    leadTime: 'In Stock / Maiduguri Showroom Gallery',
+    desc: 'Ceremonial high-crest royal throne armchair hand-carved from kiln-dried European beechwood in mirror 24K gold leaf with diamond-tufted silk velvet upholstery.',
     finishes: [
-      { id: 'gold', name: 'Calacatta Oro (Warm Gold Veining)', color: '#f8fafc', metalness: 0.15, roughness: 0.1 },
-      { id: 'nero', name: 'Nero Marquina (Black Velvet & White)', color: '#11141a', metalness: 0.15, roughness: 0.1 },
-      { id: 'verde', name: 'Verde Alpi (Deep Alpine Emerald)', color: '#0f291e', metalness: 0.15, roughness: 0.1 }
+      { id: 'celadon-gold', name: 'Imperial Celadon Velvet & 24K Gold Leaf', color: '#4d7c73', metalness: 0.12, roughness: 0.72 },
+      { id: 'pearl-champagne', name: 'Versailles Pearl Ivory & Champagne Gilt', color: '#ede6d6', metalness: 0.1, roughness: 0.75 },
+      { id: 'platinum-dove', name: 'Anatolian Dove-Grey & Platinum Silver', color: '#94a3b8', metalness: 0.18, roughness: 0.68 },
+      { id: 'sultana-blush', name: 'Sultana Rose-Blush Velvet & 24K Gold', color: '#b0727b', metalness: 0.12, roughness: 0.72 }
     ],
     features: [
-      'Sub-millimeter CNC bookmatched mirror symmetry',
-      'Micro-mesh resin backing for seismic tensile strength',
-      '95-Gloss diamond liquid mirror finish',
-      'Pre-sealed with Oleophobic stain resistance'
-    ]
-  },
-  {
-    id: 'bath-monolith-3d',
-    name: 'Monolithic Freestanding Stone Bathtub',
-    category: 'Sanitary Ware & Baths',
-    sku: 'HC-BATH-MONOLITH-3D',
-    price: 3200000,
-    dimensions: '1,850mm (L) × 880mm (W) × 580mm (H)',
-    leadTime: '15 – 25 Business Days',
-    desc: 'Carved from a solid composite mineral stone block, providing exceptional thermal heat retention, velvet tactile matte finish, and integrated overflow.',
-    finishes: [
-      { id: 'matte-white', name: 'Honed Matte Carrara White', color: '#f1f5f9', metalness: 0.05, roughness: 0.4 },
-      { id: 'volcanic-black', name: 'Volcanic Basalt Matte Black', color: '#1e242b', metalness: 0.05, roughness: 0.45 },
-      { id: 'travertine', name: 'Classic Roman Travertine Stone', color: '#d8c29d', metalness: 0.05, roughness: 0.55 }
-    ],
-    features: [
-      'Solid surface cast stone composite (210 kg dry weight)',
-      'Exceptional thermal insulation keeps water hot 2x longer',
-      'Integrated hidden chrome/gold pop-up waste drain',
-      'Non-porous anti-bacterial velvet tactile finish'
-    ]
-  },
-  {
-    id: 'wardrobe-minimalist-3d',
-    name: 'Italian Modular Walk-In Wardrobe & Joinery System',
-    category: 'Whole-House Modular Joinery',
-    sku: 'HC-WARDROBE-ITALIAN-3D',
-    price: 5200000,
-    dimensions: '3,200mm (W) × 2,600mm (H) × 600mm (D)',
-    leadTime: '30 – 45 Business Days',
-    desc: 'Bespoke floor-to-ceiling modular wardrobe featuring Italian smoked timber veneers, integrated concealed 3000K warm LED illumination, fluted bronze pull profiles, and soft-close Blum hardware.',
-    finishes: [
-      { id: 'smoked-eucalyptus', name: 'Smoked Eucalyptus & Bronze', color: '#2b231c', metalness: 0.25, roughness: 0.65 },
-      { id: 'sahara-noir', name: 'Sahara Noir Timber & Dark Brass', color: '#18181b', metalness: 0.45, roughness: 0.5 },
-      { id: 'champagne-oak', name: 'Bleached Nordic Oak & Champagne', color: '#c4ad8e', metalness: 0.2, roughness: 0.7 }
-    ],
-    features: [
-      'Concealed vertical micro-recessed 3000K LED channels',
-      'Aircraft-grade extruded aluminum support stiles',
-      'Full-extension velvet-lined jewelry and watch drawers',
-      'Sub-millimeter CNC ceiling scribing for zero gap'
+      'Hand-carved kiln-dried European beechwood structural frame',
+      'Authentic 24K gold-leaf & champagne patina gilding',
+      'Deep diamond button-tufted stain-resistant silk velvet',
+      'High-resilience multi-density salon seating suspension'
     ]
   }
 ];
@@ -597,201 +556,100 @@ export default function ThreeDShowroom({ onAddToCart, setActiveTab }) {
     }
 
     // =========================================================================
-    // MODEL 3: ITALIAN BOOKMATCHED CALACATTA MARBLE SLAB
+    // MODEL 3: IMPERIAL 24K GOLD-LEAF CARVED SALON THRONE
     // =========================================================================
-    else if (activeItemId === 'marble-calacatta-3d') {
-      const marbleTex = createMarbleTexture(selectedFinish?.id || 'gold');
-
-      const slabWidth = 2.4;
-      const slabHeight = 1.6;
-      const slabThick = 0.06;
-
-      const marbleMat = new THREE.MeshPhysicalMaterial({
-        map: marbleTex,
-        roughness: 0.08,
-        metalness: 0.1,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.05,
-        reflectivity: 0.9
+    else if (activeItemId === 'chair-royal-3d') {
+      const isSilver = selectedFinish?.id === 'platinum-dove';
+      const giltMat = new THREE.MeshStandardMaterial({
+        color: isSilver ? 0xd8dee9 : 0xd4af37,
+        metalness: 0.92,
+        roughness: 0.22
       });
-
-      // Left Bookmatched Slab
-      const slabLeftGeo = new THREE.BoxGeometry(slabWidth / 2 - 0.01, slabHeight, slabThick);
-      const slabLeft = new THREE.Mesh(slabLeftGeo, marbleMat);
-      slabLeft.position.set(-(slabWidth / 4) - 0.005, slabHeight / 2 + 0.15, 0);
-      slabLeft.castShadow = true;
-      modelGroup.add(slabLeft);
-
-      // Right Bookmatched Slab (Mirrored UV scale)
-      const slabRight = new THREE.Mesh(slabLeftGeo, marbleMat);
-      slabRight.rotation.y = Math.PI; // Invert to simulate true mirror bookmatching!
-      slabRight.position.set((slabWidth / 4) + 0.005, slabHeight / 2 + 0.15, 0);
-      slabRight.castShadow = true;
-      modelGroup.add(slabRight);
-
-      // Architectural Gold Mounting Stand Base
-      const standMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.9, roughness: 0.25 });
-      const standBaseGeo = new THREE.BoxGeometry(slabWidth + 0.2, 0.12, 0.4);
-      const standBase = new THREE.Mesh(standBaseGeo, standMat);
-      standBase.position.set(0, 0.12, 0);
-      standBase.castShadow = true;
-      modelGroup.add(standBase);
-    }
-
-    // =========================================================================
-    // MODEL 4: FREESTANDING MONOLITHIC STONE BATHTUB
-    // =========================================================================
-    else if (activeItemId === 'bath-monolith-3d') {
-      const bathMat = new THREE.MeshStandardMaterial({
+      const velvetMat = new THREE.MeshStandardMaterial({
         color: finishColor,
         roughness: roughness,
         metalness: metalness
       });
 
-      // Outer elliptical bathtub shell
-      const outerGeo = new THREE.CylinderGeometry(0.85, 0.75, 0.7, 48);
-      outerGeo.scale(1.35, 1, 0.85); // Elliptical profile
-      const outerMesh = new THREE.Mesh(outerGeo, bathMat);
-      outerMesh.position.set(0, 0.45, 0);
-      outerMesh.castShadow = true;
-      outerMesh.receiveShadow = true;
-      modelGroup.add(outerMesh);
-
-      // Inner basin water surface
-      const waterMat = new THREE.MeshStandardMaterial({
-        color: 0x38bdf8,
-        roughness: 0.1,
-        metalness: 0.8,
-        transparent: true,
-        opacity: 0.75
-      });
-      const waterGeo = new THREE.CylinderGeometry(0.78, 0.78, 0.02, 32);
-      waterGeo.scale(1.25, 1, 0.75);
-      const water = new THREE.Mesh(waterGeo, waterMat);
-      water.position.set(0, 0.65, 0);
-      modelGroup.add(water);
-
-      // Luxury Gold Freestanding Floor Filler Tap Assembly
-      const tapMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.95, roughness: 0.15 });
-      
-      const tapStemGeo = new THREE.CylinderGeometry(0.02, 0.02, 1.1, 16);
-      const tapStem = new THREE.Mesh(tapStemGeo, tapMat);
-      tapStem.position.set(0, 0.6, -0.75);
-      tapStem.castShadow = true;
-      modelGroup.add(tapStem);
-
-      const tapSpoutGeo = new THREE.TorusGeometry(0.12, 0.02, 16, 16, Math.PI);
-      const tapSpout = new THREE.Mesh(tapSpoutGeo, tapMat);
-      tapSpout.position.set(0, 1.15, -0.63);
-      tapSpout.rotation.y = Math.PI / 2;
-      modelGroup.add(tapSpout);
-    }
-
-    // =========================================================================
-    // MODEL 5: WHOLE-HOUSE MODULAR WARDROBE & JOINERY
-    // =========================================================================
-    else if (activeItemId === 'wardrobe-minimalist-3d') {
-      const wardrobeWidth = 2.4;
-      const wardrobeHeight = 2.1;
-      const wardrobeDepth = 0.55;
-
-      const carcassMat = new THREE.MeshStandardMaterial({
-        color: finishColor,
-        roughness: roughness,
-        metalness: metalness
+      // 4 Cabriole Gilt Legs
+      const legGeo = new THREE.CylinderGeometry(0.045, 0.028, 0.46, 20);
+      const legPositions = [
+        [-0.44, 0.31, 0.38],
+        [0.44, 0.31, 0.38],
+        [-0.44, 0.31, -0.38],
+        [0.44, 0.31, -0.38]
+      ];
+      legPositions.forEach(([lx, ly, lz]) => {
+        const leg = new THREE.Mesh(legGeo, giltMat);
+        leg.position.set(lx, ly, lz);
+        leg.castShadow = true;
+        modelGroup.add(leg);
       });
 
-      // Back Panel
-      const backGeo = new THREE.BoxGeometry(wardrobeWidth, wardrobeHeight, 0.02);
-      const back = new THREE.Mesh(backGeo, carcassMat);
-      back.position.set(0, wardrobeHeight / 2 + 0.08, -wardrobeDepth / 2);
-      back.receiveShadow = true;
-      modelGroup.add(back);
+      // Carved Gilt Apron Base Rail
+      const apronGeo = new THREE.BoxGeometry(1.02, 0.1, 0.88);
+      const apron = new THREE.Mesh(apronGeo, giltMat);
+      apron.position.set(0, 0.56, 0);
+      apron.castShadow = true;
+      modelGroup.add(apron);
 
-      // Outer Frame (Top, Bottom, Left, Right)
-      const topGeo = new THREE.BoxGeometry(wardrobeWidth, 0.04, wardrobeDepth);
-      const top = new THREE.Mesh(topGeo, carcassMat);
-      top.position.set(0, wardrobeHeight + 0.08, 0);
-      top.castShadow = true;
-      modelGroup.add(top);
+      // Plush Velvet Seat Deck
+      const seatGeo = new THREE.BoxGeometry(0.94, 0.18, 0.82);
+      const seat = new THREE.Mesh(seatGeo, velvetMat);
+      seat.position.set(0, 0.68, 0.02);
+      seat.castShadow = true;
+      seat.receiveShadow = true;
+      modelGroup.add(seat);
 
-      const bottom = new THREE.Mesh(topGeo, carcassMat);
-      bottom.position.set(0, 0.1, 0);
-      bottom.receiveShadow = true;
-      modelGroup.add(bottom);
+      // High Ceremonial Tufted Backrest + Gilded Baroque Frame
+      const backFrameGeo = new THREE.CylinderGeometry(0.52, 0.48, 1.18, 32);
+      backFrameGeo.scale(1.0, 1.0, 0.22);
+      const backFrame = new THREE.Mesh(backFrameGeo, giltMat);
+      backFrame.position.set(0, 1.32, -0.38);
+      backFrame.castShadow = true;
+      modelGroup.add(backFrame);
 
-      const sideGeo = new THREE.BoxGeometry(0.04, wardrobeHeight, wardrobeDepth);
-      const sideLeft = new THREE.Mesh(sideGeo, carcassMat);
-      sideLeft.position.set(-wardrobeWidth / 2 + 0.02, wardrobeHeight / 2 + 0.08, 0);
-      sideLeft.castShadow = true;
-      modelGroup.add(sideLeft);
+      const backPadGeo = new THREE.CylinderGeometry(0.45, 0.42, 1.04, 32);
+      backPadGeo.scale(1.0, 1.0, 0.24);
+      const backPad = new THREE.Mesh(backPadGeo, velvetMat);
+      backPad.position.set(0, 1.31, -0.34);
+      backPad.castShadow = true;
+      modelGroup.add(backPad);
 
-      const sideRight = new THREE.Mesh(sideGeo, carcassMat);
-      sideRight.position.set(wardrobeWidth / 2 - 0.02, wardrobeHeight / 2 + 0.08, 0);
-      sideRight.castShadow = true;
-      modelGroup.add(sideRight);
+      // Crown Medallion Crest Finial
+      const crestGeo = new THREE.TorusGeometry(0.14, 0.032, 16, 32);
+      const crest = new THREE.Mesh(crestGeo, giltMat);
+      crest.position.set(0, 1.94, -0.38);
+      crest.castShadow = true;
+      modelGroup.add(crest);
 
-      // Two Internal Divider Partitions (3 equal vertical bays)
-      const divider1 = new THREE.Mesh(sideGeo, carcassMat);
-      divider1.position.set(-wardrobeWidth / 6, wardrobeHeight / 2 + 0.08, 0);
-      divider1.castShadow = true;
-      modelGroup.add(divider1);
+      // Scrolled Padded Armrests & Gilt Supports
+      [-0.48, 0.48].forEach((ax) => {
+        const armPostGeo = new THREE.CylinderGeometry(0.035, 0.03, 0.36, 16);
+        const armPost = new THREE.Mesh(armPostGeo, giltMat);
+        armPost.position.set(ax, 0.78, 0.34);
+        armPost.castShadow = true;
+        modelGroup.add(armPost);
 
-      const divider2 = new THREE.Mesh(sideGeo, carcassMat);
-      divider2.position.set(wardrobeWidth / 6, wardrobeHeight / 2 + 0.08, 0);
-      divider2.castShadow = true;
-      modelGroup.add(divider2);
+        const armRailGeo = new THREE.BoxGeometry(0.11, 0.09, 0.78);
+        const armRail = new THREE.Mesh(armRailGeo, velvetMat);
+        armRail.position.set(ax, 0.98, 0.0);
+        armRail.castShadow = true;
+        modelGroup.add(armRail);
 
-      // Horizontal Shelves
-      const shelfGeo = new THREE.BoxGeometry(wardrobeWidth / 3 - 0.04, 0.025, wardrobeDepth - 0.04);
-      
-      const shelf1 = new THREE.Mesh(shelfGeo, carcassMat);
-      shelf1.position.set(-wardrobeWidth / 3, wardrobeHeight * 0.65, 0);
-      modelGroup.add(shelf1);
+        const armTrimGeo = new THREE.BoxGeometry(0.125, 0.03, 0.8);
+        const armTrim = new THREE.Mesh(armTrimGeo, giltMat);
+        armTrim.position.set(ax, 0.93, 0.0);
+        modelGroup.add(armTrim);
+      });
 
-      const shelf2 = new THREE.Mesh(shelfGeo, carcassMat);
-      shelf2.position.set(0, wardrobeHeight * 0.75, 0);
-      modelGroup.add(shelf2);
-
-      const shelf3 = new THREE.Mesh(shelfGeo, carcassMat);
-      shelf3.position.set(wardrobeWidth / 3, wardrobeHeight * 0.5, 0);
-      modelGroup.add(shelf3);
-
-      // Inset Bronze Clothes Hanging Rods
-      const rodMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.95, roughness: 0.2 });
-      const rodGeo = new THREE.CylinderGeometry(0.012, 0.012, wardrobeWidth / 3 - 0.05, 16);
-      
-      const rod1 = new THREE.Mesh(rodGeo, rodMat);
-      rod1.rotation.z = Math.PI / 2;
-      rod1.position.set(-wardrobeWidth / 3, wardrobeHeight * 0.6, 0);
-      modelGroup.add(rod1);
-
-      const rod2 = new THREE.Mesh(rodGeo, rodMat);
-      rod2.rotation.z = Math.PI / 2;
-      rod2.position.set(0, wardrobeHeight * 0.7, 0);
-      modelGroup.add(rod2);
-
-      // Integrated Warm LED Strip Lighting Channels
-      const ledMat = new THREE.MeshBasicMaterial({ color: 0xffe8a3 });
-      const ledGeo = new THREE.BoxGeometry(0.01, wardrobeHeight * 0.95, 0.01);
-      
-      const led1 = new THREE.Mesh(ledGeo, ledMat);
-      led1.position.set(-wardrobeWidth / 2 + 0.04, wardrobeHeight / 2 + 0.08, wardrobeDepth / 2 - 0.03);
-      modelGroup.add(led1);
-
-      const led2 = new THREE.Mesh(ledGeo, ledMat);
-      led2.position.set(wardrobeWidth / 2 - 0.04, wardrobeHeight / 2 + 0.08, wardrobeDepth / 2 - 0.03);
-      modelGroup.add(led2);
-
-      // Sleek Vertical Bronze Full-Height Edge Trim
-      const trimGeo = new THREE.BoxGeometry(0.015, wardrobeHeight, 0.02);
-      const trimLeft = new THREE.Mesh(trimGeo, rodMat);
-      trimLeft.position.set(-wardrobeWidth / 6, wardrobeHeight / 2 + 0.08, wardrobeDepth / 2);
-      modelGroup.add(trimLeft);
-
-      const trimRight = new THREE.Mesh(trimGeo, rodMat);
-      trimRight.position.set(wardrobeWidth / 6, wardrobeHeight / 2 + 0.08, wardrobeDepth / 2);
-      modelGroup.add(trimRight);
+      // Accent Lumbar Bolster Cushion
+      const bolsterGeo = new THREE.CylinderGeometry(0.09, 0.09, 0.56, 24);
+      const bolster = new THREE.Mesh(bolsterGeo, giltMat);
+      bolster.rotation.z = Math.PI / 2;
+      bolster.position.set(0, 0.84, -0.2);
+      bolster.castShadow = true;
+      modelGroup.add(bolster);
     }
 
   }, [activeItemId, selectedFinish]);

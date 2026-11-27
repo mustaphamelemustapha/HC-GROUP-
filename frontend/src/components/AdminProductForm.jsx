@@ -16,13 +16,9 @@ import {
 } from 'lucide-react';
 
 const CATEGORIES = [
-  { id: 'cat_furniture', name: 'Luxury Seating & Bespoke Furniture', prefix: 'HC-FURN' },
   { id: 'cat_doors', name: 'Luxury Doors & Entries', prefix: 'HC-DOOR' },
-  { id: 'cat_carpets', name: 'Luxury Architectural Carpets & Rugs', prefix: 'HC-CRPT' },
-  { id: 'cat_whole_house', name: 'Whole-House Customization', prefix: 'HC-WHC' },
-  { id: 'cat_flooring', name: 'Flooring & Staircase / Marble', prefix: 'HC-MRBL' },
-  { id: 'cat_kitchen', name: 'Kitchen & Wardrobe', prefix: 'HC-KTC' },
-  { id: 'cat_sanitary', name: 'Sanitary Ware & Baths', prefix: 'HC-SNT' }
+  { id: 'cat_carpets', name: 'Carpets & Silk Rugs', prefix: 'HC-CRPT' },
+  { id: 'cat_furniture', name: 'Chairs & Bespoke Furniture', prefix: 'HC-FURN' }
 ];
 
 const CATEGORY_DEFAULTS = {
@@ -58,50 +54,6 @@ const CATEGORY_DEFAULTS = {
     weight_kg: '18',
     volume_m3: '0.15',
     defaultImage: '/assets/products/carpets/carpet_1.jpeg'
-  },
-  cat_whole_house: {
-    prefix: 'HC-WHC',
-    material: 'Architectural Grade Walnut Joinery & Acoustic Core',
-    dimensions: 'Modular Wall-to-Wall Custom Height',
-    finish: 'Natural Matte Polyurethane & Brass Inlays',
-    flammability: 'Class A Fire Safety Standard',
-    load_capacity: 'Structural Wall Cladding Rating',
-    weight_kg: '28',
-    volume_m3: '0.35',
-    defaultImage: '/assets/products/interior_4.jpeg'
-  },
-  cat_flooring: {
-    prefix: 'HC-MRBL',
-    material: 'Natural Italian Carrara Marble / Monolithic Resin Stone',
-    dimensions: '1200mm x 600mm x 20mm per Slab',
-    finish: 'Honed Matte or High-Gloss Diamond Polished',
-    flammability: 'Non-combustible (Class A1)',
-    load_capacity: 'Heavy Vehicular & Commercial Foot Traffic',
-    weight_kg: '32',
-    volume_m3: '0.08',
-    defaultImage: '/assets/products/interior_3.jpeg'
-  },
-  cat_kitchen: {
-    prefix: 'HC-KTC',
-    material: 'Marine Grade Moisture-Resistant Core with Quartz Countertops',
-    dimensions: 'Custom Floor Plan Architectural Run',
-    finish: 'Anti-Fingerprint Super Matte Lacquer & Soft-Close Hardware',
-    flammability: 'Heat & Steam Resistant Class A',
-    load_capacity: '80 kg per Drawer Runner Capacity',
-    weight_kg: '180',
-    volume_m3: '2.5',
-    defaultImage: '/assets/products/interior_1.jpeg'
-  },
-  cat_sanitary: {
-    prefix: 'HC-SNT',
-    material: 'Composite Solid Surface Resin Stone',
-    dimensions: '1700mm x 800mm x 580mm',
-    finish: 'Velvet Matte White Anti-Bacterial Non-Porous Finish',
-    flammability: 'Non-combustible',
-    load_capacity: '500 kg Structural Capacity',
-    weight_kg: '140',
-    volume_m3: '1.2',
-    defaultImage: '/assets/products/interior_2.jpeg'
   }
 };
 
@@ -118,22 +70,14 @@ const QUICK_ASSETS = [
   { label: 'Aura Abstract Modern Rug', path: '/assets/products/carpets/carpet_4.jpeg' },
   { label: 'Heriz Royal Palace Rug', path: '/assets/products/carpets/carpet_5.jpeg' },
   { label: 'Anatolian Oushak Rug', path: '/assets/products/carpets/carpet_6.jpeg' },
-  { label: 'Sultanabad Botanical Rug', path: '/assets/products/carpets/carpet_7.jpeg' },
   { label: 'Qom Pure Mulberry Silk', path: '/assets/products/carpets/carpet_8.jpeg' },
-  { label: 'Kashmar Arabesque Rug', path: '/assets/products/carpets/carpet_9.jpeg' },
   { label: 'Nain 6-La Silk Rug', path: '/assets/products/carpets/carpet_10.jpeg' },
-  { label: 'Shirvan Geometric Rug', path: '/assets/products/carpets/carpet_11.jpeg' },
-  { label: 'Bijar Iron Silk Rug', path: '/assets/products/carpets/carpet_12.jpeg' },
-  { label: 'Sarouk Floral Rug', path: '/assets/products/carpets/carpet_13.jpeg' },
-  { label: 'Bokhara Elephant Foot', path: '/assets/products/carpets/carpet_14.jpeg' },
-  { label: 'Malayer Vintage Rug', path: '/assets/products/carpets/carpet_15.jpeg' },
-  { label: 'Kerman Royal Palace', path: '/assets/products/carpets/carpet_20.jpeg' },
-  { label: 'Isfahan Sapphire Silk', path: '/assets/products/carpets/carpet_25.jpeg' },
-  { label: 'Tabriz Medallion Gold', path: '/assets/products/carpets/carpet_30.jpeg' },
-  { label: 'Wardrobe System', path: '/assets/products/interior_1.jpeg' },
-  { label: 'Resin Bathtub', path: '/assets/products/interior_2.jpeg' },
-  { label: 'Carrara Marble', path: '/assets/products/interior_3.jpeg' },
-  { label: 'Acoustic Panels', path: '/assets/products/interior_4.jpeg' }
+  { label: 'Celadon 24K Throne Pair', path: '/assets/products/chairs/chair_01.jpeg' },
+  { label: 'Ottoman Mink 7-Seater', path: '/assets/products/chairs/chair_05.jpeg' },
+  { label: 'Versailles 9-Piece Suite', path: '/assets/products/chairs/chair_09.jpeg' },
+  { label: 'Platinum Rose-Filigree Suite', path: '/assets/products/chairs/chair_12.jpeg' },
+  { label: 'Bosphorus Damask Suite', path: '/assets/products/chairs/chair_17.jpeg' },
+  { label: 'Sultana Blush 7-Seater', path: '/assets/products/chairs/chair_20.jpeg' }
 ];
 
 export default function AdminProductForm({ initialCategory = 'cat_doors', onSuccess, onCancel }) {

@@ -94,12 +94,8 @@ app.post('/api/admin/products', async (req, res) => {
   // Ensure category exists in categories table so joins never return null category_name
   const categoryNames = {
     cat_doors: 'Luxury Doors & Entries',
-    cat_carpets: 'Luxury Architectural Carpets & Rugs',
-    cat_furniture: 'Luxury Seating & Bespoke Furniture',
-    cat_whole_house: 'Whole-House Customization',
-    cat_flooring: 'Flooring & Marble Slabs',
-    cat_kitchen: 'Kitchen & Wardrobe Systems',
-    cat_sanitary: 'Sanitary Ware & Baths'
+    cat_carpets: 'Carpets & Silk Rugs',
+    cat_furniture: 'Chairs & Bespoke Furniture'
   };
   const catName = categoryNames[category_id] || category_id;
   const catSlug = category_id.replace(/^cat_/, '').replace(/_/g, '-');
@@ -206,7 +202,9 @@ app.post('/api/admin/products', async (req, res) => {
 // GET API Categories
 app.get('/api/v1/categories', async (req, res) => {
   try {
-    const categories = await query(`SELECT * FROM categories ORDER BY name ASC`);
+    const categories = await query(
+      `SELECT * FROM categories WHERE id IN ('cat_doors', 'cat_carpets', 'cat_furniture') ORDER BY name ASC`
+    );
     res.json(categories);
   } catch (err) {
     console.error(err);
@@ -357,6 +355,7 @@ app.get('/api/v1/products', async (req, res) => {
       FROM products p
       LEFT JOIN categories c ON p.category_id = c.id
       WHERE p.is_active = 1
+        AND p.category_id IN ('cat_doors', 'cat_carpets', 'cat_furniture')
     `);
 
     // Fetch details for each product

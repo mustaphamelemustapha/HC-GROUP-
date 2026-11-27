@@ -1,15 +1,12 @@
 -- Master Seed Data for HC Group (H-C COMPANY LTD) Whole-House Architectural & Interior Showroom
 -- Currency: Nigerian Naira (₦) | Headquarters: Sir Kashim Ibrahim Way, Maiduguri, Borno State
 
--- 1. Industrial & Showroom Categories
+-- 1. Industrial & Showroom Categories (Strictly Authentic HC-ASSETS Lines: Doors, Carpets & Chairs)
+DELETE FROM categories WHERE id NOT IN ('cat_doors', 'cat_carpets', 'cat_furniture');
 INSERT OR REPLACE INTO categories (id, name, slug, parent_id) VALUES
 ('cat_doors', 'Luxury Doors & Entries', 'luxury-doors-entries', NULL),
-('cat_carpets', 'Luxury Architectural Carpets & Rugs', 'luxury-carpets-rugs', NULL),
-('cat_furniture', 'Luxury Seating & Bespoke Furniture', 'luxury-seating-furniture', NULL),
-('cat_kitchen', 'Kitchen & Wardrobe Systems', 'kitchen-wardrobe', NULL),
-('cat_flooring', 'Flooring & Marble Slabs', 'flooring-staircase', NULL),
-('cat_sanitary', 'Sanitary Ware & Baths', 'sanitary-ware', NULL),
-('cat_whole_house', 'Whole-House Customization', 'whole-house-customization', NULL);
+('cat_carpets', 'Carpets & Silk Rugs', 'luxury-carpets-rugs', NULL),
+('cat_furniture', 'Chairs & Bespoke Furniture', 'luxury-seating-furniture', NULL);
 
 -- 2. Technical EAV Attributes
 INSERT OR REPLACE INTO attributes (id, name, display_name, data_type) VALUES
@@ -19,10 +16,13 @@ INSERT OR REPLACE INTO attributes (id, name, display_name, data_type) VALUES
 ('attr_finish', 'finish', 'Surface Finish', 'string'),
 ('attr_flammability', 'flammability', 'Fire Safety Grade', 'string');
 
--- 2b. Clean Up Legacy Test Rows, Category Mismatches & Unscaled Prices on Existing DB Volumes
+-- 2b. Purge Legacy Test Rows & Non-HC-ASSETS Categories (Marble, Kitchen, Sanitary, Acoustic)
 DELETE FROM products WHERE name LIKE 'Test%' OR name LIKE 'Size %';
+DELETE FROM products WHERE category_id NOT IN ('cat_doors', 'cat_carpets', 'cat_furniture');
 DELETE FROM products WHERE id IN ('prod_tlga1clrw', 'prod_8tym96aw6', 'prod_a41qehcww', 'prod_rmwf3xxza', 'prod_qmyqs8voh', 'prod_jz92mp2l0', 'prod_rqg5l1smf', 'prod_d0l6bzwnr', 'prod_rami8g9fy', 'prod_pok6r4kf4', 'prod_wardrobe', 'prod_bathtub');
 DELETE FROM product_variants WHERE product_id NOT IN (SELECT id FROM products);
+DELETE FROM product_attributes WHERE variant_id NOT IN (SELECT id FROM product_variants);
+DELETE FROM bulk_pricing_rules WHERE variant_id NOT IN (SELECT id FROM product_variants);
 
 -- 3. Products
 -- -------------------------------------------------------------------------------------
@@ -81,38 +81,6 @@ INSERT OR REPLACE INTO products (id, name, description, sku_prefix, category_id,
 ('prod_chair_20', 'Sultana Blush Velvet & 24K Gold-Leaf 7-Seater Suite', 'Regal bridal and VIP reception suite upholstered in rose-blush and pearl velvet over ornate 24K gold-leaf carved beechwood with twin marble nesting tables.', 'HC-FURN', 'cat_furniture', '/assets/products/chairs/chair_20.jpeg', '/assets/products/chairs/chair_video_14.mp4', 1),
 ('prod_chair_21', 'Imperial Taupe & Burnished Gold Bow-Cushion Majlis Suite', 'Grand presidential salon suite pairing twin curved 24K gold-leaf sofas, damask-backed accent armchairs with sculpted bow cushions, and round marble center table.', 'HC-FURN', 'cat_furniture', '/assets/products/chairs/chair_21.jpeg', NULL, 1);
 
--- -------------------------------------------------------------------------------------
--- D. WHOLE-HOUSE MODULAR JOINERY & KITCHENS (3 Products)
--- -------------------------------------------------------------------------------------
-INSERT OR REPLACE INTO products (id, name, description, sku_prefix, category_id, image_url, video_url, is_active) VALUES
-('prod_wardrobe_eucalyptus', 'Italian Fluted Smoked Eucalyptus Wardrobe', 'Bespoke floor-to-ceiling modular walk-in wardrobe system with smoked eucalyptus veneers, dark bronze structural stiles, concealed 3000K LED channels, and velvet jewelry drawers.', 'WH-WARD', 'cat_kitchen', '/assets/products/interior_1.jpeg', NULL, 1),
-('prod_wardrobe_walnut', 'Minimalist American Walnut Wardrobe System', 'Floor-to-ceiling modular wardrobe featuring solid American walnut edge banding, soft-close Blum hardware, integrated pant racks, and biometric hidden jewelry safe.', 'WH-WARD', 'cat_kitchen', '/assets/products/interior_1.jpeg', NULL, 1),
-('prod_kitchen_island', 'Monolithic Quartz Waterfall Kitchen Island', 'Minimalist kitchen island featuring book-matched quartz waterfall slabs, push-to-open fluted dark timber cabinetry, and integrated concealed induction prep zone.', 'WH-KTCH', 'cat_kitchen', '/assets/products/interior_5.jpeg', NULL, 1);
-
--- -------------------------------------------------------------------------------------
--- E. MARBLE & NATURAL STONE SLABS (4 Products — Including Scaled Carrara ₦110,000)
--- -------------------------------------------------------------------------------------
-INSERT OR REPLACE INTO products (id, name, description, sku_prefix, category_id, image_url, video_url, is_active) VALUES
-('prod_marble_floor', 'Carrara Marble Flooring Slabs', 'Premium grade polished Italian Carrara white marble flooring tiles (600mm x 600mm x 20mm), batch-matched for seamless residential and commercial halls.', 'FS-MARB', 'cat_flooring', '/assets/products/interior_3.jpeg', NULL, 1),
-('prod_marble_calacatta', 'Bookmatched Italian Calacatta Oro Slabs', 'Authentic Italian Calacatta Oro marble slabs quarried in Carrara, Italy. Mirror-matched continuous vein panels with a 95-gloss diamond polish for dramatic feature walls.', 'FS-MARB', 'cat_flooring', '/assets/products/interior_3.jpeg', NULL, 1),
-('prod_marble_nero', 'Nero Marquina Velvet Black Marble Slabs', 'Deep obsidian black marble with stark white crystalline calcite veining. Dense micro-crystal structure with oleophobic stain pre-seal for VIP bathrooms and lobbies.', 'FS-MARB', 'cat_flooring', '/assets/products/interior_3.jpeg', NULL, 1),
-('prod_marble_verde', 'Verde Alpi Emerald Luxury Marble Slabs', 'Deep alpine forest emerald marble with golden and white brecciated veining, finished with diamond liquid mirror polish for luxury powder rooms and executive suites.', 'FS-MARB', 'cat_flooring', '/assets/products/interior_3.jpeg', NULL, 1);
-
--- -------------------------------------------------------------------------------------
--- F. SANITARY WARE & BATHS (3 Products)
--- -------------------------------------------------------------------------------------
-INSERT OR REPLACE INTO products (id, name, description, sku_prefix, category_id, image_url, video_url, is_active) VALUES
-('prod_bath_monolith', 'Monolithic Freestanding Solid Stone Bathtub', 'Solid composite mineral stone bathtub carved into an ergonomic organic oval, providing 2x thermal heat retention, velvet tactile matte finish, and integrated pop-up drain.', 'SW-BTHT', 'cat_sanitary', '/assets/products/interior_2.jpeg', NULL, 1),
-('prod_basin_fluted', 'Freestanding Fluted Pedestal Basalt Basin', 'Carved monolithic basalt pedestal washbasin with vertical exterior flute grooves, honed anti-splash basin bowl, and floor-mounted waste connection.', 'SW-BASN', 'cat_sanitary', '/assets/products/interior_2.jpeg', NULL, 1),
-('prod_shower_brass', 'Concealed Champagne Brass Rain Shower System', 'Ceiling-recessed 400mm thermostatic rainfall shower system forged from solid brass with PVD champagne gold coating and anti-scald digital pressure balance valve.', 'SW-SHWR', 'cat_sanitary', '/assets/products/interior_2.jpeg', NULL, 1);
-
--- -------------------------------------------------------------------------------------
--- G. WHOLE-HOUSE CUSTOMIZATION & ACOUSTIC PANELS (2 Products — Including Scaled ₦65,000 Single Panel)
--- -------------------------------------------------------------------------------------
-INSERT OR REPLACE INTO products (id, name, description, sku_prefix, category_id, image_url, video_url, is_active) VALUES
-('prod_lounge_panel', 'Acoustic Wood Wall Panels', 'Seamless natural American walnut slatted wood cladding panel with high-density acoustic felt backing for luxury living room and cinema customization.', 'WH-WOOD', 'cat_whole_house', '/assets/products/interior_4.jpeg', NULL, 1),
-('prod_panel_acoustic', 'Acoustic Smoked Walnut Wall Slats (Pack of 4)', 'Contractor 4-panel bundle of seamless sound-dampening architectural wall slats featuring natural smoked walnut veneers over recycled acoustic PET felt backing.', 'WH-WOOD', 'cat_whole_house', '/assets/products/interior_4.jpeg', NULL, 1);
-
 -- Ensure zero silk/wool carpets remain mistagged under cat_doors on any existing DB
 UPDATE products SET category_id = 'cat_carpets' WHERE LOWER(name) LIKE '%carpet%' OR LOWER(name) LIKE '%rug%' OR LOWER(name) LIKE '%silk masterpiece%' OR sku_prefix LIKE 'HC-CRPT%';
 
@@ -168,31 +136,8 @@ INSERT OR REPLACE INTO product_variants (id, product_id, sku, price_markup, stoc
 ('var_chair_18_set', 'prod_chair_18', 'HC-FURN-BSP-18', 3600000.00, 5, 135.0, 2.5),
 ('var_chair_19_single', 'prod_chair_19', 'HC-FURN-BSP-19', 1680000.00, 8, 54.0, 1.05),
 ('var_chair_20_suite', 'prod_chair_20', 'HC-FURN-SLT-20', 9600000.00, 3, 380.0, 7.9),
-('var_chair_21_suite', 'prod_chair_21', 'HC-FURN-IMP-21', 10500000.00, 2, 420.0, 8.6),
+('var_chair_21_suite', 'prod_chair_21', 'HC-FURN-IMP-21', 10500000.00, 2, 420.0, 8.6);
 
--- Joinery & Kitchen (3)
-('var_wardrobe_eucalyptus_std', 'prod_wardrobe_eucalyptus', 'WH-WARD-ITA-36', 5200000.00, 12, 320.0, 5.8),
-('var_wardrobe_walnut_std', 'prod_wardrobe_walnut', 'WH-WARD-WAL-32', 4200000.00, 16, 260.0, 4.8),
-('var_kitchen_island_std', 'prod_kitchen_island', 'WH-KTCH-ISL-34', 6800000.00, 6, 450.0, 6.2),
-
--- Marble & Stone (4 — Carrara Scaled Properly to ₦110,000.00)
-('var_marble_slab_60', 'prod_marble_floor', 'FS-MARB-SLB60', 110000.00, 800, 30.0, 0.08),
-('var_marble_calacatta_m2', 'prod_marble_calacatta', 'FS-MARB-CAL-M2', 145000.00, 1200, 32.0, 0.08),
-('var_marble_nero_m2', 'prod_marble_nero', 'FS-MARB-NERO-M2', 125000.00, 950, 32.0, 0.08),
-('var_marble_verde_m2', 'prod_marble_verde', 'FS-MARB-VERDE-M2', 165000.00, 750, 34.0, 0.09),
-
--- Sanitary (3)
-('var_bath_monolith_std', 'prod_bath_monolith', 'SW-BTHT-RES-18', 1850000.00, 10, 160.0, 1.4),
-('var_basin_fluted_std', 'prod_basin_fluted', 'SW-BASN-PED-85', 680000.00, 14, 55.0, 0.4),
-('var_shower_brass_std', 'prod_shower_brass', 'SW-SHWR-BRS-40', 850000.00, 20, 12.0, 0.15),
-
--- Acoustic Panels (2 — Single Panel Scaled Properly to ₦65,000.00)
-('var_panel_walnut', 'prod_lounge_panel', 'WH-WOOD-WAL', 65000.00, 1200, 12.0, 0.04),
-('var_panel_acoustic_pack4', 'prod_panel_acoustic', 'WH-WOOD-WAL-PK4', 260000.00, 800, 38.0, 0.18);
-
--- Guarantee any legacy unscaled variants in persistent volumes are properly scaled
-UPDATE product_variants SET price_markup = 110000.00 WHERE id = 'var_marble_slab_60' OR sku = 'FS-MARB-SLB60';
-UPDATE product_variants SET price_markup = 65000.00 WHERE id = 'var_panel_walnut' OR sku = 'WH-WOOD-WAL';
 UPDATE product_variants SET price_markup = price_markup * 1000 WHERE price_markup > 0 AND price_markup < 10000;
 
 -- -------------------------------------------------------------------------------------
@@ -452,83 +397,7 @@ INSERT OR REPLACE INTO product_attributes (variant_id, attribute_id, value) VALU
 ('var_chair_21_suite', 'attr_dimensions', '2x Sofas (2500mm) + 4x Armchairs + Round Marble Table (1150mm)'),
 ('var_chair_21_suite', 'attr_load', '10-Seater Presidential Majlis Rating'),
 ('var_chair_21_suite', 'attr_finish', 'Burnished 24K Gold Leaf'),
-('var_chair_21_suite', 'attr_flammability', 'BS 5852 Crib 5'),
-
--- Joinery & Kitchen
-('var_wardrobe_eucalyptus_std', 'attr_material', 'Smoked Eucalyptus Veneers, Dark Bronze Stiles & Tempered Glass'),
-('var_wardrobe_eucalyptus_std', 'attr_dimensions', '3600mm (W) x 2800mm (H) x 650mm (D)'),
-('var_wardrobe_eucalyptus_std', 'attr_load', '650kg Total Shelving and Drawer Load Capacity'),
-('var_wardrobe_eucalyptus_std', 'attr_finish', 'Low-Sheen Natural Oil Polyurethane & Bronze Anodizing'),
-('var_wardrobe_eucalyptus_std', 'attr_flammability', 'Class B1 (S1-d0)'),
-
-('var_wardrobe_walnut_std', 'attr_material', 'Solid American Walnut Edge Banding & Moisture-Proof MDF Core'),
-('var_wardrobe_walnut_std', 'attr_dimensions', '3200mm (W) x 2600mm (H) x 650mm (D)'),
-('var_wardrobe_walnut_std', 'attr_load', '520kg Total Shelving Capacity (Blum Soft-Close)'),
-('var_wardrobe_walnut_std', 'attr_finish', 'Matte Lacquered American Walnut Veneer'),
-('var_wardrobe_walnut_std', 'attr_flammability', 'Class B1 (S1-d0)'),
-
-('var_kitchen_island_std', 'attr_material', 'Engineered Calacatta Quartz Waterfall & Fluted Marine Ply Core'),
-('var_kitchen_island_std', 'attr_dimensions', '3400mm (L) x 1100mm (W) x 900mm (H)'),
-('var_kitchen_island_std', 'attr_load', 'Scratch, Stain & 280°C Heat Thermal Resistance'),
-('var_kitchen_island_std', 'attr_finish', 'Honed Matte Quartz Surface & Smoked Oak Cabinets'),
-('var_kitchen_island_std', 'attr_flammability', 'Class A1 Fireproof Quartz Countertop'),
-
--- Marble & Stone
-('var_marble_slab_60', 'attr_material', '100% Authentic Italian Carrara White Marble'),
-('var_marble_slab_60', 'attr_dimensions', '600mm x 600mm x 20mm Thickness (per m² batch)'),
-('var_marble_slab_60', 'attr_load', 'Compressive Strength: 115 MPa'),
-('var_marble_slab_60', 'attr_finish', 'Polished Mirror Gloss'),
-('var_marble_slab_60', 'attr_flammability', 'Class A1 Non-Combustible Stone'),
-
-('var_marble_calacatta_m2', 'attr_material', '100% Authentic Italian Calacatta Oro Natural Marble'),
-('var_marble_calacatta_m2', 'attr_dimensions', '2800mm x 1800mm x 20mm Thickness (Slab Form)'),
-('var_marble_calacatta_m2', 'attr_load', 'Compressive Strength: 125 MPa (ASTM C170)'),
-('var_marble_calacatta_m2', 'attr_finish', '95-Gloss Diamond Liquid Mirror Polish (Bookmatched Pair)'),
-('var_marble_calacatta_m2', 'attr_flammability', 'Class A1 Non-Combustible Stone'),
-
-('var_marble_nero_m2', 'attr_material', 'Natural Spanish Nero Marquina Calcite-Veined Marble'),
-('var_marble_nero_m2', 'attr_dimensions', '2600mm x 1650mm x 20mm Thickness (per m²)'),
-('var_marble_nero_m2', 'attr_load', 'Compressive Strength: 120 MPa'),
-('var_marble_nero_m2', 'attr_finish', 'Oleophobic Sealed High-Mirror Polish'),
-('var_marble_nero_m2', 'attr_flammability', 'Class A1 Non-Combustible Stone'),
-
-('var_marble_verde_m2', 'attr_material', 'Quarried Italian Verde Alpi Brecciated Serpentine Marble'),
-('var_marble_verde_m2', 'attr_dimensions', '2700mm x 1700mm x 20mm Thickness (per m²)'),
-('var_marble_verde_m2', 'attr_load', 'Compressive Strength: 130 MPa'),
-('var_marble_verde_m2', 'attr_finish', 'Diamond Liquid Mirror Polish'),
-('var_marble_verde_m2', 'attr_flammability', 'Class A1 Non-Combustible Stone'),
-
--- Sanitary
-('var_bath_monolith_std', 'attr_material', 'Cast Mineral Resin Composite Solid Stone (210kg Dry Weight)'),
-('var_bath_monolith_std', 'attr_dimensions', '1800mm (L) x 850mm (W) x 580mm (H)'),
-('var_bath_monolith_std', 'attr_load', '550kg Water & Bather Capacity Load Limit'),
-('var_bath_monolith_std', 'attr_finish', 'Velvet Tactile Honed Matte White'),
-('var_bath_monolith_std', 'attr_flammability', 'Class 1 Fire Retardant'),
-
-('var_basin_fluted_std', 'attr_material', 'Monolithic Carved Natural Volcanic Basalt Stone'),
-('var_basin_fluted_std', 'attr_dimensions', '450mm (Dia) x 850mm (H)'),
-('var_basin_fluted_std', 'attr_load', 'Non-Porous Sealed Interior Bowl'),
-('var_basin_fluted_std', 'attr_finish', 'Chiseled Fluted Exterior & Honed Basin'),
-('var_basin_fluted_std', 'attr_flammability', 'Class A1 Non-Combustible'),
-
-('var_shower_brass_std', 'attr_material', 'DZR Solid Forged Brass & Ceramic Thermostatic Cartridge'),
-('var_shower_brass_std', 'attr_dimensions', '400mm x 400mm Ceiling Rain Head + Concealed Mixer'),
-('var_shower_brass_std', 'attr_load', 'Tested to 10 Bar Hydrostatic Pressure'),
-('var_shower_brass_std', 'attr_finish', 'PVD Brushed Champagne Brass'),
-('var_shower_brass_std', 'attr_flammability', 'Class A1 Metal'),
-
--- Acoustic Panels
-('var_panel_walnut', 'attr_material', 'Natural American Walnut Slats & High-Density Acoustic Felt'),
-('var_panel_walnut', 'attr_dimensions', '2400mm (H) x 600mm (W) x 21mm (D) (Single Panel)'),
-('var_panel_walnut', 'attr_load', 'Noise Reduction Coefficient (NRC): 0.85'),
-('var_panel_walnut', 'attr_finish', 'Matte Satin Protective Varnish'),
-('var_panel_walnut', 'attr_flammability', 'Class B1 Flame Retardant'),
-
-('var_panel_acoustic_pack4', 'attr_material', 'Natural Smoked Walnut Slats & Recycled PET Acoustic Felt'),
-('var_panel_acoustic_pack4', 'attr_dimensions', '2400mm (H) x 600mm (W) x 21mm (D) per panel (Pack of 4)'),
-('var_panel_acoustic_pack4', 'attr_load', 'Noise Reduction Coefficient (NRC): 0.85 (5.76 m² Coverage)'),
-('var_panel_acoustic_pack4', 'attr_finish', 'Matte Satin Protective Oil'),
-('var_panel_acoustic_pack4', 'attr_flammability', 'Class B1 Flame Retardant');
+('var_chair_21_suite', 'attr_flammability', 'BS 5852 Crib 5');
 
 -- -------------------------------------------------------------------------------------
 -- 6. BULK PRICING DISCOUNTS (Naira ₦)
@@ -541,13 +410,7 @@ INSERT OR REPLACE INTO bulk_pricing_rules (id, variant_id, min_quantity, unit_pr
 ('bulk_carpet_isfahan_3', 'var_carpet_isfahan_3x2', 3, 1650000.00),
 ('bulk_carpet_isfahan_5', 'var_carpet_isfahan_3x2', 5, 1500000.00),
 ('bulk_chair_01_3', 'var_chair_01_pair', 3, 2600000.00),
-('bulk_chair_05_2', 'var_chair_05_suite', 2, 8250000.00),
-('bulk_marble_100', 'var_marble_slab_60', 100, 95000.00),
-('bulk_marble_300', 'var_marble_slab_60', 300, 85000.00),
-('bulk_marble_calacatta_100', 'var_marble_calacatta_m2', 100, 130000.00),
-('bulk_marble_calacatta_300', 'var_marble_calacatta_m2', 300, 115000.00),
-('bulk_panel_200', 'var_panel_walnut', 200, 58000.00),
-('bulk_panel_acoustic_20', 'var_panel_acoustic_pack4', 20, 230000.00);
+('bulk_chair_05_2', 'var_chair_05_suite', 2, 8250000.00);
 
 -- -------------------------------------------------------------------------------------
 -- 7. NIGERIAN REGIONAL SHIPPING RATES (Maiduguri HQ & National Depots)

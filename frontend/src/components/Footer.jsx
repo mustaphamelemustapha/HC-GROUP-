@@ -53,13 +53,12 @@ export default function Footer({ setActiveTab }) {
         <div>
           <h4 className="footer-title">Architectural Lines</h4>
           <ul className="footer-links">
-            <li><a href="#catalog" onClick={(e) => handleNav('catalog', e, 'cat_doors')}>Luxury Pivot & French Doors</a></li>
-            <li><a href="#catalog" onClick={(e) => handleNav('catalog', e, 'cat_carpets')}>Luxury Architectural Carpets & Rugs</a></li>
-            <li><a href="#catalog" onClick={(e) => handleNav('catalog', e, 'cat_furniture')}>Luxury Seating & Bespoke Furniture</a></li>
-            <li><a href="#catalog" onClick={(e) => handleNav('catalog', e, 'cat_marble')}>Italian Carrara Marble & Slabs</a></li>
-            <li><a href="#catalog" onClick={(e) => handleNav('catalog', e, 'cat_kitchen')}>Modular Kitchen & Wardrobe Systems</a></li>
-            <li><a href="#catalog" onClick={(e) => handleNav('catalog', e, 'cat_sanitary')}>Freestanding Solid Stone Baths</a></li>
-            <li><a href="#catalog" onClick={(e) => handleNav('catalog', e, 'cat_acoustic')}>Acoustic Timber Wall Cladding</a></li>
+            <li><a href="#catalog" onClick={(e) => handleNav('catalog', e, 'cat_doors')}>Luxury Pivot & Armored Doors</a></li>
+            <li><a href="#catalog" onClick={(e) => handleNav('catalog', e, 'cat_doors')}>Hand-Carved Oak & Steel French Doors</a></li>
+            <li><a href="#catalog" onClick={(e) => handleNav('catalog', e, 'cat_carpets')}>Pure Mulberry Silk & Isfahan Rugs</a></li>
+            <li><a href="#catalog" onClick={(e) => handleNav('catalog', e, 'cat_carpets')}>Architectural Carpets & Palace Runners</a></li>
+            <li><a href="#catalog" onClick={(e) => handleNav('catalog', e, 'cat_furniture')}>24K Gold-Leaf Royal Salon Suites</a></li>
+            <li><a href="#catalog" onClick={(e) => handleNav('catalog', e, 'cat_furniture')}>Bespoke Majlis Thrones & Armchairs</a></li>
           </ul>
         </div>
 

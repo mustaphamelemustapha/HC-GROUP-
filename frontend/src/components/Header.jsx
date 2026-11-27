@@ -200,7 +200,7 @@ export default function Header({ activeTab, setActiveTab, totalCartItems, adminU
                   <span style={{ fontSize: '0.75rem', fontWeight: '800', color: 'var(--color-gold)', width: '22px' }}>03</span>
                   <div>
                     <div className="solutions-item-title">Factory Precision Producing</div>
-                    <div className="solutions-item-desc">5-Axis CNC joinery, stone waterjet cutting & hand-knotted silk weaving.</div>
+                    <div className="solutions-item-desc">Armored door engineering, 24K gilt beechwood carving & hand-knotted silk weaving.</div>
                   </div>
                 </div>
 
@@ -244,8 +244,8 @@ export default function Header({ activeTab, setActiveTab, totalCartItems, adminU
               {/* Top Banner Strip */}
               <div className="mega-menu-top-strip">
                 <div className="mega-menu-tagline">
-                  <Layers size={16} color="var(--color-gold)" />
-                  <span>WHOLE-HOUSE ARCHITECTURAL PORTFOLIO • Direct Factory Specification in Nigerian Naira (₦)</span>
+                  <Layers size={15} color="var(--color-gold)" />
+                  <span>SIGNATURE ARCHITECTURAL PORTFOLIO • Doors, Carpets & Royal Salon Furniture in Naira (₦)</span>
                 </div>
                 <div className="mega-menu-top-actions">
                   <span 
@@ -269,34 +269,30 @@ export default function Header({ activeTab, setActiveTab, totalCartItems, adminU
                 </div>
               </div>
 
-              {/* 4 Architectural Columns + 1 Featured Column */}
+              {/* 3 Core HC-ASSETS Columns + 1 Featured Atelier Sidebar */}
               <div className="mega-menu-grid">
                 {/* Column 1: Doors & Entries */}
                 <div className="mega-menu-col">
-                  <div className="mega-menu-col-thumb">
-                    <img src="/assets/products/door_1.jpeg" alt="Luxury Doors" />
+                  <div className="mega-menu-col-thumb" onClick={() => handleNavClick('catalog', 'cat_doors')}>
+                    <img src="/assets/products/door_1.jpeg" alt="Luxury Doors & Entries" />
                     <div className="mega-menu-col-thumb-overlay">
-                      <span className="mega-menu-col-badge">Series DR-01</span>
+                      <span className="mega-menu-col-badge">HC Doors • 10 Core Specs</span>
                     </div>
                   </div>
                   <div className="mega-menu-col-title">LUXURY DOORS & ENTRIES</div>
-                  <div className="mega-menu-col-subtitle">High-Security Structural & Interior Architectural Entryways</div>
+                  <div className="mega-menu-col-subtitle">High-Security Armored Pivot & Carved Hardwood Entryways</div>
                   
                   <ul className="mega-menu-links">
                     <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_doors')}>
-                      <span>Grande Pivot Entrance Doors</span>
+                      <span>Monolithic Copper Pivot Doors</span>
                       <ChevronRight size={13} />
                     </li>
                     <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_doors')}>
-                      <span>Aurelia Steel French Doors</span>
+                      <span>Aurelia Slim Steel French Doors</span>
                       <ChevronRight size={13} />
                     </li>
                     <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_doors')}>
-                      <span>Concealed Flush Interior Doors</span>
-                      <ChevronRight size={13} />
-                    </li>
-                    <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_doors')}>
-                      <span>Minimalist Sliding Pocket Doors</span>
+                      <span>Heavy Armored Security Portals</span>
                       <ChevronRight size={13} />
                     </li>
                     <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_doors')}>
@@ -304,30 +300,35 @@ export default function Header({ activeTab, setActiveTab, totalCartItems, adminU
                       <ChevronRight size={13} />
                     </li>
                     <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_doors')}>
-                      <span>Frosted Glass Privacy Doors</span>
+                      <span>Concealed Flush Interior Doors</span>
+                      <ChevronRight size={13} />
+                    </li>
+                    <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_doors')}>
+                      <span>Thermal-Break Sliding & Glass Doors</span>
                       <ChevronRight size={13} />
                     </li>
                   </ul>
 
                   <span className="mega-menu-col-cta" onClick={() => handleNavClick('catalog', 'cat_doors')}>
-                    View All Door Specifications <ArrowRight size={13} />
+                    <span>View All Door Specifications</span>
+                    <ArrowRight size={13} />
                   </span>
                 </div>
 
                 {/* Column 2: Luxury Carpets & Rugs */}
                 <div className="mega-menu-col">
-                  <div className="mega-menu-col-thumb">
-                    <img src="/assets/products/carpets/carpet_1.jpeg" alt="Luxury Carpets" />
+                  <div className="mega-menu-col-thumb" onClick={() => handleNavClick('catalog', 'cat_carpets')}>
+                    <img src="/assets/products/carpets/carpet_1.jpeg" alt="Architectural Carpets & Rugs" />
                     <div className="mega-menu-col-thumb-overlay">
                       <span className="mega-menu-col-badge">HC Carpets • 34 Designs</span>
                     </div>
                   </div>
-                  <div className="mega-menu-col-title">ARCHITECTURAL CARPETS & RUGS</div>
+                  <div className="mega-menu-col-title">CARPETS & SILK RUGS</div>
                   <div className="mega-menu-col-subtitle">Hand-Knotted Mulberry Silk & Highland Wool Masterpieces</div>
 
                   <ul className="mega-menu-links">
                     <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_carpets')}>
-                      <span>Pure Mulberry Silk Masterpieces</span>
+                      <span>Qom Pure Mulberry Silk Masterpieces</span>
                       <ChevronRight size={13} />
                     </li>
                     <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_carpets')}>
@@ -339,38 +340,39 @@ export default function Header({ activeTab, setActiveTab, totalCartItems, adminU
                       <ChevronRight size={13} />
                     </li>
                     <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_carpets')}>
-                      <span>Modernist Minimalist Abstract</span>
+                      <span>Aura Minimalist Bamboo Silk Rugs</span>
                       <ChevronRight size={13} />
                     </li>
                     <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_carpets')}>
-                      <span>Anatolian Oushak Soft-Tone Rugs</span>
+                      <span>Anatolian Oushak & Nain Arabesque</span>
                       <ChevronRight size={13} />
                     </li>
                     <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_carpets')}>
-                      <span>Nain Habibian Arabesque Silk</span>
+                      <span>Grand Gallery Palace Silk Runners</span>
                       <ChevronRight size={13} />
                     </li>
                   </ul>
 
                   <span className="mega-menu-col-cta" onClick={() => handleNavClick('catalog', 'cat_carpets')}>
-                    Explore 34 HC Carpet Specs <ArrowRight size={13} />
+                    <span>Explore Carpet & Rug Specs</span>
+                    <ArrowRight size={13} />
                   </span>
                 </div>
 
-                {/* Column 3: Luxury Seating & Bespoke Furniture */}
+                {/* Column 3: Luxury Chairs & Bespoke Furniture */}
                 <div className="mega-menu-col">
-                  <div className="mega-menu-col-thumb">
-                    <img src="/assets/products/chairs/chair_12.jpeg" alt="Luxury Seating & Bespoke Furniture" />
+                  <div className="mega-menu-col-thumb" onClick={() => handleNavClick('catalog', 'cat_furniture')}>
+                    <img src="/assets/products/chairs/chair_12.jpeg" alt="Luxury Chairs & Bespoke Furniture" />
                     <div className="mega-menu-col-thumb-overlay">
                       <span className="mega-menu-col-badge">Royal Salon • 21 Specs</span>
                     </div>
                   </div>
-                  <div className="mega-menu-col-title">LUXURY SEATING & FURNITURE</div>
+                  <div className="mega-menu-col-title">CHAIRS & ROYAL FURNITURE</div>
                   <div className="mega-menu-col-subtitle">Hand-Carved 24K Gilt Beechwood Majlis Suites & Thrones</div>
 
                   <ul className="mega-menu-links">
                     <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_furniture')}>
-                      <span>24K Gold-Leaf Royal Thrones</span>
+                      <span>24K Gold-Leaf Royal Throne Pairs</span>
                       <ChevronRight size={13} />
                     </li>
                     <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_furniture')}>
@@ -382,119 +384,35 @@ export default function Header({ activeTab, setActiveTab, totalCartItems, adminU
                       <ChevronRight size={13} />
                     </li>
                     <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_furniture')}>
-                      <span>Ottoman Mink & Bronze Divans</span>
+                      <span>Ottoman Mink & Antique Bronze Divans</span>
                       <ChevronRight size={13} />
                     </li>
                     <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_furniture')}>
-                      <span>Emperador Marble Salon Tables</span>
+                      <span>Bosphorus Damask & Bergère Chairs</span>
                       <ChevronRight size={13} />
                     </li>
                     <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_furniture')}>
-                      <span>Sultana Bridal & VIP Suites</span>
+                      <span>Sultana Bridal & VIP Reception Sets</span>
                       <ChevronRight size={13} />
                     </li>
                   </ul>
 
                   <span className="mega-menu-col-cta" onClick={() => handleNavClick('catalog', 'cat_furniture')}>
-                    Explore All Seating & Suites <ArrowRight size={13} />
+                    <span>Explore All Chairs & Suites</span>
+                    <ArrowRight size={13} />
                   </span>
                 </div>
 
-                {/* Column 4: Whole-House Custom & Joinery */}
-                <div className="mega-menu-col">
-                  <div className="mega-menu-col-thumb">
-                    <img src="/assets/products/interior_1.jpeg" alt="Whole-House Custom" />
-                    <div className="mega-menu-col-thumb-overlay">
-                      <span className="mega-menu-col-badge">Custom Joinery</span>
-                    </div>
-                  </div>
-                  <div className="mega-menu-col-title">WHOLE-HOUSE CUSTOMIZATION</div>
-                  <div className="mega-menu-col-subtitle">Modular Cabinetry, Walk-in Closets & Architectural Cladding</div>
-
-                  <ul className="mega-menu-links">
-                    <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_kitchen')}>
-                      <span>Floor-to-Ceiling Wardrobe Systems</span>
-                      <ChevronRight size={13} />
-                    </li>
-                    <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_kitchen')}>
-                      <span>Walk-in Dressing Suites & Islands</span>
-                      <ChevronRight size={13} />
-                    </li>
-                    <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_whole_house')}>
-                      <span>Acoustic Walnut Slat Wall Panels</span>
-                      <ChevronRight size={13} />
-                    </li>
-                    <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_kitchen')}>
-                      <span>Minimalist Island Kitchen Joinery</span>
-                      <ChevronRight size={13} />
-                    </li>
-                    <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_whole_house')}>
-                      <span>Architectural TV & Media Walls</span>
-                      <ChevronRight size={13} />
-                    </li>
-                    <li className="mega-menu-link-item" onClick={() => handleNavClick('services')}>
-                      <span>Turnkey Millwork Packages</span>
-                      <ChevronRight size={13} />
-                    </li>
-                  </ul>
-
-                  <span className="mega-menu-col-cta" onClick={() => handleNavClick('catalog', 'cat_whole_house')}>
-                    Explore Whole-House Sourcing <ArrowRight size={13} />
-                  </span>
-                </div>
-
-                {/* Column 4: Marble, Flooring & Baths */}
-                <div className="mega-menu-col">
-                  <div className="mega-menu-col-thumb">
-                    <img src="/assets/products/interior_3.jpeg" alt="Marble & Sanitary" />
-                    <div className="mega-menu-col-thumb-overlay">
-                      <span className="mega-menu-col-badge">Natural Stone</span>
-                    </div>
-                  </div>
-                  <div className="mega-menu-col-title">MARBLE, FLOORING & BATHS</div>
-                  <div className="mega-menu-col-subtitle">Polished Italian Stone & Monolithic Resin Sanitary Ware</div>
-
-                  <ul className="mega-menu-links">
-                    <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_flooring')}>
-                      <span>Carrara Polished Marble Slabs</span>
-                      <ChevronRight size={13} />
-                    </li>
-                    <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_sanitary')}>
-                      <span>Freestanding Solid Stone Bathtubs</span>
-                      <ChevronRight size={13} />
-                    </li>
-                    <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_sanitary')}>
-                      <span>Monolithic Vessel Basin Vanities</span>
-                      <ChevronRight size={13} />
-                    </li>
-                    <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_flooring')}>
-                      <span>Hardwood Multi-Ply Engineered Parquet</span>
-                      <ChevronRight size={13} />
-                    </li>
-                    <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_sanitary')}>
-                      <span>Thermostatic Concealed Showers</span>
-                      <ChevronRight size={13} />
-                    </li>
-                    <li className="mega-menu-link-item" onClick={() => handleNavClick('catalog', 'cat_flooring')}>
-                      <span>Commercial Grade Large Slabs</span>
-                      <ChevronRight size={13} />
-                    </li>
-                  </ul>
-
-                  <span className="mega-menu-col-cta" onClick={() => handleNavClick('catalog', 'cat_flooring')}>
-                    Explore Stone & Baths <ArrowRight size={13} />
-                  </span>
-                </div>
-
-                {/* Column 5: Featured Experience (3D Atelier & VIP Concierge) */}
+                {/* Column 4: Featured Experience (3D Atelier & VIP Concierge) */}
                 <div className="mega-menu-featured-col">
                   <div className="mega-menu-featured-card">
                     <span className="mega-menu-featured-pill">3D Configurator</span>
                     <div className="mega-menu-featured-title">Interactive 3D Atelier</div>
                     <div className="mega-menu-featured-desc">
-                      Inspect architectural models in WebGL. Rotate 360°, test finishes, and swap real-world materials before production.
+                      Inspect pivot doors, silk carpets & royal salon thrones in real-time WebGL before commissioning.
                     </div>
                     <button 
+                      type="button"
                       className="mega-menu-btn-launch"
                       onClick={() => handleNavClick('3d-show')}
                     >
@@ -506,36 +424,30 @@ export default function Header({ activeTab, setActiveTab, totalCartItems, adminU
                     <span className="mega-menu-featured-pill">Curated Scenes</span>
                     <div className="mega-menu-featured-title">Shop The Look Hotspots</div>
                     <div className="mega-menu-featured-desc">
-                      Explore living rooms, master suites & kitchens with clickable material nodes for instant ordering.
+                      Explore coordinated entrance foyers & presidential lounges with clickable material tags.
                     </div>
                     <button 
-                      className="mega-menu-btn-launch"
-                      style={{ background: '#ffffff', color: 'var(--color-bg-navy)' }}
+                      type="button"
+                      className="mega-menu-btn-launch secondary"
                       onClick={() => handleNavClick('shop-look')}
                     >
                       <Layers size={13} /> Explore Room Mockups
                     </button>
                   </div>
 
-                  <div style={{ padding: '0.5rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-                    <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginBottom: '0.35rem' }}>
+                  <div className="mega-menu-concierge-box">
+                    <div className="mega-menu-concierge-label">
                       VIP ARCHITECTURAL CONCIERGE
                     </div>
                     <a 
                       href={whatsappUrl} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      style={{ 
-                        display: 'flex', 
-                        alignItems: 'center', 
-                        gap: '0.45rem', 
-                        color: '#25D366', 
-                        fontSize: '0.8rem', 
-                        fontWeight: '700',
-                        textDecoration: 'none'
-                      }}
+                      className="mega-menu-concierge-link"
                     >
-                      <MessageCircle size={15} /> Chat Direct with Engineer
+                      <span className="concierge-status-dot" aria-hidden="true" />
+                      <MessageCircle size={14} />
+                      <span>Chat Direct with Project Director</span>
                     </a>
                   </div>
                 </div>
@@ -759,22 +671,10 @@ export default function Header({ activeTab, setActiveTab, totalCartItems, adminU
                       🚪 Luxury Doors & Entries
                     </span>
                     <span onClick={() => handleNavClick('catalog', 'cat_carpets')} style={{ color: 'var(--color-gold-muted)', fontWeight: '600' }}>
-                      🧶 Luxury Architectural Carpets (34 Specs)
+                      🧶 Carpets & Silk Rugs (34 Designs)
                     </span>
                     <span onClick={() => handleNavClick('catalog', 'cat_furniture')} style={{ color: 'var(--color-gold)', fontWeight: '700' }}>
-                      🪑 Luxury Seating & Bespoke Furniture (21 Specs)
-                    </span>
-                    <span onClick={() => handleNavClick('catalog', 'cat_whole_house')}>
-                      🪵 Whole-House Custom Joinery
-                    </span>
-                    <span onClick={() => handleNavClick('catalog', 'cat_flooring')}>
-                      🏛️ Carrara Marble & Hardwood Flooring
-                    </span>
-                    <span onClick={() => handleNavClick('catalog', 'cat_kitchen')}>
-                      🍳 Kitchen & Wardrobe Systems
-                    </span>
-                    <span onClick={() => handleNavClick('catalog', 'cat_sanitary')}>
-                      🛁 Solid Stone Bathtubs & Sanitary Ware
+                      🪑 Chairs & Royal Furniture (21 Specs)
                     </span>
                     <span onClick={() => handleNavClick('shop-look')} style={{ color: 'var(--color-gold)' }}>
                       🛋️ Shop The Look (Room Hotspots)

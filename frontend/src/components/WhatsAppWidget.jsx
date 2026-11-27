@@ -10,19 +10,19 @@ export default function WhatsAppWidget() {
   
   const QUICK_PROMPTS = [
     {
-      label: 'Luxury Carpets & Rugs',
+      label: 'Royal Salon Chairs & Suites',
+      icon: <Layers size={13} />,
+      text: 'Hello HC Group, I would like to inquire about your 24K Gold-Leaf Royal Salon Chairs & Majlis Furniture Suites.'
+    },
+    {
+      label: 'Luxury Carpets & Silk Rugs',
       icon: <Layers size={13} />,
       text: 'Hello HC Group, I would like to inquire about your Luxury Hand-Knotted Silk & Wool Carpets collection.'
     },
     {
-      label: '3D Atelier & Custom Doors',
+      label: 'Custom Armored & Pivot Doors',
       icon: <FileText size={13} />,
-      text: 'Hello HC Group, I am reviewing your 3D Architectural Showroom for custom oversized pivot doors.'
-    },
-    {
-      label: 'Book 3D LiDAR Survey',
-      icon: <Ruler size={13} />,
-      text: 'Hello HC Group, I would like to book a zero-tolerance 3D LiDAR laser spatial audit for my project site.'
+      text: 'Hello HC Group, I am reviewing your Architectural Doors collection for custom oversized pivot and security entryways.'
     },
     {
       label: 'Track Order / BoQ Quote',

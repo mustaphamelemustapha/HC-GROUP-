@@ -29,48 +29,39 @@ const HERO_SLIDES = [
     type: 'video',
     src: '/assets/products/carpets/carpet_showcase.mp4',
     badge: '4K ARCHITECTURAL REEL: LUXURY CARPET WEAVING',
-    eyebrow: 'WHOLE-HOUSE BESPOKE ARCHITECTURE',
-    title: 'Premium Building Materials & Hand-Knotted Textiles',
-    subtitle: 'One-stop luxury sourcing for private villas, five-star resorts, and elite estates. Factory-direct manufacturing with certified zero-tolerance site installation.'
+    eyebrow: 'BESPOKE ARCHITECTURAL TEXTILES',
+    title: 'Hand-Knotted Silk & Highland Wool Carpets',
+    subtitle: 'Museum-grade Persian and contemporary silk-and-wool rugs woven at up to 1.6M knots/m² for private estates, presidential suites, and VIP salons.'
   },
   {
     id: 2,
     type: 'image',
-    src: '/assets/products/interior_1.jpeg',
-    badge: 'PRESIDENTIAL FOYER & COPPER PIVOT DOOR',
-    eyebrow: 'ZERO-TOLERANCE JOINERY',
-    title: 'Architectural Entries & Executive Millwork',
-    subtitle: 'From oversized pivot entrances to continuous bookmatched stone panels, tailored for luxury living in Maiduguri and across Nigeria.'
+    src: '/assets/products/door_12.jpeg',
+    badge: 'PRESIDENTIAL FOYER & ARCHITECTURAL PORTALS',
+    eyebrow: 'HIGH-SECURITY ENTRANCES',
+    title: 'Oversized Pivot & Hand-Carved Doors',
+    subtitle: 'Monumental solid oak, patinated copper, and ballistic-core security entryways custom-built to millimeter aperture tolerances across Nigeria.'
   },
   {
     id: 3,
     type: 'image',
-    src: '/assets/products/carpets/carpet_1.jpeg',
-    badge: 'ROYAL ISFAHAN EMBOSSED SILK & WOOL',
-    eyebrow: 'HERITAGE ARCHITECTURAL FLOORINGS',
-    title: 'Museum-Grade Architectural Carpets & Rugs',
-    subtitle: 'Hand-knotted silk and New Zealand virgin wool crafted with organic botanical motifs for presidential suites and private estates.'
+    src: '/assets/products/chairs/chair_12.jpeg',
+    badge: 'HAND-CARVED ROYAL SALON & MAJLIS FURNITURE',
+    eyebrow: 'BESPOKE PALACE SEATING & SUITES',
+    title: '24K Gold-Leaf & Platinum Salon Suites',
+    subtitle: 'Hand-carved kiln-dried European beechwood thrones, diamond-tufted silk velvet majlis sofas, and coordinated salon tables.'
   },
   {
     id: 4,
     type: 'image',
-    src: '/assets/products/interior_3.jpeg',
-    badge: 'EXECUTIVE MASTER DRESSING SUITE & MARBLE',
-    eyebrow: 'ITALIAN CARRARA & BESPOKE WARDROBES',
-    title: 'Whole-Villa Interior Craftsmanship',
-    subtitle: 'Integrated acoustic fluted timber, back-lit translucent quartz, and flush-mounted architectural millwork manufactured to millimeter precision.'
+    src: '/assets/products/carpets/carpet_1.jpeg',
+    badge: 'ROYAL ISFAHAN EMBOSSED SILK & WOOL',
+    eyebrow: 'HERITAGE ARCHITECTURAL FLOORINGS',
+    title: 'Museum-Grade Carpets & Gallery Runners',
+    subtitle: 'Hand-knotted mulberry silk and New Zealand virgin wool crafted with organic botanical motifs for grand halls and private residences.'
   },
   {
     id: 5,
-    type: 'image',
-    src: '/assets/products/interior_4.jpeg',
-    badge: 'MINIMALIST CULINARY STUDIO & ACOUSTIC TIMBER',
-    eyebrow: 'PRECISION GERMAN & ITALIAN KITCHENS',
-    title: 'Executive Kitchen & Living Suites',
-    subtitle: 'Monolithic quartz waterfall islands with hidden Blum hardware, built-in ambient lighting, and bespoke architectural finishes.'
-  },
-  {
-    id: 6,
     type: 'image',
     src: '/assets/products/door_1.jpeg',
     badge: 'HIGH-SECURITY OVERSIZED COPPER PIVOT DOOR',
@@ -79,13 +70,13 @@ const HERO_SLIDES = [
     subtitle: 'Thermally broken German steel frames with biometric multi-point locking and hand-hammered patinated architectural copper.'
   },
   {
-    id: 7,
+    id: 6,
     type: 'image',
-    src: '/assets/products/chairs/chair_12.jpeg',
-    badge: 'HAND-CARVED ROYAL SALON & MAJLIS FURNITURE',
-    eyebrow: 'BESPOKE PALACE SEATING & SUITES',
-    title: '24K Gold-Leaf & Platinum Salon Suites',
-    subtitle: 'Hand-carved European beechwood thrones, diamond-tufted silk velvet majlis sofas, and bookmatched Emperador marble center tables.'
+    src: '/assets/products/chairs/chair_09.jpeg',
+    badge: 'GRAND VERSAILLES 9-PIECE PRESIDENTIAL SUITE',
+    eyebrow: 'TURNKEY FORMAL RECEPTION SEATING',
+    title: 'Palatial Majlis & Diplomatic Reception Sets',
+    subtitle: 'Complete 7-piece and 9-piece royal reception ensembles upholstered in stain-resistant silk damask and pearl velvet.'
   }
 ];
 
@@ -242,12 +233,8 @@ export default function Home({ setActiveTab }) {
 
   const categories = [
     { id: 1, name: 'Luxury Doors & Entries', image: '/assets/products/door_1.jpeg', catId: 'cat_doors' },
-    { id: 2, name: 'Luxury Carpets & Rugs (HC Carpets)', image: '/assets/products/carpets/carpet_1.jpeg', catId: 'cat_carpets' },
-    { id: 3, name: 'Luxury Seating & Bespoke Furniture', image: '/assets/products/chairs/chair_01.jpeg', catId: 'cat_furniture' },
-    { id: 4, name: 'Carrara Marble & Flooring', image: '/assets/products/interior_3.jpeg', catId: 'cat_flooring' },
-    { id: 5, name: 'Kitchen & Custom Wardrobe', image: '/assets/products/interior_1.jpeg', catId: 'cat_kitchen' },
-    { id: 6, name: 'Sanitary Ware & Baths', image: '/assets/products/interior_2.jpeg', catId: 'cat_sanitary' },
-    { id: 7, name: 'Whole-House Acoustic Cladding', image: '/assets/products/interior_4.jpeg', catId: 'cat_whole_house' },
+    { id: 2, name: 'Carpets & Silk Rugs', image: '/assets/products/carpets/carpet_1.jpeg', catId: 'cat_carpets' },
+    { id: 3, name: 'Chairs & Bespoke Royal Furniture', image: '/assets/products/chairs/chair_01.jpeg', catId: 'cat_furniture' },
   ];
 
   const featuredFurniture = [
@@ -556,9 +543,9 @@ export default function Home({ setActiveTab }) {
       <section className="section-container dark">
         <div className="section-header">
           <span className="section-eyebrow" style={{ color: 'var(--color-gold)' }}>CURATED ARCHITECTURAL LINES</span>
-          <h2 className="section-title">Core Material Classifications</h2>
+          <h2 className="section-title">Signature Product Collections</h2>
           <p className="section-subtitle" style={{ color: '#cbd5e1' }}>
-            Discover our comprehensive portfolio of oversized pivot doors, hand-knotted silk carpets, Italian Carrara marble, and modular millwork.
+            Explore our three flagship direct-factory collections: architectural pivot & security doors, hand-knotted silk & wool carpets, and 24K gold-leaf royal salon chairs.
           </p>
         </div>
         <div className="categories-masonry">
