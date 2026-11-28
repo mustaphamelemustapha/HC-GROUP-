@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
-  Layers, Sparkles, Plus, FileText, ShoppingBag, 
+  Layers, Sparkles, Plus, ShoppingBag, 
   MessageCircle, Check, X, RotateCcw,
-  Ruler, Calculator, CheckCircle2, Play, Video
+  Ruler, Calculator, CheckCircle2, Play, Video, Eye
 } from 'lucide-react';
 
 // Complete local showroom fallback dataset matching backend/database/seed.sql (41 verified HC-ASSETS items)
@@ -2209,8 +2209,7 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
   const [products, setProducts] = useState([]);
   const [projectBoards, setProjectBoards] = useState([]);
   const [loading, setLoading] = useState(true);
-  
-  // Filters
+
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState(normalizeCategoryId(initialCategory));
 
@@ -2219,24 +2218,18 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
       setCategory(normalizeCategoryId(initialCategory));
     }
   }, [initialCategory]);
-  
-  // Selected variant state per product (keyed by product ID)
-  const [selectedVariants, setSelectedVariants] = useState({});
-  // Selected tab per product card: 'overview' or 'blueprint' (keyed by product ID)
-  const [activeCardTabs, setActiveCardTabs] = useState({});
 
-  // Lightweight Video Showcase States (hover preview + modal player)
+  const [selectedVariants, setSelectedVariants] = useState({});
   const [hoveredVideoId, setHoveredVideoId] = useState(null);
   const [activeVideoModal, setActiveVideoModal] = useState(null);
+  const [activeDetailModal, setActiveDetailModal] = useState(null);
   const hoverTimerRef = useRef(null);
 
-  // Project board selection per product (keyed by product ID)
   const [selectedBoards, setSelectedBoards] = useState({});
   const [newBoardName, setNewBoardName] = useState('');
   const [creatingBoard, setCreatingBoard] = useState(false);
   const [addedItemEffect, setAddedItemEffect] = useState({});
 
-  // CAD Sizing Calculator Modal State (Pillar 2)
   const [activeCadModal, setActiveCadModal] = useState(null);
   const [cadDimensions, setCadDimensions] = useState({
     widthMm: 2400,
@@ -2250,15 +2243,12 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
   const applyCatalogProducts = (list) => {
     setProducts(list);
     const initialVariants = {};
-    const initialTabs = {};
     list.forEach(p => {
       if (p.variants && p.variants.length > 0) {
         initialVariants[p.id] = p.variants[0];
       }
-      initialTabs[p.id] = 'overview';
     });
     setSelectedVariants(initialVariants);
-    setActiveCardTabs(initialTabs);
     return list;
   };
 
@@ -2275,7 +2265,6 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
         throw new Error('Empty catalog response');
       }
 
-      // Filter out temporary test records and attach video_url metadata if remote DB has not migrated yet
       let cleanData = prodData
         .filter(p => p.name && !p.name.startsWith('Test') && !p.name.startsWith('Size ') && ALLOWED_CATEGORIES.has(p.category_id))
         .map(p => ({
@@ -2287,15 +2276,17 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
           }))
         }));
 
-      // Ensure new Luxury Seating & Furniture collection appears even if remote VPS has not restarted yet
       if (!cleanData.some(p => p.category_id === 'cat_furniture')) {
         const furnitureItems = FALLBACK_CATALOG_PRODUCTS.filter(p => p.category_id === 'cat_furniture');
         cleanData = [...cleanData, ...furnitureItems];
       }
 
+      if (cleanData.length === 0) {
+        cleanData = FALLBACK_CATALOG_PRODUCTS;
+      }
+
       const activeList = applyCatalogProducts(cleanData);
 
-      // Fetch project boards (non-blocking)
       try {
         const projRes = await fetch('/api/v1/projects');
         if (projRes.ok) {
@@ -2310,13 +2301,12 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
           }
         }
       } catch {
-        // Ignore optional project board fetch errors
+        // Optional project board fetch
       }
 
       setLoading(false);
     } catch {
       clearTimeout(timeoutId);
-      // Immediate local JSON fallback so the showroom never renders an empty or broken screen
       applyCatalogProducts(FALLBACK_CATALOG_PRODUCTS);
       setLoading(false);
     }
@@ -2330,13 +2320,17 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
   }, []);
 
   useEffect(() => {
-    if (!activeVideoModal) return;
+    if (!activeVideoModal && !activeDetailModal && !activeCadModal) return;
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setActiveVideoModal(null);
+      if (e.key === 'Escape') {
+        setActiveVideoModal(null);
+        setActiveDetailModal(null);
+        setActiveCadModal(null);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeVideoModal]);
+  }, [activeVideoModal, activeDetailModal, activeCadModal]);
 
   const handleCardMouseEnter = (product) => {
     if (!product?.video_url) return;
@@ -2356,10 +2350,6 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
     setSelectedVariants(prev => ({ ...prev, [productId]: variant }));
   };
 
-  const toggleCardTab = (productId, tab) => {
-    setActiveCardTabs(prev => ({ ...prev, [productId]: tab }));
-  };
-
   const handleAddToCartClick = (product) => {
     const variant = selectedVariants[product.id] || (product.variants && product.variants[0]);
     if (!variant) return;
@@ -2368,7 +2358,6 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
       onAddToCart(variant.id, product.name, variant.sku, variant.price_markup);
     }
 
-    // Snappy visual feedback on the button
     setAddedItemEffect(prev => ({ ...prev, [product.id]: true }));
     setTimeout(() => {
       setAddedItemEffect(prev => ({ ...prev, [product.id]: false }));
@@ -2379,24 +2368,48 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
     const variant = selectedVariants[product.id] || (product.variants && product.variants[0]);
     const priceStr = variant ? `₦${variant.price_markup.toLocaleString('en-NG', { minimumFractionDigits: 2 })}` : '';
     const skuStr = variant ? variant.sku : '';
-    const msg = `Hello HC Group, I am interested in ordering/inquiring about:\n*${product.name}*\nSKU: ${skuStr}\nPrice: ${priceStr}\n\nPlease share lead time and delivery schedule to Maiduguri / our site. Thank you.`;
+    const msg = `Hello HC Group, I would like to inquire about:
+*${product.name}*
+Code: ${skuStr}
+Price: ${priceStr}
+
+Please confirm availability and delivery timeline.`;
     return `https://wa.me/2349068875555?text=${encodeURIComponent(msg)}`;
   };
 
-  // Open CAD Sizing Modal for a specific product
+  // Extract concise 1-line Size + Material summary for clean cards
+  const getKeySummary = (product, variant) => {
+    const attrs = variant?.attributes || [];
+    const dim = attrs.find(a => a.name === 'dimensions')?.value || '';
+    const mat = attrs.find(a => a.name === 'material')?.value || '';
+    const shortDim = dim.split('(')[0].trim();
+    const shortMat = mat.split('&')[0].trim();
+    if (shortDim && shortMat) return `${shortDim} • ${shortMat}`;
+    if (shortDim) return shortDim;
+    if (shortMat) return shortMat;
+    return product.description?.slice(0, 75) || 'Custom sizes & finishes available';
+  };
+
+  const getCategoryLabel = (product) => {
+    if (product.category_id === 'cat_furniture') return 'Royal Furniture';
+    if (product.category_id === 'cat_carpets') return 'Carpets & Rugs';
+    if (product.category_id === 'cat_doors') return 'Luxury Doors';
+    return product.category_name || 'Collection';
+  };
+
   const handleOpenCadModal = (product) => {
     if (!product) return;
+    setActiveDetailModal(null);
     setActiveCadModal(product);
     setCadAddedEffect(false);
 
-    // Contextually preset realistic dimensions based on category
     if (product.category_id === 'cat_carpets') {
       setCadDimensions({
         widthMm: 3000,
         heightMm: 2000,
         depthMm: 12,
         materialGrade: 'highland_wool_silk',
-        projectNote: 'Living room custom area rug'
+        projectNote: 'Custom room rug'
       });
     } else if (product.category_id === 'cat_furniture') {
       setCadDimensions({
@@ -2404,44 +2417,19 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
         heightMm: 1220,
         depthMm: 960,
         materialGrade: 'carved_beechwood_velvet',
-        projectNote: 'Bespoke royal salon seating upholstery & 24K gilt finish'
+        projectNote: 'Custom salon seating'
       });
-    } else if (product.category_id === 'cat_doors') {
+    } else {
       setCadDimensions({
         widthMm: 1200,
         heightMm: 2800,
         depthMm: 80,
         materialGrade: 'solid_hardwood_core',
-        projectNote: 'Grand entrance architectural pivot aperture'
-      });
-    } else if (product.category_id === 'cat_kitchen') {
-      setCadDimensions({
-        widthMm: 3200,
-        heightMm: 2400,
-        depthMm: 650,
-        materialGrade: 'walnut_veneer_mdf',
-        projectNote: 'Floor-to-ceiling modular wardrobe joinery'
-      });
-    } else if (product.category_id === 'cat_flooring') {
-      setCadDimensions({
-        widthMm: 1200,
-        heightMm: 600,
-        depthMm: 20,
-        materialGrade: 'carrara_polished_marble',
-        projectNote: 'Batch-matched marble flooring slabs'
-      });
-    } else {
-      setCadDimensions({
-        widthMm: 2000,
-        heightMm: 2400,
-        depthMm: 50,
-        materialGrade: 'composite_resin_stone',
-        projectNote: 'Custom architectural specifications'
+        projectNote: 'Custom doorway size'
       });
     }
   };
 
-  // Real-time CAD sizing math calculation
   const calculateCadQuote = () => {
     const w = Number(cadDimensions.widthMm) || 1000;
     const h = Number(cadDimensions.heightMm) || 1000;
@@ -2449,7 +2437,7 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
 
     const areaM2 = (w * h) / 1000000;
     const volumeM3 = (w * h * d) / 1000000000;
-    
+
     let densityKgM3 = 600;
     let baseRatePerM2 = 280000;
 
@@ -2462,12 +2450,6 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
     } else if (activeCadModal?.category_id === 'cat_doors') {
       densityKgM3 = 780;
       baseRatePerM2 = 520000;
-    } else if (activeCadModal?.category_id === 'cat_flooring') {
-      densityKgM3 = 2700;
-      baseRatePerM2 = 180000;
-    } else if (activeCadModal?.category_id === 'cat_kitchen') {
-      densityKgM3 = 650;
-      baseRatePerM2 = 420000;
     }
 
     const estimatedWeightKg = Math.max(12, Math.round(volumeM3 * densityKgM3 * 10) / 10);
@@ -2492,9 +2474,9 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
   const handleAddCadToCart = () => {
     if (!activeCadModal) return;
     const quote = calculateCadQuote();
-    const customSku = `CAD-${(activeCadModal.sku_prefix || 'HC').toUpperCase()}-${cadDimensions.widthMm}x${cadDimensions.heightMm}`;
-    const customName = `${activeCadModal.name} (Custom CAD: ${cadDimensions.widthMm}mm × ${cadDimensions.heightMm}mm)`;
-    
+    const customSku = `CUSTOM-${(activeCadModal.sku_prefix || 'HC').toUpperCase()}-${cadDimensions.widthMm}x${cadDimensions.heightMm}`;
+    const customName = `${activeCadModal.name} (Custom Size: ${cadDimensions.widthMm} × ${cadDimensions.heightMm} mm)`;
+
     if (onAddToCart) {
       onAddToCart(
         `cad_${activeCadModal.id}_${Date.now()}`,
@@ -2513,7 +2495,14 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
   const getWhatsAppCadLink = () => {
     if (!activeCadModal) return '';
     const quote = calculateCadQuote();
-    const msg = `Hello HC Group Technical Team, I need an official custom CAD production quotation for:\n*${activeCadModal.name}*\n\n*Custom Blueprint Specifications:*\n• Width: ${cadDimensions.widthMm} mm\n• Height/Length: ${cadDimensions.heightMm} mm\n• Depth/Thickness: ${cadDimensions.depthMm} mm\n• Calculated Surface Area: ${quote.areaM2} m²\n• Calculated Volume: ${quote.volumeM3} m³\n• Estimated Unit Weight: ${quote.estimatedWeightKg} kg\n• Material Grade: ${cadDimensions.materialGrade.replace(/_/g, ' ').toUpperCase()}\n• Estimated Custom Supply Rate: ₦${quote.estimatedPrice.toLocaleString('en-NG')}\n• Recommended Fleet: ${quote.transportRecommendation.toUpperCase()}\n\nDelivery Destination: Maiduguri / Project Site.\nPlease review aperture parameters and confirm production schedule.`;
+    const msg = `Hello HC Group, I would like a custom-size quote for:
+*${activeCadModal.name}*
+
+• Width: ${cadDimensions.widthMm} mm
+• Height/Length: ${cadDimensions.heightMm} mm
+• Estimated Price: ₦${quote.estimatedPrice.toLocaleString('en-NG')}
+
+Please confirm production timeline and delivery.`;
     return `https://wa.me/2349068875555?text=${encodeURIComponent(msg)}`;
   };
 
@@ -2531,7 +2520,6 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
         const newBoard = await res.json();
         setProjectBoards(prev => [newBoard, ...prev]);
         setNewBoardName('');
-        
         setSelectedBoards(prev => {
           const updated = { ...prev };
           products.forEach(p => {
@@ -2551,7 +2539,7 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
     const variant = selectedVariants[productId];
     const boardId = selectedBoards[productId];
     if (!variant || !boardId) {
-      alert('Please select or create a Project Board first');
+      alert('Please create or select a Room List first.');
       return;
     }
 
@@ -2565,11 +2553,11 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
           quantity: 1
         })
       });
-      if (!res.ok) throw new Error('Failed to assign item');
-      
+      if (!res.ok) throw new Error('Could not save item to list');
+
       const targetBoard = projectBoards.find(b => b.id === boardId);
-      alert(`Assigned "${variant.sku}" to Board "${targetBoard?.name}". You can review freight in the Cart/Project Board.`);
-      
+      alert(`Saved to "${targetBoard?.name || 'Room List'}".`);
+
       const refreshRes = await fetch('/api/v1/projects');
       if (refreshRes.ok) {
         const refreshed = await refreshRes.json();
@@ -2582,7 +2570,7 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
 
   const filteredProducts = products.filter(p => {
     const q = search.toLowerCase();
-    const matchesSearch = p.name.toLowerCase().includes(q) || 
+    const matchesSearch = p.name.toLowerCase().includes(q) ||
                           (p.description && p.description.toLowerCase().includes(q)) ||
                           (p.category_name && p.category_name.toLowerCase().includes(q));
     const matchesCategory = category === '' || category === 'all' || p.category_id === category;
@@ -2592,8 +2580,8 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
   if (loading) {
     return (
       <div style={{ display: 'flex', justifyContent: 'center', padding: '4rem' }}>
-        <p style={{ fontFamily: 'var(--font-display)', color: '#aa8c2c', fontSize: '1.5rem' }}>
-          Loading Architectural Materials...
+        <p style={{ fontFamily: 'var(--font-display)', color: '#aa8c2c', fontSize: '1.35rem' }}>
+          Loading Showroom Catalog...
         </p>
       </div>
     );
@@ -2603,62 +2591,37 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
   const activeVideoVariant = activeVideoModal
     ? (selectedVariants[activeVideoModal.id] || (activeVideoModal.variants && activeVideoModal.variants[0]))
     : null;
+  const activeDetailVariant = activeDetailModal
+    ? (selectedVariants[activeDetailModal.id] || (activeDetailModal.variants && activeDetailModal.variants[0]))
+    : null;
 
   return (
     <div className="catalog-page">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem', flexWrap: 'wrap', gap: '1rem' }}>
-        <div>
-          <span className="badge-luxury">WHOLE-HOUSE ARCHITECTURAL PORTFOLIO</span>
-          <h2 className="section-title" style={{ textAlign: 'left', marginBottom: '0.25rem' }}>
-            Materials Catalog & CAD Specifications
-          </h2>
-          <p style={{ color: '#334155', fontSize: '0.95rem', lineHeight: '1.6' }}>
-            Factory-direct pricing in Nigerian Naira (₦), configurable dimensions, and 1-tap WhatsApp consultation.
-          </p>
-        </div>
-
-        {/* Quick Project Board Creator */}
-        <form onSubmit={handleCreateBoard} style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', width: '100%', maxWidth: '440px' }}>
-          <input 
-            type="text" 
-            placeholder="New Project Board (e.g. Master Suite)" 
-            value={newBoardName}
-            onChange={(e) => setNewBoardName(e.target.value)}
-            style={{
-              padding: '0.6rem 1rem',
-              borderRadius: '6px',
-              border: '1px solid var(--color-border-light)',
-              fontSize: '0.85rem',
-              flex: '1 1 180px',
-              minWidth: 0,
-              maxWidth: '100%'
-            }}
-          />
-          <button 
-            type="submit" 
-            className="btn-gold"
-            style={{ padding: '0.6rem 1.25rem', fontSize: '0.85rem', whiteSpace: 'nowrap' }}
-            disabled={creatingBoard}
-          >
-            <Plus size={16} /> New Board
-          </button>
-        </form>
+      {/* Clean Header */}
+      <div style={{ marginBottom: '2rem' }}>
+        <span className="badge-luxury">MAIDUGURI SHOWROOM & FACTORY DIRECT</span>
+        <h2 className="section-title" style={{ textAlign: 'left', display: 'block', marginBottom: '0.35rem' }}>
+          Showroom Catalog
+        </h2>
+        <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: '1.6', maxWidth: '640px', margin: 0 }}>
+          Browse luxury doors, royal salon furniture, and pure silk carpets—all priced clearly in Nigerian Naira (₦).
+        </p>
       </div>
 
       <div className="catalog-layout">
-        {/* Sidebar Filters */}
+        {/* Clean Sidebar Filters */}
         <aside className="filter-sidebar">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-            <h3 className="filter-title" style={{ margin: 0 }}>Filter Portfolio</h3>
+            <h3 className="filter-title" style={{ margin: 0 }}>Filter Items</h3>
             {(search || category) && (
-              <button 
+              <button
                 onClick={() => { setSearch(''); setCategory(''); }}
-                style={{ 
-                  background: 'none', 
-                  border: 'none', 
-                  color: 'var(--color-gold-muted)', 
-                  fontSize: '0.75rem', 
-                  fontWeight: '600', 
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--color-gold-muted)',
+                  fontSize: '0.75rem',
+                  fontWeight: '600',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
@@ -2669,29 +2632,29 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
               </button>
             )}
           </div>
-          
+
           <div className="filter-group">
-            <label>Keyword Search</label>
+            <label>Search</label>
             <div style={{ position: 'relative' }}>
-              <input 
-                type="text" 
-                className="filter-input" 
-                placeholder="e.g. Throne Chair, Silk Carpet, Pivot Door..." 
+              <input
+                type="text"
+                className="filter-input"
+                placeholder="Search doors, chairs, rugs..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 style={{ paddingRight: search ? '2.5rem' : '1rem' }}
               />
               {search && (
-                <button 
+                <button
                   onClick={() => setSearch('')}
-                  style={{ 
-                    position: 'absolute', 
-                    right: '10px', 
-                    top: '50%', 
-                    transform: 'translateY(-50%)', 
-                    background: 'none', 
-                    border: 'none', 
-                    color: '#94a3b8', 
+                  style={{
+                    position: 'absolute',
+                    right: '10px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    background: 'none',
+                    border: 'none',
+                    color: '#94a3b8',
                     cursor: 'pointer',
                     padding: '2px'
                   }}
@@ -2704,56 +2667,55 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
           </div>
 
           <div className="filter-group">
-            <label>Material Classification</label>
-            <select 
+            <label>Category</label>
+            <select
               className="filter-select"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
             >
-              <option value="">All Collections (Doors, Carpets & Chairs)</option>
-              <option value="cat_doors">Luxury Doors & Entries</option>
+              <option value="">All Collections</option>
+              <option value="cat_doors">Luxury Doors</option>
+              <option value="cat_furniture">Royal Salon Furniture</option>
               <option value="cat_carpets">Carpets & Silk Rugs</option>
-              <option value="cat_furniture">Chairs & Bespoke Furniture</option>
             </select>
           </div>
 
-          {/* Interactive CAD Sizing Calculator Callout Box */}
-          <div style={{ background: '#f8fafc', padding: '1.25rem', borderRadius: '8px', border: '1px solid var(--color-border-gold)', marginTop: '2rem' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: '700', letterSpacing: '1px', color: 'var(--color-gold-muted)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '0.35rem', marginBottom: '0.4rem' }}>
-              <Calculator size={14} color="var(--color-gold)" /> CUSTOM CAD SIZING MATRIX
+          {/* Custom Size Guide Callout */}
+          <div style={{ background: '#f8fafc', padding: '1.15rem', borderRadius: '8px', border: '1px solid var(--color-border-gold)', marginTop: '1.75rem' }}>
+            <span style={{ fontSize: '0.74rem', fontWeight: '700', letterSpacing: '0.08em', color: 'var(--color-gold-muted)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '0.35rem', marginBottom: '0.35rem' }}>
+              <Ruler size={14} color="var(--color-gold)" /> CUSTOM SIZES & MATERIALS
             </span>
-            <p style={{ fontSize: '0.85rem', color: '#334155', lineHeight: '1.5', marginBottom: '1rem' }}>
-              Need non-standard door apertures, custom silk rug dimensions, or bespoke salon seating configurations? Calculate instant CAD specs.
+            <p style={{ fontSize: '0.84rem', color: '#334155', lineHeight: '1.5', marginBottom: '0.9rem' }}>
+              Need a custom doorway size or rug dimension? Estimate your price in seconds.
             </p>
             <button
               className="btn-gold"
-              style={{ width: '100%', padding: '0.6rem', fontSize: '0.82rem', justifyContent: 'center', marginBottom: '0.5rem' }}
+              style={{ width: '100%', padding: '0.6rem', fontSize: '0.8rem', justifyContent: 'center', marginBottom: '0.5rem' }}
               onClick={() => handleOpenCadModal(filteredProducts[0] || products[0])}
             >
-              <Ruler size={14} /> Open CAD Sizer Tool
+              <Calculator size={14} /> Door & Rug Size Guide
             </button>
-            <a 
-              href={`https://wa.me/2349068875555?text=${encodeURIComponent('Hello HC Group, I need custom dimension quotes for an architectural commission in Maiduguri / Nigeria.')}`}
-              target="_blank" 
-              rel="noopener noreferrer" 
+            <a
+              href={`https://wa.me/2349068875555?text=${encodeURIComponent('Hello HC Group, I need a custom size quote for my project.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
               className="whatsapp-action-btn"
-              style={{ padding: '0.5rem', fontSize: '0.82rem', justifyContent: 'center' }}
+              style={{ padding: '0.5rem', fontSize: '0.8rem', justifyContent: 'center' }}
             >
-              <MessageCircle size={14} /> WhatsApp Hotline (+234 9068875555)
+              <MessageCircle size={14} /> Ask on WhatsApp
             </a>
           </div>
         </aside>
 
-        {/* Main Content Area */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', flex: 1, minWidth: 0, width: '100%' }}>
-          
-          {/* Quick-Filter Horizontal Category Pills */}
-          <div style={{ display: 'flex', gap: '0.5rem', overflowX: 'auto', paddingBottom: '0.5rem', scrollbarWidth: 'none' }}>
+        {/* Main Product Grid Area */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.4rem', flex: 1, minWidth: 0, width: '100%' }}>
+          {/* Category Pills */}
+          <div style={{ display: 'flex', gap: '0.5rem', overflowX: 'auto', paddingBottom: '0.35rem', scrollbarWidth: 'none' }}>
             {[
-              { id: '', label: 'All Collections' },
+              { id: '', label: 'All Items' },
               { id: 'cat_doors', label: 'Luxury Doors' },
-              { id: 'cat_carpets', label: 'Carpets & Rugs' },
-              { id: 'cat_furniture', label: 'Chairs & Furniture' }
+              { id: 'cat_furniture', label: 'Royal Furniture' },
+              { id: 'cat_carpets', label: 'Carpets & Rugs' }
             ].map(cat => {
               const isSelected = category === cat.id;
               return (
@@ -2762,9 +2724,9 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
                   onClick={() => setCategory(cat.id)}
                   style={{
                     whiteSpace: 'nowrap',
-                    padding: '0.6rem 1.25rem',
+                    padding: '0.58rem 1.2rem',
                     borderRadius: '2px',
-                    fontSize: '0.78rem',
+                    fontSize: '0.76rem',
                     letterSpacing: '0.12em',
                     textTransform: 'uppercase',
                     fontWeight: isSelected ? '700' : '600',
@@ -2782,75 +2744,45 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
             })}
           </div>
 
-          {/* Product Grid */}
           {filteredProducts.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '4rem 2rem', backgroundColor: '#ffffff', borderRadius: '12px', border: '1px solid var(--color-border-light)' }}>
-              <Layers size={48} color="#94a3b8" style={{ marginBottom: '1rem' }} />
-              <h3 style={{ fontFamily: 'var(--font-display)', color: 'var(--color-bg-navy)', marginBottom: '0.5rem' }}>No Materials Found</h3>
-              <p style={{ color: '#64748b', fontSize: '0.95rem', marginBottom: '1.5rem' }}>
-                No materials matched your filter query "{search}". Try searching for another item or reset filters.
+              <Layers size={44} color="#94a3b8" style={{ marginBottom: '0.85rem' }} />
+              <h3 style={{ fontFamily: 'var(--font-display)', color: 'var(--color-bg-navy)', marginBottom: '0.4rem' }}>No Matching Items</h3>
+              <p style={{ color: '#64748b', fontSize: '0.92rem', marginBottom: '1.25rem' }}>
+                Nothing matched "{search}". Try another keyword or view all collections.
               </p>
-              <button 
+              <button
                 className="btn-gold"
                 onClick={() => { setSearch(''); setCategory(''); }}
               >
-                Reset Filters
+                Show All Items
               </button>
             </div>
           ) : (
             <div className="products-grid">
               {filteredProducts.map((product) => {
                 const currentVariant = selectedVariants[product.id] || (product.variants && product.variants[0]);
-                const currentTab = activeCardTabs[product.id] || 'overview';
                 const isAdded = addedItemEffect[product.id];
                 const isVideoHovered = hoveredVideoId === product.id && Boolean(product.video_url);
-                
+
                 return (
                   <article key={product.id} className="product-card">
-                    {/* Visual Header */}
-                    <div 
+                    {/* 1. Photo + Video Badge */}
+                    <div
                       className="product-image-container"
+                      style={{ cursor: 'pointer' }}
                       onMouseEnter={() => handleCardMouseEnter(product)}
                       onMouseLeave={handleCardMouseLeave}
+                      onClick={() => setActiveDetailModal(product)}
                     >
                       <span className="product-category-tag">
-                        {product.category_name || (
-                          product.category_id === 'cat_furniture' ? 'Luxury Seating & Furniture' :
-                          product.category_id === 'cat_carpets' ? 'Luxury Architectural Carpets' :
-                          product.category_id === 'cat_doors' ? 'Luxury Doors & Entries' :
-                          product.category_id === 'cat_flooring' ? 'Flooring & Marble' :
-                          product.category_id === 'cat_kitchen' ? 'Kitchen & Wardrobe' :
-                          product.category_id === 'cat_sanitary' ? 'Sanitary Ware' :
-                          product.category_id === 'cat_whole_house' ? 'Whole-House Custom' :
-                          'Architectural Specification'
-                        )}
-                      </span>
-                      <span style={{
-                        position: 'absolute',
-                        top: '12px',
-                        right: '12px',
-                        background: 'rgba(12, 22, 48, 0.88)',
-                        backdropFilter: 'blur(6px)',
-                        WebkitBackdropFilter: 'blur(6px)',
-                        border: '1px solid rgba(16, 185, 129, 0.4)',
-                        color: '#34d399',
-                        fontSize: '0.7rem',
-                        fontWeight: '600',
-                        padding: '0.25rem 0.65rem',
-                        borderRadius: '20px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.35rem',
-                        zIndex: 2
-                      }}>
-                        <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#10b981' }} />
-                        Direct Supply
+                        {getCategoryLabel(product)}
                       </span>
 
                       {product.image_url ? (
-                        <img 
-                          src={product.image_url} 
-                          alt={product.name} 
+                        <img
+                          src={product.image_url}
+                          alt={product.name}
                           className="product-image"
                           loading="lazy"
                           onError={(e) => {
@@ -2860,13 +2792,12 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
                         />
                       ) : null}
                       <div className="product-image-fallback" style={{ display: product.image_url ? 'none' : 'flex' }}>
-                        <Sparkles size={40} style={{ color: '#d4af37', marginBottom: '0.5rem' }} />
-                        <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.9rem', letterSpacing: '1px', padding: '0 1rem', textAlign: 'center' }}>
+                        <Sparkles size={36} style={{ color: '#d4af37', marginBottom: '0.5rem' }} />
+                        <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.9rem', padding: '0 1rem', textAlign: 'center' }}>
                           {product.name}
                         </div>
                       </div>
 
-                      {/* Lightweight Inline Muted Video Preview on Hover */}
                       {isVideoHovered && (
                         <video
                           src={product.video_url}
@@ -2880,7 +2811,6 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
                         />
                       )}
 
-                      {/* Showcase Video Trigger Badge */}
                       {product.video_url && (
                         <button
                           type="button"
@@ -2890,218 +2820,76 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
                             setHoveredVideoId(null);
                             setActiveVideoModal(product);
                           }}
-                          title="Watch full showroom motion showcase"
+                          title="Watch video"
                         >
                           <Play size={12} fill="currentColor" />
-                          <span>{isVideoHovered ? 'Playing Preview • Expand' : 'Video Showcase'}</span>
+                          <span>{isVideoHovered ? 'Expand Video' : 'Watch Video'}</span>
                         </button>
                       )}
                     </div>
 
-                    <div className="product-info">
-                      {/* Title & Short Description */}
-                      <h3 className="product-name">{product.name}</h3>
-                      
-                      {/* Tab selection switches */}
-                      <div style={{ display: 'flex', borderBottom: '1px solid var(--color-border-light)', marginBottom: '1rem' }}>
-                        <button 
-                          onClick={() => toggleCardTab(product.id, 'overview')}
-                          style={{
-                            flex: 1,
-                            padding: '0.5rem',
-                            fontSize: '0.75rem',
-                            fontWeight: '600',
-                            border: 'none',
-                            background: 'none',
-                            borderBottom: currentTab === 'overview' ? '2.5px solid var(--color-gold)' : 'none',
-                            color: currentTab === 'overview' ? 'var(--color-bg-navy)' : '#64748b',
-                            cursor: 'pointer'
-                          }}
-                        >
-                          Overview & Order
-                        </button>
-                        <button 
-                          onClick={() => toggleCardTab(product.id, 'blueprint')}
-                          style={{
-                            flex: 1,
-                            padding: '0.5rem',
-                            fontSize: '0.75rem',
-                            fontWeight: '600',
-                            border: 'none',
-                            background: 'none',
-                            borderBottom: currentTab === 'blueprint' ? '2.5px solid var(--color-gold)' : 'none',
-                            color: currentTab === 'blueprint' ? 'var(--color-bg-navy)' : '#64748b',
-                            cursor: 'pointer',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: '0.25rem'
-                          }}
-                        >
-                          <FileText size={12} /> CAD Specifications
-                        </button>
-                      </div>
+                    {/* 2. Clean Card Body: Name, Naira Price, Key Size/Material, View Details + Add to Order */}
+                    <div className="product-info" style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
+                      <h3
+                        className="product-name"
+                        style={{ cursor: 'pointer', marginBottom: '0.2rem' }}
+                        onClick={() => setActiveDetailModal(product)}
+                      >
+                        {product.name}
+                      </h3>
 
-                      {currentTab === 'overview' ? (
-                        <div>
-                          <p className="product-desc" style={{ minHeight: '44px', fontSize: '0.88rem', color: '#334155', marginBottom: '0.75rem', lineHeight: '1.5' }}>
-                            {product.description}
-                          </p>
+                      <p className="catalog-card-summary">
+                        {getKeySummary(product, currentVariant)}
+                      </p>
 
-                          {/* Variant Selection */}
-                          {product.variants && product.variants.length > 1 && (
-                            <div className="filter-group" style={{ marginBottom: '0.75rem' }}>
-                              <label style={{ fontSize: '0.75rem', fontWeight: '600', color: '#475569' }}>Configuration / Spec</label>
-                              <select 
-                                className="filter-select" 
-                                value={currentVariant?.id || ''}
-                                onChange={(e) => handleVariantChange(product.id, e.target.value, product)}
-                                style={{ padding: '0.45rem', fontSize: '0.85rem' }}
-                              >
-                                {product.variants.map((v) => (
-                                  <option key={v.id} value={v.id}>
-                                    SKU: {v.sku} — ₦{v.price_markup.toLocaleString('en-NG')}
-                                  </option>
-                                ))}
-                              </select>
-                            </div>
-                          )}
-
-                          {/* Price Display */}
-                          {currentVariant && (
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.75rem' }}>
-                              <div className="variant-price" style={{ margin: 0 }}>
-                                ₦{currentVariant.price_markup.toLocaleString('en-NG', { minimumFractionDigits: 2 })}
-                              </div>
-                              <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
-                                Base Supply (Ex-Factory)
-                              </span>
-                            </div>
-                          )}
-
-                          {/* Custom CAD Sizer Trigger Button */}
-                          <button
-                            type="button"
-                            onClick={() => handleOpenCadModal(product)}
-                            style={{
-                              width: '100%',
-                              padding: '0.45rem',
-                              fontSize: '0.78rem',
-                              color: 'var(--color-bg-navy)',
-                              backgroundColor: '#f1f5f9',
-                              border: '1px solid #cbd5e1',
-                              borderRadius: '6px',
-                              marginBottom: '0.75rem',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              gap: '0.35rem',
-                              cursor: 'pointer',
-                              fontWeight: '600',
-                              transition: 'var(--transition-fast)'
-                            }}
-                          >
-                            <Ruler size={13} color="var(--color-gold-muted)" />
-                            <span>Custom CAD Aperture & Sizing Calculator</span>
-                          </button>
-
-                          {/* Action Buttons */}
-                          <div className="product-card-actions">
-                            <button
-                              className="btn-gold"
-                              style={{
-                                padding: '0.65rem 0.75rem',
-                                fontSize: '0.85rem',
-                                justifyContent: 'center',
-                                backgroundColor: isAdded ? '#10b981' : 'var(--color-gold)',
-                                color: isAdded ? '#ffffff' : 'var(--color-bg-navy)'
-                              }}
-                              onClick={() => handleAddToCartClick(product)}
-                            >
-                              {isAdded ? (
-                                <>
-                                  <Check size={16} /> Added!
-                                </>
-                              ) : (
-                                <>
-                                  <ShoppingBag size={16} /> Add to Order
-                                </>
-                              )}
-                            </button>
-
-                            <a
-                              href={getWhatsAppProductLink(product)}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="whatsapp-action-btn"
-                              style={{
-                                padding: '0.65rem 0.5rem',
-                                fontSize: '0.8rem',
-                                justifyContent: 'center'
-                              }}
-                              title="Quick inquiry on WhatsApp"
-                            >
-                              <MessageCircle size={15} /> WhatsApp
-                            </a>
+                      {currentVariant && (
+                        <div style={{ marginTop: 'auto', marginBottom: '0.9rem' }}>
+                          <div className="variant-price" style={{ margin: 0 }}>
+                            ₦{currentVariant.price_markup.toLocaleString('en-NG', { minimumFractionDigits: 2 })}
                           </div>
-                        </div>
-                      ) : (
-                        /* Blueprint specs list EAV parameters */
-                        <div style={{ minHeight: '166px', fontSize: '0.8rem', color: '#475569', backgroundColor: '#f8fafc', padding: '0.75rem', borderRadius: '4px', border: '1px solid var(--color-border-light)', marginBottom: '1rem' }}>
-                          <div style={{ fontWeight: '700', color: 'var(--color-bg-navy)', marginBottom: '0.5rem', borderBottom: '1px solid var(--color-border-light)', paddingBottom: '0.25rem' }}>
-                            TECHNICAL SPECIFICATION GRID
-                          </div>
-                          {currentVariant && currentVariant.attributes && currentVariant.attributes.length > 0 ? (
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                              {currentVariant.attributes.map((attr, idx) => (
-                                <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px dashed #e2e8f0', paddingBottom: '0.2rem', gap: '0.5rem' }}>
-                                  <span style={{ color: '#64748b' }}>{attr.display_name}</span>
-                                  <span style={{ fontWeight: '600', color: '#1e293b', textAlign: 'right' }}>{attr.value}</span>
-                                </div>
-                              ))}
-                              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                <span style={{ color: '#64748b' }}>Weight</span>
-                                <span style={{ fontWeight: '600', color: '#1e293b' }}>{currentVariant.weight_kg} kg</span>
-                              </div>
-                              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                <span style={{ color: '#64748b' }}>Volume</span>
-                                <span style={{ fontWeight: '600', color: '#1e293b' }}>{currentVariant.volume_m3} m³</span>
-                              </div>
-                            </div>
-                          ) : (
-                            <p style={{ color: '#94a3b8' }}>Custom milling available on request.</p>
-                          )}
                         </div>
                       )}
 
-                      {/* Project Board Allocation */}
-                      <div style={{ borderTop: '1px solid var(--color-border-light)', paddingTop: '0.75rem', marginTop: '0.5rem' }}>
-                        <div style={{ display: 'flex', gap: '0.4rem' }}>
-                          <select 
-                            className="filter-select"
-                            value={selectedBoards[product.id] || ''}
-                            onChange={(e) => setSelectedBoards(prev => ({ ...prev, [product.id]: e.target.value }))}
-                            style={{ padding: '0.35rem', fontSize: '0.75rem' }}
-                          >
-                            {projectBoards.map((b) => (
-                              <option key={b.id} value={b.id}>
-                                Board: {b.name}
-                              </option>
-                            ))}
-                            {projectBoards.length === 0 && (
-                              <option value="">Default Project</option>
-                            )}
-                          </select>
-                          <button 
-                            onClick={() => handleAssignToBoard(product.id)}
-                            className="btn-outline"
-                            style={{ width: 'auto', padding: '0.35rem 0.75rem', fontSize: '0.75rem', whiteSpace: 'nowrap' }}
-                          >
-                            Assign
-                          </button>
-                        </div>
-                      </div>
+                      <div className="product-card-actions">
+                        <button
+                          type="button"
+                          className="btn-outline"
+                          style={{
+                            padding: '0.62rem 0.65rem',
+                            fontSize: '0.8rem',
+                            justifyContent: 'center',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.35rem'
+                          }}
+                          onClick={() => setActiveDetailModal(product)}
+                        >
+                          <Eye size={15} /> View Details
+                        </button>
 
+                        <button
+                          type="button"
+                          className="btn-gold"
+                          style={{
+                            padding: '0.62rem 0.75rem',
+                            fontSize: '0.82rem',
+                            justifyContent: 'center',
+                            backgroundColor: isAdded ? '#10b981' : 'var(--color-gold)',
+                            color: isAdded ? '#ffffff' : 'var(--color-bg-navy)'
+                          }}
+                          onClick={() => handleAddToCartClick(product)}
+                        >
+                          {isAdded ? (
+                            <>
+                              <Check size={15} /> Added!
+                            </>
+                          ) : (
+                            <>
+                              <ShoppingBag size={15} /> Add to Order
+                            </>
+                          )}
+                        </button>
+                      </div>
                     </div>
                   </article>
                 );
@@ -3111,7 +2899,220 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
         </div>
       </div>
 
-      {/* Showroom Motion Video Lightbox Modal */}
+      {/* Product Details Modal (Houses Variant Picker, Technical Specs, SKU, Shipping & Room List) */}
+      {activeDetailModal && (
+        <div
+          className="video-showcase-modal-backdrop"
+          onClick={() => setActiveDetailModal(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              backgroundColor: '#ffffff',
+              borderRadius: '14px',
+              border: '1.5px solid var(--color-border-gold)',
+              boxShadow: 'var(--shadow-xl)',
+              width: '100%',
+              maxWidth: '720px',
+              maxHeight: '92dvh',
+              overflowY: 'auto',
+              overscrollBehavior: 'contain',
+              padding: '1.75rem'
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', marginBottom: '1.1rem' }}>
+              <div>
+                <span className="badge-luxury" style={{ margin: 0, padding: '0.2rem 0.65rem', fontSize: '0.7rem' }}>
+                  {getCategoryLabel(activeDetailModal)}
+                </span>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.45rem', color: 'var(--color-bg-navy)', margin: '0.45rem 0 0' }}>
+                  {activeDetailModal.name}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveDetailModal(null)}
+                style={{ background: '#f1f5f9', border: 'none', borderRadius: '50%', width: '34px', height: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#334155', flexShrink: 0 }}
+                aria-label="Close details"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {/* Media Preview */}
+            <div style={{ borderRadius: '10px', overflow: 'clip', border: '1px solid #e2e8f0', marginBottom: '1.25rem', background: '#070d1e', maxHeight: '340px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              {activeDetailModal.video_url ? (
+                <video
+                  src={activeDetailModal.video_url}
+                  poster={activeDetailModal.image_url}
+                  controls
+                  playsInline
+                  style={{ width: '100%', maxHeight: '340px', objectFit: 'contain' }}
+                />
+              ) : (
+                <img
+                  src={activeDetailModal.image_url}
+                  alt={activeDetailModal.name}
+                  style={{ width: '100%', maxHeight: '340px', objectFit: 'cover', display: 'block' }}
+                />
+              )}
+            </div>
+
+            <p style={{ color: '#334155', fontSize: '0.94rem', lineHeight: '1.65', margin: '0 0 1.15rem' }}>
+              {activeDetailModal.description}
+            </p>
+
+            {/* Size / Option Selector when multiple variants exist */}
+            {activeDetailModal.variants && activeDetailModal.variants.length > 1 && (
+              <div className="filter-group" style={{ marginBottom: '1rem' }}>
+                <label style={{ fontSize: '0.78rem', fontWeight: '700', color: '#1e293b' }}>Select Size / Option</label>
+                <select
+                  className="filter-select"
+                  value={activeDetailVariant?.id || ''}
+                  onChange={(e) => handleVariantChange(activeDetailModal.id, e.target.value, activeDetailModal)}
+                >
+                  {activeDetailModal.variants.map((v) => (
+                    <option key={v.id} value={v.id}>
+                      {v.sku} — ₦{v.price_markup.toLocaleString('en-NG')}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {/* Price + Primary Actions */}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', padding: '1rem 0', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0' }}>
+              <div>
+                <span style={{ display: 'block', fontSize: '0.75rem', color: '#64748b' }}>Direct Showroom Price</span>
+                {activeDetailVariant && (
+                  <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.65rem', fontWeight: '700', color: 'var(--color-bg-navy)' }}>
+                    ₦{activeDetailVariant.price_markup.toLocaleString('en-NG', { minimumFractionDigits: 2 })}
+                  </div>
+                )}
+              </div>
+
+              <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="btn-gold"
+                  style={{
+                    padding: '0.72rem 1.35rem',
+                    fontSize: '0.86rem',
+                    backgroundColor: addedItemEffect[activeDetailModal.id] ? '#10b981' : 'var(--color-gold)',
+                    color: addedItemEffect[activeDetailModal.id] ? '#ffffff' : 'var(--color-bg-navy)'
+                  }}
+                  onClick={() => handleAddToCartClick(activeDetailModal)}
+                >
+                  {addedItemEffect[activeDetailModal.id] ? (
+                    <>
+                      <Check size={16} /> Added to Order!
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingBag size={16} /> Add to Order
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  className="btn-outline"
+                  style={{ padding: '0.72rem 1rem', fontSize: '0.82rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
+                  onClick={() => handleOpenCadModal(activeDetailModal)}
+                >
+                  <Ruler size={15} /> Custom Size
+                </button>
+
+                <a
+                  href={getWhatsAppProductLink(activeDetailModal)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="whatsapp-action-btn"
+                  style={{ padding: '0.72rem 1.05rem', fontSize: '0.82rem' }}
+                >
+                  <MessageCircle size={15} /> WhatsApp
+                </a>
+              </div>
+            </div>
+
+            {/* Secondary Technical Specs & Shipping tucked inside native <details> */}
+            <details className="spec-disclosure">
+              <summary>Dimensions, Material & Shipping Details</summary>
+              <div className="spec-disclosure-body">
+                {activeDetailVariant && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px dashed #e2e8f0', paddingBottom: '0.3rem' }}>
+                      <span style={{ color: '#64748b' }}>Item Code (SKU)</span>
+                      <strong style={{ fontFamily: 'monospace' }}>{activeDetailVariant.sku}</strong>
+                    </div>
+                    {(activeDetailVariant.attributes || []).map((attr, idx) => (
+                      <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px dashed #e2e8f0', paddingBottom: '0.3rem', gap: '1rem' }}>
+                        <span style={{ color: '#64748b' }}>{attr.display_name.replace(' (CAD Blueprint)', '')}</span>
+                        <span style={{ fontWeight: '600', textAlign: 'right' }}>{attr.value}</span>
+                      </div>
+                    ))}
+                    <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px dashed #e2e8f0', paddingBottom: '0.3rem' }}>
+                      <span style={{ color: '#64748b' }}>Shipping Weight</span>
+                      <span style={{ fontWeight: '600' }}>{activeDetailVariant.weight_kg} kg</span>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                      <span style={{ color: '#64748b' }}>Crated Volume</span>
+                      <span style={{ fontWeight: '600' }}>{activeDetailVariant.volume_m3} m³</span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Optional Project / Room List Save */}
+                <div style={{ marginTop: '1rem', paddingTop: '0.85rem', borderTop: '1px solid #e2e8f0' }}>
+                  <div style={{ fontSize: '0.75rem', fontWeight: '700', color: '#475569', marginBottom: '0.4rem' }}>
+                    Save to a Room List (Optional)
+                  </div>
+                  <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+                    <select
+                      className="filter-select"
+                      value={selectedBoards[activeDetailModal.id] || ''}
+                      onChange={(e) => setSelectedBoards(prev => ({ ...prev, [activeDetailModal.id]: e.target.value }))}
+                      style={{ flex: '1 1 180px', padding: '0.42rem', fontSize: '0.8rem' }}
+                    >
+                      {projectBoards.map((b) => (
+                        <option key={b.id} value={b.id}>{b.name}</option>
+                      ))}
+                      {projectBoards.length === 0 && <option value="">No Room List Yet</option>}
+                    </select>
+                    <button
+                      type="button"
+                      onClick={() => handleAssignToBoard(activeDetailModal.id)}
+                      className="btn-outline"
+                      style={{ padding: '0.42rem 0.85rem', fontSize: '0.78rem' }}
+                    >
+                      Save Item
+                    </button>
+                  </div>
+                  <form onSubmit={handleCreateBoard} style={{ display: 'flex', gap: '0.45rem', marginTop: '0.5rem' }}>
+                    <input
+                      type="text"
+                      placeholder="Create new room list (e.g. Main Living Room)"
+                      value={newBoardName}
+                      onChange={(e) => setNewBoardName(e.target.value)}
+                      style={{ flex: 1, padding: '0.42rem 0.65rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.78rem' }}
+                    />
+                    <button
+                      type="submit"
+                      className="btn-outline"
+                      disabled={creatingBoard}
+                      style={{ padding: '0.42rem 0.75rem', fontSize: '0.78rem', whiteSpace: 'nowrap' }}
+                    >
+                      <Plus size={13} /> Create
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      )}
+
+      {/* Video Lightbox Modal */}
       {activeVideoModal && (
         <div
           className="video-showcase-modal-backdrop"
@@ -3124,14 +3125,11 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
             <div className="video-showcase-header">
               <div>
                 <span className="badge-luxury" style={{ margin: 0, padding: '0.2rem 0.65rem', fontSize: '0.7rem' }}>
-                  <Video size={11} style={{ marginRight: '4px' }} /> SHOWROOM MOTION SHOWCASE
+                  <Video size={11} style={{ marginRight: '4px' }} /> VIDEO PREVIEW
                 </span>
                 <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem', color: '#ffffff', margin: '0.45rem 0 0.2rem 0' }}>
                   {activeVideoModal.name}
                 </h3>
-                <p style={{ color: '#cbd5e1', fontSize: '0.84rem', margin: 0, lineHeight: '1.45' }}>
-                  {activeVideoModal.description}
-                </p>
               </div>
               <button
                 type="button"
@@ -3149,7 +3147,7 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
                   cursor: 'pointer',
                   flexShrink: 0
                 }}
-                aria-label="Close video showcase"
+                aria-label="Close video"
               >
                 <X size={18} />
               </button>
@@ -3170,14 +3168,9 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
             <div className="video-showcase-footer">
               <div>
                 {activeVideoVariant && (
-                  <>
-                    <span style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-                      SKU: {activeVideoVariant.sku} • Direct Factory Supply
-                    </span>
-                    <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', fontWeight: '700', color: 'var(--color-gold)' }}>
-                      ₦{activeVideoVariant.price_markup.toLocaleString('en-NG', { minimumFractionDigits: 2 })}
-                    </div>
-                  </>
+                  <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.45rem', fontWeight: '700', color: 'var(--color-gold)' }}>
+                    ₦{activeVideoVariant.price_markup.toLocaleString('en-NG', { minimumFractionDigits: 2 })}
+                  </div>
                 )}
               </div>
 
@@ -3190,7 +3183,7 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
                 >
                   {addedItemEffect[activeVideoModal.id] ? (
                     <>
-                      <Check size={16} /> Added to Order!
+                      <Check size={16} /> Added!
                     </>
                   ) : (
                     <>
@@ -3205,7 +3198,7 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
                   className="whatsapp-action-btn"
                   style={{ padding: '0.7rem 1.1rem', fontSize: '0.85rem', justifyContent: 'center' }}
                 >
-                  <MessageCircle size={15} /> WhatsApp Concierge
+                  <MessageCircle size={15} /> WhatsApp
                 </a>
               </div>
             </div>
@@ -3213,65 +3206,60 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
         </div>
       )}
 
-      {/* Pillar 2: Interactive CAD Sizing & Area Calculator Modal */}
+      {/* Custom Size & Price Guide Modal */}
       {activeCadModal && cadQuote && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          width: '100vw',
-          height: '100vh',
-          backgroundColor: 'rgba(7, 13, 30, 0.75)',
-          backdropFilter: 'blur(8px)',
-          WebkitBackdropFilter: 'blur(8px)',
-          zIndex: 1000,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '1rem'
-        }}>
-          <div style={{
-            backgroundColor: '#ffffff',
-            borderRadius: '14px',
-            border: '1.5px solid var(--color-border-gold)',
-            boxShadow: 'var(--shadow-xl)',
-            width: '100%',
-            maxWidth: '680px',
-            maxHeight: '92vh',
-            overflowY: 'auto',
-            position: 'relative',
-            padding: '2rem'
-          }}>
-            {/* Modal Header */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.5rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '1rem' }}>
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            backgroundColor: 'rgba(7, 13, 30, 0.75)',
+            backdropFilter: 'blur(8px)',
+            WebkitBackdropFilter: 'blur(8px)',
+            zIndex: 1000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '1rem'
+          }}
+          onClick={() => setActiveCadModal(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              backgroundColor: '#ffffff',
+              borderRadius: '14px',
+              border: '1.5px solid var(--color-border-gold)',
+              boxShadow: 'var(--shadow-xl)',
+              width: '100%',
+              maxWidth: '640px',
+              maxHeight: '92dvh',
+              overflowY: 'auto',
+              overscrollBehavior: 'contain',
+              padding: '1.85rem'
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.25rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.9rem' }}>
               <div>
-                <span className="badge-luxury" style={{ margin: 0, padding: '0.2rem 0.65rem', fontSize: '0.72rem' }}>
-                  <Calculator size={11} style={{ marginRight: '4px' }} /> MILLIMETER CAD APERTURE SIZER
+                <span className="badge-luxury" style={{ margin: 0, padding: '0.2rem 0.65rem', fontSize: '0.7rem' }}>
+                  <Ruler size={11} style={{ marginRight: '4px' }} /> DOOR & RUG SIZE GUIDE
                 </span>
-                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', color: 'var(--color-bg-navy)', margin: '0.4rem 0 0.2rem 0' }}>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', color: 'var(--color-bg-navy)', margin: '0.4rem 0 0.2rem 0' }}>
                   {activeCadModal.name}
                 </h3>
                 <p style={{ color: '#64748b', fontSize: '0.85rem', margin: 0 }}>
-                  Enter tailored dimensions to calculate instant surface area, volumetric mass, and custom pricing in ₦.
+                  Enter your custom dimensions in millimeters to estimate your price in Naira (₦).
                 </p>
               </div>
               <button
                 onClick={() => setActiveCadModal(null)}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  color: '#64748b',
-                  cursor: 'pointer',
-                  padding: '4px'
-                }}
-                aria-label="Close CAD Sizer"
+                style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer', padding: '4px' }}
+                aria-label="Close Size Guide"
               >
                 <X size={20} />
               </button>
             </div>
 
-            {/* Inputs Grid */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '1rem', marginBottom: '1.25rem' }}>
               <div>
                 <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: '700', color: '#1e293b', marginBottom: '0.35rem' }}>
                   Width (mm)
@@ -3283,15 +3271,7 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
                   step="50"
                   value={cadDimensions.widthMm}
                   onChange={(e) => setCadDimensions(prev => ({ ...prev, widthMm: e.target.value }))}
-                  style={{
-                    width: '100%',
-                    padding: '0.65rem 0.75rem',
-                    borderRadius: '6px',
-                    border: '1.5px solid #cbd5e1',
-                    fontSize: '0.95rem',
-                    fontFamily: 'monospace',
-                    fontWeight: '700'
-                  }}
+                  style={{ width: '100%', padding: '0.6rem 0.75rem', borderRadius: '6px', border: '1.5px solid #cbd5e1', fontSize: '0.92rem', fontWeight: '700' }}
                 />
               </div>
 
@@ -3306,21 +3286,13 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
                   step="50"
                   value={cadDimensions.heightMm}
                   onChange={(e) => setCadDimensions(prev => ({ ...prev, heightMm: e.target.value }))}
-                  style={{
-                    width: '100%',
-                    padding: '0.65rem 0.75rem',
-                    borderRadius: '6px',
-                    border: '1.5px solid #cbd5e1',
-                    fontSize: '0.95rem',
-                    fontFamily: 'monospace',
-                    fontWeight: '700'
-                  }}
+                  style={{ width: '100%', padding: '0.6rem 0.75rem', borderRadius: '6px', border: '1.5px solid #cbd5e1', fontSize: '0.92rem', fontWeight: '700' }}
                 />
               </div>
 
               <div>
                 <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: '700', color: '#1e293b', marginBottom: '0.35rem' }}>
-                  Thickness / Pile Depth (mm)
+                  Depth / Pile (mm)
                 </label>
                 <input
                   type="number"
@@ -3329,91 +3301,60 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
                   step="5"
                   value={cadDimensions.depthMm}
                   onChange={(e) => setCadDimensions(prev => ({ ...prev, depthMm: e.target.value }))}
-                  style={{
-                    width: '100%',
-                    padding: '0.65rem 0.75rem',
-                    borderRadius: '6px',
-                    border: '1.5px solid #cbd5e1',
-                    fontSize: '0.95rem',
-                    fontFamily: 'monospace',
-                    fontWeight: '700'
-                  }}
+                  style={{ width: '100%', padding: '0.6rem 0.75rem', borderRadius: '6px', border: '1.5px solid #cbd5e1', fontSize: '0.92rem', fontWeight: '700' }}
                 />
               </div>
             </div>
 
-            {/* Material Grade Selection */}
-            <div style={{ marginBottom: '1.5rem' }}>
+            <div style={{ marginBottom: '1.25rem' }}>
               <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: '700', color: '#1e293b', marginBottom: '0.35rem' }}>
-                Specification & Material Density Grade
+                Material & Finish
               </label>
               <select
                 value={cadDimensions.materialGrade}
                 onChange={(e) => setCadDimensions(prev => ({ ...prev, materialGrade: e.target.value }))}
-                style={{
-                  width: '100%',
-                  padding: '0.65rem 0.75rem',
-                  borderRadius: '6px',
-                  border: '1.5px solid #cbd5e1',
-                  fontSize: '0.9rem',
-                  backgroundColor: '#ffffff'
-                }}
+                style={{ width: '100%', padding: '0.65rem 0.75rem', borderRadius: '6px', border: '1.5px solid #cbd5e1', fontSize: '0.88rem', backgroundColor: '#ffffff' }}
               >
-                <option value="carved_beechwood_velvet">Hand-Carved European Beechwood, 24K Gold Leaf & Silk Velvet</option>
-                <option value="highland_wool_silk">Highland Wool & Mulberry Silk Blend (1,200,000 Knots/m²)</option>
-                <option value="pure_silk">100% Pure Mulberry Silk Luxury Weave (1,600,000 Knots/m²)</option>
-                <option value="solid_hardwood_core">Solid Hardwood & Armored Steel Core (Architectural Door Grade)</option>
+                <option value="carved_beechwood_velvet">Hand-Carved Beechwood, 24K Gold Leaf & Velvet</option>
+                <option value="highland_wool_silk">Highland Wool & Mulberry Silk Blend</option>
+                <option value="pure_silk">100% Pure Mulberry Silk Weave</option>
+                <option value="solid_hardwood_core">Solid Hardwood & Armored Steel Door Core</option>
               </select>
             </div>
 
-            {/* Calculated Metrics Display Bar */}
             <div style={{
               backgroundColor: '#070d1e',
               color: '#ffffff',
               borderRadius: '8px',
-              padding: '1.25rem',
-              marginBottom: '1.5rem',
+              padding: '1rem',
+              marginBottom: '1.25rem',
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
-              gap: '1rem',
+              gridTemplateColumns: 'repeat(3, 1fr)',
+              gap: '0.75rem',
               textAlign: 'center'
             }}>
               <div>
-                <span style={{ fontSize: '0.7rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Surface Area</span>
-                <div style={{ fontFamily: 'monospace', fontSize: '1.25rem', fontWeight: '700', color: '#ffffff' }}>
-                  {cadQuote.areaM2} m²
-                </div>
+                <span style={{ fontSize: '0.7rem', color: '#94a3b8', textTransform: 'uppercase' }}>Area</span>
+                <div style={{ fontSize: '1.1rem', fontWeight: '700' }}>{cadQuote.areaM2} m²</div>
               </div>
               <div>
-                <span style={{ fontSize: '0.7rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Volume</span>
-                <div style={{ fontFamily: 'monospace', fontSize: '1.25rem', fontWeight: '700', color: '#ffffff' }}>
-                  {cadQuote.volumeM3} m³
-                </div>
+                <span style={{ fontSize: '0.7rem', color: '#94a3b8', textTransform: 'uppercase' }}>Est. Weight</span>
+                <div style={{ fontSize: '1.1rem', fontWeight: '700' }}>{cadQuote.estimatedWeightKg} kg</div>
               </div>
               <div>
-                <span style={{ fontSize: '0.7rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Est. Weight</span>
-                <div style={{ fontFamily: 'monospace', fontSize: '1.25rem', fontWeight: '700', color: '#ffffff' }}>
-                  {cadQuote.estimatedWeightKg} kg
-                </div>
-              </div>
-              <div>
-                <span style={{ fontSize: '0.7rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Transport Fleet</span>
-                <div style={{ fontFamily: 'monospace', fontSize: '1rem', fontWeight: '700', color: '#34d399', textTransform: 'uppercase' }}>
+                <span style={{ fontSize: '0.7rem', color: '#94a3b8', textTransform: 'uppercase' }}>Delivery Type</span>
+                <div style={{ fontSize: '0.95rem', fontWeight: '700', color: '#34d399', textTransform: 'capitalize' }}>
                   {cadQuote.transportRecommendation.replace('_', ' ')}
                 </div>
               </div>
             </div>
 
-            {/* Price Calculation and Action Buttons */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', borderTop: '1px solid #e2e8f0', paddingTop: '1.25rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', borderTop: '1px solid #e2e8f0', paddingTop: '1.15rem' }}>
               <div>
-                <span style={{ display: 'block', fontSize: '0.75rem', color: '#64748b' }}>Estimated Tailored Supply Rate</span>
-                <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.65rem', fontWeight: '700', color: 'var(--color-bg-navy)' }}>
+                <span style={{ display: 'block', fontSize: '0.75rem', color: '#64748b' }}>Estimated Custom Price</span>
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.6rem', fontWeight: '700', color: 'var(--color-bg-navy)' }}>
                   ₦{cadQuote.estimatedPrice.toLocaleString('en-NG', { minimumFractionDigits: 2 })}
                 </div>
-                <span style={{ fontSize: '0.7rem', color: '#10b981', fontWeight: '600' }}>
-                  Millimeter CAD Precision Guaranteed
-                </span>
               </div>
 
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -3421,8 +3362,8 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
                   type="button"
                   className="btn-gold"
                   style={{
-                    padding: '0.75rem 1.25rem',
-                    fontSize: '0.88rem',
+                    padding: '0.72rem 1.2rem',
+                    fontSize: '0.86rem',
                     backgroundColor: cadAddedEffect ? '#10b981' : 'var(--color-gold)',
                     color: cadAddedEffect ? '#ffffff' : 'var(--color-bg-navy)',
                     fontWeight: '700'
@@ -3431,11 +3372,11 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
                 >
                   {cadAddedEffect ? (
                     <>
-                      <CheckCircle2 size={16} /> Added to BoQ!
+                      <CheckCircle2 size={16} /> Added!
                     </>
                   ) : (
                     <>
-                      <ShoppingBag size={16} /> Add Custom Sized Item
+                      <ShoppingBag size={16} /> Add Custom Order
                     </>
                   )}
                 </button>
@@ -3445,9 +3386,9 @@ export default function Catalog({ onAddToCart, initialCategory = '' }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="whatsapp-action-btn"
-                  style={{ padding: '0.75rem 1.1rem', fontSize: '0.85rem' }}
+                  style={{ padding: '0.72rem 1.05rem', fontSize: '0.84rem' }}
                 >
-                  <MessageCircle size={16} /> WhatsApp Blueprint
+                  <MessageCircle size={16} /> Confirm on WhatsApp
                 </a>
               </div>
             </div>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { 
-  PenTool, Ruler, Factory, Truck, Wrench, ShieldCheck, 
-  ArrowRight, CheckCircle2, ChevronRight, Layers, FileCheck, Sparkles, Building 
+import {
+  PenTool, Ruler, Factory, Truck, Wrench, ShieldCheck,
+  ArrowRight, CheckCircle2, ChevronRight, FileCheck, Building
 } from 'lucide-react';
 
 export default function Services({ setActiveTab }) {
@@ -10,99 +10,99 @@ export default function Services({ setActiveTab }) {
   const services = [
     {
       id: 1,
-      name: 'Design & Engineering',
+      name: 'Room Planning & 3D Preview',
       icon: <PenTool size={26} />,
-      tagline: 'Architectural blueprints & photorealistic spatial rendering',
-      heroImage: '/assets/products/interior_1.jpeg',
-      description: 'Our in-house design engineering team collaborates directly with architectural firms and interior designers. We convert rough spatial concepts into fully documented production shop drawings, CAD blueprints, and photorealistic 3D renders that simulate lighting, materiality, and tactile textures.',
+      tagline: 'See how your doors, chairs, and rugs work together before you buy',
+      heroImage: '/assets/products/chairs/chair_12.jpeg',
+      description: 'Share your floor plan or room photos and our design team will help you match entrance doors, royal salon seating, and carpet sizes—complete with clear 3D previews and physical fabric or wood samples.',
       deliverables: [
-        'Complete 2D CAD shop drawings & BIM models',
-        'Photorealistic 4K interior room visualizations',
-        'Physical material swatch & sample finish kits',
-        'Mechanical & electrical clash detection review'
+        'Custom door and furniture layout recommendations',
+        '3D previews of finishes and colors',
+        'Wood, velvet, and carpet sample swatches',
+        'Clear item-by-item quote in Naira (₦)'
       ],
-      leadTime: '7 - 14 Business Days',
-      bestFor: 'Luxury Villas, Boutique Hotels, Penthouse Renovations'
+      leadTime: '3 – 7 Business Days',
+      bestFor: 'New Homes, VIP Living Rooms & Boutique Hotels'
     },
     {
       id: 2,
-      name: 'Precision Measurement',
+      name: 'On-Site Measurement',
       icon: <Ruler size={26} />,
-      tagline: 'Millimeter-perfect 3D laser spatial surveying',
-      heroImage: '/assets/products/interior_3.jpeg',
-      description: 'There is no margin for error in bespoke luxury architecture. We deploy trained measurement engineers to your construction site equipped with 3D LiDAR laser scanners. Every ceiling alcove, door opening, and wall angle is mapped to zero-tolerance specifications before cutting starts in our factory.',
+      tagline: 'Exact doorway and room measurements so everything fits first time',
+      heroImage: '/assets/products/door_12.jpeg',
+      description: 'Oversized pivot doors and large salon suites require accurate sizing. Our technicians visit your building site to check doorway heights, wall thickness, and floor space before production starts.',
       deliverables: [
-        'Sub-millimeter 3D point cloud spatial audit',
-        'Structural plumb and level verification report',
-        'Custom aperture sizing for oversized pivot doors',
-        'Subfloor moisture and structural load testing'
+        'Exact doorway width, height, and wall-depth check',
+        'Room layout sizing for 7-seater & 9-seater suites',
+        'Carpet & hallway runner size confirmation',
+        'Ready-to-build measurement sheet for your contractor'
       ],
-      leadTime: 'On-demand schedule coordination',
-      bestFor: 'Custom Joinery, Oversized Entrance Doors, Book-matched Marble'
+      leadTime: '24 – 48 Hours Notice',
+      bestFor: 'Custom Pivot Doors, Security Doors & Large Salons'
     },
     {
       id: 3,
-      name: 'Precision Manufacturing',
+      name: 'Custom Factory Build',
       icon: <Factory size={26} />,
-      tagline: '5-Axis CNC milling, handcrafted joinery & stone craftsmanship',
+      tagline: 'Made-to-order doors, hand-carved furniture & pure silk rugs',
       heroImage: '/assets/products/door_1.jpeg',
-      description: 'Our automated 50,000 m² factory pairs German computerized precision machinery with multi-generational master craftsmen. Whether carving solid European oak doors, book-matching Italian marble slabs, or fabricating thermal-break minimalist aluminum windows, we maintain rigorous QA checkpoints at every step.',
+      description: 'We combine modern precision machinery with skilled hand-carvers and master weavers. Whether building an armored copper pivot door or gilding a beechwood throne pair in 24K gold leaf, every piece passes strict quality checks.',
       deliverables: [
-        'Batch-matched timber veneers & solid hardwoods',
-        'Precision automated 5-axis CNC router millwork',
-        'Class B1 fire-rated and acoustic damping treatments',
-        'Multi-stage UV lacquering and hand-applied patinas'
+        'Kiln-dried solid hardwoods & armored steel door cores',
+        'Hand-applied 24K gold-leaf & champagne finishes',
+        'High-density hand-knotted silk & wool weaving',
+        'Photo & video inspection before dispatch'
       ],
-      leadTime: '25 - 45 Days depending on custom scope',
-      bestFor: 'Whole-house millwork, Pivot Doors, Sanitary Stone Baths'
+      leadTime: 'Stock Ready / 25 – 40 Days Custom',
+      bestFor: 'Bespoke Doors, Royal Furniture Suites & Custom Rugs'
     },
     {
       id: 4,
-      name: 'Dedicated Freight & Logistics',
+      name: 'Nationwide Safe Delivery',
       icon: <Truck size={26} />,
-      tagline: 'Direct delivery, Borno depot staging & specialized crane offloading',
-      heroImage: '/assets/products/interior_4.jpeg',
-      description: 'Moving oversized doors, solid marble bathtubs, and multi-ton consignments of luxury carpets and glass requires bespoke logistical execution. Our freight engine coordinates dedicated heavy flatbeds, customs clearance, and specialized crane-lift offloading direct to your job site in Maiduguri, Borno State, and nationwide.',
+      tagline: 'Protective crating and direct delivery to all 36 states',
+      heroImage: '/assets/products/chairs/chair_09.jpeg',
+      description: 'Heavy doors and carved gilded furniture need careful handling. We pack every order in cushioned timber crates and deliver directly from our Maiduguri HQ depot to your site anywhere in Nigeria.',
       deliverables: [
-        'Custom ISPM-15 certified timber shock crating',
-        'Direct milestone tracking through our Project Tracker (#tracking)',
-        'Maiduguri central logistics depot staging (Sir Kashim Ibrahim Way)',
-        'Coordinated hydraulic crane-lift offload at project site'
+        'Shock-protected timber crates and waterproof wrapping',
+        'Live order updates on our Tracking page',
+        'Maiduguri HQ showroom pickup or site delivery',
+        'Crane or flatbed offloading for oversized doors'
       ],
-      leadTime: 'Dedicated flatbed express transit (Scheduled with contractor)',
-      bestFor: 'Heavy architectural deliveries, multi-ton marble, oversized doors & luxury carpets'
+      leadTime: '2 – 5 Days Nationwide from Maiduguri Depot',
+      bestFor: 'Heavy Pivot Doors, Full Salon Suites & Bulk Orders'
     },
     {
       id: 5,
-      name: 'Master Installation',
+      name: 'Expert Installation',
       icon: <Wrench size={26} />,
-      tagline: 'White-glove site assembly by certified master technicians',
+      tagline: 'Clean, accurate fitting by trained HC Group technicians',
       heroImage: '/assets/products/door_2.jpeg',
-      description: 'The finest materials mean nothing without flawless assembly. HC Group provides factory-certified master technicians who supervise and execute every installation. From concealed hinges and smart electronic locking systems to flush-recessed baseboards, we guarantee razor-sharp alignment.',
+      description: 'Our installation team handles heavy pivot hinges, smart biometric locks, concealed door frames, and full salon furniture placement—leaving your space spotless and ready to enjoy.',
       deliverables: [
-        'Dedicated bilingual on-site installation director',
-        'Laser-calibrated leveling and alignment verification',
-        'Integration of smart locking and motorized drapery tracks',
-        'Post-installation debris removal and surface polishing'
+        'Smooth hydraulic pivot hinge & smart-lock setup',
+        'Flush interior door alignment and sealing',
+        'Full unpacking, placement & rug laying',
+        'Final walkthrough with homeowner or site architect'
       ],
-      leadTime: 'Scheduled with general contractor milestones',
-      bestFor: 'Zero-tolerance concealed doors, modular wardrobes, heavy stone'
+      leadTime: 'Scheduled Around Your Site Readiness',
+      bestFor: 'Pivot Doors, Smart Locks & Complete Room Packages'
     },
     {
       id: 6,
-      name: 'Warranty & Lifecycle Care',
+      name: '10-Year Warranty',
       icon: <ShieldCheck size={26} />,
-      tagline: '10-Year structural guarantee & continuous concierge care',
-      heroImage: '/assets/products/interior_2.jpeg',
-      description: 'Our commitment extends long past handover. Every HC Group installation is backed by an ironclad 10-year structural warranty covering materials, hardware, and joint integrity. We maintain permanent archival records of your project finishes for effortless future matching or replacement.',
+      tagline: 'Long-term peace of mind and easy after-sales support',
+      heroImage: '/assets/products/carpets/carpet_1.jpeg',
+      description: 'Every HC Group door, furniture suite, and carpet comes with a 10-year structural warranty. We also keep your finish records on file so future additions match effortlessly.',
       deliverables: [
-        'Formal 10-Year Certificate of Structural Warranty',
-        'Comprehensive maintenance and cleaning care guide',
-        'Archived batch records for exact future material reorders',
-        'Priority 48-hour response for warranty claims'
+        'Signed 10-Year Structural Warranty Certificate',
+        'Simple care guide for wood, velvet, and silk rugs',
+        'Saved finish records for matching future orders',
+        'Fast support from our Maiduguri HQ team'
       ],
-      leadTime: 'Immediate coverage upon sign-off',
-      bestFor: 'All residential, hospitality, and commercial projects'
+      leadTime: 'Included With Every Order',
+      bestFor: 'Private Homes, Diplomatic Villas & Hotels'
     }
   ];
 
@@ -113,17 +113,16 @@ export default function Services({ setActiveTab }) {
       {/* Hero Header */}
       <section className="services-hero">
         <div className="services-hero-bg">
-          <img src="/assets/products/interior_5.jpeg" alt="One-Stop Services" />
+          <img src="/assets/products/chairs/chair_17.jpeg" alt="Complete Interior Finishing" />
         </div>
         <div className="services-hero-overlay"></div>
         <div className="services-hero-content">
-          <span className="badge-luxury">INTEGRATED ARCHITECTURAL SOLUTIONS</span>
+          <span className="badge-luxury">HOW WE SERVE YOU</span>
           <h1 className="services-hero-title">
-            The One-Stop <span>Turnkey Service</span>
+            Complete Interior <span>Finishing</span>
           </h1>
           <p className="services-hero-desc">
-            From preliminary CAD sketches and laser measurement to factory production, sovereign logistics, 
-            and white-glove site installation — HC Group delivers end-to-end perfection.
+            From measuring your doorways to delivering and fitting your doors, royal furniture, and carpets—we handle every step cleanly.
           </p>
         </div>
       </section>
@@ -148,7 +147,7 @@ export default function Services({ setActiveTab }) {
           <div className="service-detail-grid">
             <div className="service-detail-text">
               <div className="service-step-label">
-                <span className="step-num">PILLAR 0{currentService.id}</span>
+                <span className="step-num">STEP 0{currentService.id}</span>
                 <span className="step-sep">•</span>
                 <span className="step-tagline">{currentService.tagline}</span>
               </div>
@@ -158,7 +157,7 @@ export default function Services({ setActiveTab }) {
               <div className="service-deliverables-box">
                 <h4 className="deliverables-heading">
                   <FileCheck size={18} color="var(--color-gold)" style={{ marginRight: '8px' }} />
-                  Guaranteed Scope & Deliverables:
+                  What Is Included:
                 </h4>
                 <div className="deliverables-list">
                   {currentService.deliverables.map((item, i) => (
@@ -172,27 +171,27 @@ export default function Services({ setActiveTab }) {
 
               <div className="service-metadata-grid">
                 <div className="meta-box">
-                  <span className="meta-label">Standard Lead Time</span>
+                  <span className="meta-label">Typical Timeline</span>
                   <strong className="meta-value">{currentService.leadTime}</strong>
                 </div>
                 <div className="meta-box">
-                  <span className="meta-label">Recommended Applications</span>
+                  <span className="meta-label">Ideal For</span>
                   <strong className="meta-value">{currentService.bestFor}</strong>
                 </div>
               </div>
 
               <div style={{ marginTop: '2rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                <button 
+                <button
                   className="btn-gold"
                   onClick={() => setActiveTab('contact')}
                 >
-                  Commission This Service <ArrowRight size={18} />
+                  Request This Service <ArrowRight size={18} />
                 </button>
-                <button 
+                <button
                   className="btn-outline"
                   onClick={() => setActiveTab('catalog')}
                 >
-                  Browse Associated Products
+                  Browse Catalog
                 </button>
               </div>
             </div>
@@ -201,7 +200,7 @@ export default function Services({ setActiveTab }) {
               <div className="service-image-wrapper">
                 <img src={currentService.heroImage} alt={currentService.name} />
                 <div className="service-image-caption">
-                  <span>HC Engineering Protocol • Verified Architectural Grade</span>
+                  <span>HC Group • Maiduguri Showroom & Nationwide Service</span>
                 </div>
               </div>
             </div>
@@ -209,20 +208,20 @@ export default function Services({ setActiveTab }) {
         </div>
       </section>
 
-      {/* 6 Step Interactive Process Grid */}
+      {/* 6 Step Overview Grid */}
       <section className="section-container dark">
         <div className="section-header">
-          <span className="section-eyebrow" style={{ color: 'var(--color-gold)' }}>SEAMLESS ORCHESTRATION</span>
-          <h2 className="section-title">The Turnkey Execution Process</h2>
+          <span className="section-eyebrow" style={{ color: 'var(--color-gold)' }}>END-TO-END SUPPORT</span>
+          <h2 className="section-title">How It Works</h2>
           <p className="section-subtitle" style={{ color: '#cbd5e1' }}>
-            Six integrated phases that eliminate coordination risks between suppliers and subcontractors.
+            One accountable team from your first measurement to final installation.
           </p>
         </div>
 
         <div className="services-grid-six">
           {services.map(s => (
-            <div 
-              key={s.id} 
+            <div
+              key={s.id}
               className={`service-mini-card ${activeServiceId === s.id ? 'highlighted' : ''}`}
               onClick={() => {
                 setActiveServiceId(s.id);
@@ -236,7 +235,7 @@ export default function Services({ setActiveTab }) {
               <h3 className="mini-card-title">{s.name}</h3>
               <p className="mini-card-desc">{s.tagline}</p>
               <div className="mini-card-action">
-                <span>View Details</span>
+                <span>See Details</span>
                 <ChevronRight size={16} />
               </div>
             </div>
@@ -244,18 +243,17 @@ export default function Services({ setActiveTab }) {
         </div>
       </section>
 
-      {/* Turnkey Assurance CTA */}
+      {/* CTA */}
       <section className="section-container">
         <div className="turnkey-banner">
           <div className="turnkey-banner-content">
             <Building size={40} color="var(--color-gold)" style={{ marginBottom: '1rem' }} />
-            <h2>Require a Custom Turnkey Proposal?</h2>
+            <h2>Need Prices for Your Whole Project?</h2>
             <p>
-              Upload your CAD drawings, spatial plans, or material specification schedule. 
-              Our senior engineering team will return a complete line-item proposal and logistics plan within 48 hours.
+              Send us your room list or floor plans and receive a clear Naira quote and delivery schedule within 24–48 hours.
             </p>
             <button className="btn-gold" onClick={() => setActiveTab('contact')} style={{ marginTop: '1.5rem' }}>
-              Request Full Turnkey Proposal <ArrowRight size={18} />
+              Get a Project Quote <ArrowRight size={18} />
             </button>
           </div>
         </div>
