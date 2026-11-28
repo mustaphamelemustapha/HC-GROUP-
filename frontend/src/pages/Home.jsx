@@ -15,33 +15,77 @@ const HERO_SLIDES = [
   {
     id: 1,
     type: 'video',
-    src: '/assets/products/carpets/carpet_showcase.mp4',
-    badge: 'SHOWROOM REEL • HAND-KNOTTED SILK CARPETS',
-    title: 'Luxury Doors, Royal Furniture & Silk Carpets',
-    subtitle: 'Factory-direct interior pieces for Nigerian homes, hotels, and estates—priced transparently in Naira (₦).'
+    src: '/assets/products/chairs/chair_video_09.mp4',
+    poster: '/assets/products/chairs/chair_12.jpeg',
+    badge: 'SHOWROOM REEL • PLATINUM ROYAL SALON SUITE',
+    titleLine1: 'Hand-Carved Royal',
+    titleAccent: 'Salon Furniture',
+    subtitle: 'Statement 7-seater and 9-seater palace suites crafted in solid beechwood, gold leaf, and plush velvet.'
   },
   {
     id: 2,
-    type: 'image',
-    src: '/assets/products/door_12.jpeg',
-    badge: 'CUSTOM SECURITY & PIVOT DOORS',
-    title: 'Grand Entrance & Interior Doors',
-    subtitle: 'Solid hardwood, copper, and armored security doors built to fit your exact doorway measurements.'
+    type: 'video',
+    src: '/assets/products/carpets/carpet_showcase.mp4',
+    poster: '/assets/products/carpets/carpet_1.jpeg',
+    badge: 'SHOWROOM REEL • HAND-KNOTTED SILK CARPETS',
+    titleLine1: 'Timeless Luxury for',
+    titleAccent: 'Fine Homes',
+    subtitle: 'Factory-direct doors, royal furniture, and silk carpets—priced transparently in Nigerian Naira (₦).'
   },
   {
     id: 3,
     type: 'image',
-    src: '/assets/products/chairs/chair_12.jpeg',
-    badge: '24K GOLD-LEAF & PLATINUM SUITES',
-    title: 'Hand-Carved Royal Salon Furniture',
-    subtitle: 'Statement 7-seater and 9-seater palace suites crafted in solid beechwood, gold leaf, and plush velvet.'
+    src: '/assets/products/door_12.jpeg',
+    badge: 'CUSTOM SECURITY & PIVOT DOORS',
+    titleLine1: 'Grand Entrance &',
+    titleAccent: 'Pivot Doors',
+    subtitle: 'Solid hardwood, copper, and armored security doors built to fit your exact doorway measurements.'
   },
   {
     id: 4,
+    type: 'video',
+    src: '/assets/products/chairs/chair_video_01.mp4',
+    poster: '/assets/products/chairs/chair_01.jpeg',
+    badge: 'SHOWROOM REEL • 24K GOLD-LEAF ROYAL THRONES',
+    titleLine1: '24K Gold-Leaf',
+    titleAccent: 'Throne Chairs',
+    subtitle: 'Hand-carved European beechwood frames with celadon silk velvet and tailored bolster cushions.'
+  },
+  {
+    id: 5,
     type: 'image',
-    src: '/assets/products/carpets/carpet_1.jpeg',
+    src: '/assets/products/chairs/chair_17.jpeg',
+    badge: 'BOSPHORUS CHAMPAGNE GILT SALON SUITE',
+    titleLine1: 'Imperial Formal',
+    titleAccent: 'Living Suites',
+    subtitle: 'Complete palace seating ensembles paired with carved cabriole marble center and side tables.'
+  },
+  {
+    id: 6,
+    type: 'video',
+    src: '/assets/products/chairs/chair_video_08.mp4',
+    poster: '/assets/products/chairs/chair_09.jpeg',
+    badge: 'SHOWROOM REEL • VERSAILLES 9-PIECE SUITE',
+    titleLine1: 'Grand Versailles',
+    titleAccent: 'Majlis Suites',
+    subtitle: 'Twin 4-seater tufted sofas, four high-wing salon chairs, and polished Emperador marble tables.'
+  },
+  {
+    id: 7,
+    type: 'image',
+    src: '/assets/products/chairs/chair_20.jpeg',
+    badge: 'SULTANA BLUSH VELVET & 24K GOLD SUITE',
+    titleLine1: 'Bespoke VIP',
+    titleAccent: 'Reception Seating',
+    subtitle: 'Rose-blush and pearl velvet upholstery over ornate 24K gold-leaf carved beechwood.'
+  },
+  {
+    id: 8,
+    type: 'image',
+    src: '/assets/products/carpets/carpet_8.jpeg',
     badge: 'PURE MULBERRY SILK & HIGHLAND WOOL',
-    title: 'Signature Carpets & Hallway Runners',
+    titleLine1: 'Signature Carpets &',
+    titleAccent: 'Gallery Runners',
     subtitle: 'Soft, long-lasting Persian and modern rugs available in standard room sizes or custom dimensions.'
   }
 ];
@@ -55,6 +99,22 @@ export default function Home({ setActiveTab }) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const slideTimerRef = useRef(null);
+  const videoRefs = useRef({});
+
+  useEffect(() => {
+    Object.entries(videoRefs.current).forEach(([idxStr, videoEl]) => {
+      if (!videoEl) return;
+      if (Number(idxStr) === currentSlide) {
+        videoEl.currentTime = 0;
+        const playPromise = videoEl.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      } else {
+        videoEl.pause();
+      }
+    });
+  }, [currentSlide]);
 
   useEffect(() => {
     if (isPaused) {
@@ -166,8 +226,6 @@ export default function Home({ setActiveTab }) {
       {/* 1. HERO */}
       <section
         className="hero-section"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
         aria-label="HC Group Showroom Highlights"
       >
         <div className="hero-background">
@@ -181,12 +239,16 @@ export default function Home({ setActiveTab }) {
               >
                 {slide.type === 'video' ? (
                   <video
+                    ref={(el) => {
+                      if (el) videoRefs.current[idx] = el;
+                    }}
                     src={slide.src}
-                    autoPlay
+                    poster={slide.poster}
+                    autoPlay={isActive}
                     loop
                     muted
                     playsInline
-                    preload="auto"
+                    preload={isActive ? 'auto' : 'metadata'}
                     className="hero-media hero-video"
                   />
                 ) : (
@@ -226,7 +288,7 @@ export default function Home({ setActiveTab }) {
           </div>
 
           <h1 className="hero-title">
-            Timeless Luxury for <span>Fine Homes</span>
+            {activeMedia.titleLine1} <span>{activeMedia.titleAccent}</span>
           </h1>
 
           <p className="hero-subtitle">
